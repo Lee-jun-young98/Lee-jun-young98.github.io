@@ -157,6 +157,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/the-answer-knows-where-to-look-zooming-before-mllms-answer/lookzoom-architecture.svg)
 
+## [Thinking in Pictures: A Diagnostic Study of Visual vs. Textual Chain-of-Thought Reasoning in Vision-Language Models](/papers/vlm/thinking-in-pictures-visual-vs-textual-cot)
+
+![](/papers/assets/vlm/thinking-in-pictures-visual-vs-textual-cot/figure-3-cot-paradigms.png)
+
 ## [Thinking in Streams: Proactive Spatial Reasoning with Vision-Language Models](/papers/vlm/thinking-in-streams-proactive-spatial-reasoning)
 
 ![](/papers/assets/vlm/thinking-in-streams-proactive-spatial-reasoning/prospace-vlm-architecture.svg)
