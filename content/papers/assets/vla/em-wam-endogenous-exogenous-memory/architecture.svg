@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">EM-WAM의 endogenous memory와 exogenous memory 구조</title>
+  <desc id="desc">관측과 태스크 조건이 비디오 전문가로 들어가고, state-refresh 점수로 장기 프레임을 선택하는 내생 메모리와 예측 오차로 돌발 사건을 저장하는 외생 메모리가 액션 전문가를 조절하는 흐름</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#334155"/></marker>
+    <style>
+      text{font-family:Arial,'Noto Sans KR',sans-serif;fill:#172033}.h{font-size:30px;font-weight:700}.t{font-size:20px;font-weight:700}.b{font-size:16px}.s{font-size:14px;fill:#475569}.box{rx:18;stroke-width:2}.line{fill:none;stroke:#334155;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#f8fafc"/>
+  <text x="600" y="46" text-anchor="middle" class="h">EM-WAM: 목표 진행과 돌발 사건을 분리해 기억</text>
+
+  <rect x="42" y="105" width="190" height="112" class="box" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="137" y="142" text-anchor="middle" class="t">입력</text>
+  <text x="137" y="172" text-anchor="middle" class="b">관측 zₜ · 태스크 조건</text>
+  <text x="137" y="198" text-anchor="middle" class="b">최근 action history</text>
+
+  <rect x="302" y="90" width="272" height="142" class="box" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="438" y="128" text-anchor="middle" class="t">Video Expert</text>
+  <text x="438" y="160" text-anchor="middle" class="b">attention + gated layer(GDN)</text>
+  <text x="438" y="188" text-anchor="middle" class="b">다음 latent ẑₜ₊₁ 예측</text>
+  <text x="438" y="214" text-anchor="middle" class="s">action expert가 KV를 교차참조</text>
+
+  <path d="M232 161H302" class="line"/>
+
+  <rect x="80" y="310" width="450" height="250" class="box" fill="#ecfdf5" stroke="#059669"/>
+  <text x="305" y="350" text-anchor="middle" class="t">Endogenous Memory · top-down</text>
+  <text x="305" y="383" text-anchor="middle" class="b">GDN의 state-refresh score ρᵢ</text>
+  <rect x="110" y="416" width="180" height="90" class="box" fill="#d1fae5" stroke="#10b981"/>
+  <text x="200" y="451" text-anchor="middle" class="b">ρᵢ ≥ τρ</text>
+  <text x="200" y="480" text-anchor="middle" class="b">full visual tokens Zᵢ</text>
+  <rect x="320" y="416" width="180" height="90" class="box" fill="#f0fdf4" stroke="#10b981"/>
+  <text x="410" y="451" text-anchor="middle" class="b">ρᵢ &lt; τρ</text>
+  <text x="410" y="480" text-anchor="middle" class="b">summary tokens Gᵢ</text>
+  <text x="305" y="538" text-anchor="middle" class="s">최근 R개 관측은 항상 full · 오래된 관측만 내용 기반 압축</text>
+  <path d="M390 232C370 265 330 280 305 310" class="line"/>
+
+  <rect x="595" y="310" width="520" height="250" class="box" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="855" y="350" text-anchor="middle" class="t">Exogenous Memory · bottom-up</text>
+  <text x="855" y="383" text-anchor="middle" class="b">예측 ẑₜ와 실제 zₜ의 RMS surprise sₜ</text>
+  <rect x="625" y="416" width="205" height="90" class="box" fill="#ffedd5" stroke="#f97316"/>
+  <text x="727" y="449" text-anchor="middle" class="b">sₜ &gt; quantile τ</text>
+  <text x="727" y="478" text-anchor="middle" class="b">top-P 변화 영역 선택</text>
+  <rect x="875" y="416" width="205" height="90" class="box" fill="#ffedd5" stroke="#f97316"/>
+  <text x="977" y="449" text-anchor="middle" class="b">event bank</text>
+  <text x="977" y="478" text-anchor="middle" class="b">위치·age·surprise 저장</text>
+  <path d="M830 461H875" class="line"/>
+  <text x="855" y="538" text-anchor="middle" class="s">cross-attention → zero-init projection → action expert adaLN 조절</text>
+  <path d="M487 232C560 273 730 274 805 310" class="line"/>
+
+  <rect x="758" y="90" width="270" height="142" class="box" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="893" y="128" text-anchor="middle" class="t">Action Expert</text>
+  <text x="893" y="160" text-anchor="middle" class="b">history KV + event bank read</text>
+  <text x="893" y="188" text-anchor="middle" class="b">flow-matching action chunk</text>
+  <text x="893" y="214" text-anchor="middle" class="s">행동 aₜ 출력</text>
+  <path d="M574 161H758" class="line"/>
+  <path d="M530 430C625 380 680 260 800 224" class="line"/>
+  <path d="M1018 416C1050 330 1010 270 962 232" class="line"/>
+
+  <rect x="190" y="610" width="820" height="58" rx="16" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="600" y="635" text-anchor="middle" class="b">학습: Stage 1에서 endogenous cache로 video/action loss → Stage 2에서 surprise 기반 event bank 추가</text>
+  <text x="600" y="658" text-anchor="middle" class="s">추론: 매 관측마다 retention 결정과 event write를 온라인 수행하며 별도 메모리 감독은 사용하지 않음</text>
+</svg>

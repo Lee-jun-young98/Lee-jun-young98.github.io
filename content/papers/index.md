@@ -9,6 +9,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/a3-vla-perception-guided-attention-alignment/overview.svg)
 
+### [AAPT: Graded Action Assessment Pre-Training for VLA Models](/papers/vla/aapt-graded-action-assessment-pretraining)
+
+![](/papers/assets/vla/aapt-graded-action-assessment-pretraining/architecture.png)
+
 ### [ACG-WAM: World-Action Modeling via Action-Conditioned Geometric Latent Prediction](/papers/vla/acg-wam-action-conditioned-geometric-latent-prediction)
 
 ![](/papers/assets/vla/acg-wam-action-conditioned-geometric-latent-prediction/overview.svg)
@@ -120,6 +124,10 @@ paper_sync: true
 ### [E0.5: From Reconstructive to Future-Predictive 3D Foundations for Robotic World-Action Modeling](/papers/vla/e0-5-geometry-native-world-action-model)
 
 ![](/papers/assets/vla/e0-5-geometry-native-world-action-model/overview.svg)
+
+### [EM-WAM: Endogenous and Exogenous Memory for World Action Models](/papers/vla/em-wam-endogenous-exogenous-memory)
+
+![](/papers/assets/vla/em-wam-endogenous-exogenous-memory/architecture.svg)
 
 ### [Embodiment-Classifier Guidance: Transferring Frozen VLAs Across Robot Dynamics without Demonstrations](/papers/vla/embodiment-classifier-guidance-for-frozen-vlas)
 
