@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">얼굴 검증 VLM의 구조화 설명 감사 파이프라인</title>
+  <desc id="desc">두 얼굴 이미지를 VLM에 입력하고 특징별 JSON 설명과 유사도 점수를 생성한 뒤 얼굴 검증 성능, relevance, faithfulness를 분리해 평가하는 흐름</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .h1{font:700 38px 'Malgun Gothic','Noto Sans KR',sans-serif;fill:#0f172a}
+      .h2{font:700 25px 'Malgun Gothic','Noto Sans KR',sans-serif;fill:#172554}
+      .body{font:500 21px 'Malgun Gothic','Noto Sans KR',sans-serif;fill:#334155}
+      .small{font:500 18px 'Malgun Gothic','Noto Sans KR',sans-serif;fill:#475569}
+      .box{stroke:#94a3b8;stroke-width:2.5;rx:22}
+      .arrow{stroke:#475569;stroke-width:4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="800" y="70" text-anchor="middle" class="h1">구조화된 얼굴 비교 설명을 정확도와 별도로 감사</text>
+
+  <rect x="70" y="160" width="270" height="250" class="box" fill="#e0f2fe"/>
+  <text x="205" y="210" text-anchor="middle" class="h2">입력</text>
+  <rect x="105" y="245" width="80" height="105" rx="38" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/>
+  <circle cx="145" cy="280" r="20" fill="#fef3c7"/>
+  <path d="M120 330 Q145 300 170 330" fill="#fef3c7"/>
+  <rect x="225" y="245" width="80" height="105" rx="38" fill="#a5b4fc" stroke="#4338ca" stroke-width="3"/>
+  <circle cx="265" cy="280" r="20" fill="#fef3c7"/>
+  <path d="M240 330 Q265 300 290 330" fill="#fef3c7"/>
+  <text x="205" y="385" text-anchor="middle" class="body">얼굴 쌍 (Iₐ, Iᵦ)</text>
+
+  <path d="M345 285 H455" class="arrow"/>
+  <rect x="465" y="135" width="370" height="300" class="box" fill="#ede9fe"/>
+  <text x="650" y="185" text-anchor="middle" class="h2">Open-weight VLM</text>
+  <text x="650" y="225" text-anchor="middle" class="body">Gemma 3 · Qwen2.5-VL · InternVL3</text>
+  <rect x="515" y="265" width="270" height="105" rx="18" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="650" y="305" text-anchor="middle" class="body">고정 JSON 스키마</text>
+  <text x="650" y="340" text-anchor="middle" class="small">temperature 0 · constrained decoding</text>
+  <text x="650" y="405" text-anchor="middle" class="small">특징 선택과 개수는 모델이 결정</text>
+
+  <path d="M840 285 H950" class="arrow"/>
+  <rect x="960" y="135" width="560" height="300" class="box" fill="#dcfce7"/>
+  <text x="1240" y="185" text-anchor="middle" class="h2">구조화 출력</text>
+  <text x="1010" y="235" class="body">• 이미지별 특징 묘사</text>
+  <text x="1010" y="275" class="body">• 특징별 비교</text>
+  <text x="1010" y="315" class="body">• 종합 근거</text>
+  <text x="1010" y="355" class="body">• 유사도 점수 s ∈ [0, 1]</text>
+  <text x="1010" y="402" class="small">스키마 불일치 → FTA로 집계</text>
+
+  <path d="M1240 440 V520" class="arrow"/>
+  <rect x="70" y="550" width="450" height="250" class="box" fill="#ffedd5"/>
+  <text x="295" y="605" text-anchor="middle" class="h2">판별 성능</text>
+  <text x="295" y="660" text-anchor="middle" class="body">유사도 점수 → EER · Accuracy</text>
+  <text x="295" y="710" text-anchor="middle" class="body">얼굴 검출/JSON 실패 → FTA</text>
+  <text x="295" y="760" text-anchor="middle" class="small">10-fold identity-disjoint 평가</text>
+
+  <rect x="575" y="550" width="450" height="250" class="box" fill="#fef3c7"/>
+  <text x="800" y="605" text-anchor="middle" class="h2">Relevance</text>
+  <text x="800" y="655" text-anchor="middle" class="body">불안정 단서 어휘집 L</text>
+  <text x="800" y="705" text-anchor="middle" class="body">U = 불안정 특징 / 전체 특징</text>
+  <text x="800" y="755" text-anchor="middle" class="body">R = 1 − U</text>
+
+  <rect x="1080" y="550" width="440" height="250" class="box" fill="#fee2e2"/>
+  <text x="1300" y="605" text-anchor="middle" class="h2">Faithfulness</text>
+  <text x="1300" y="655" text-anchor="middle" class="body">가림 주석 × 얼굴 부위 어휘집</text>
+  <text x="1300" y="705" text-anchor="middle" class="body">H = 가린 부위 언급 / 전체 특징</text>
+  <text x="1300" y="755" text-anchor="middle" class="body">F = 1 − H</text>
+
+  <path d="M1100 440 C900 500 550 500 295 545" class="arrow"/>
+  <path d="M1240 440 C1100 500 950 500 800 545" class="arrow"/>
+  <path d="M1380 440 C1360 485 1330 510 1300 545" class="arrow"/>
+  <text x="800" y="860" text-anchor="middle" class="small">논문 Figure 1–2와 §3.2의 평가 정의를 바탕으로 재구성</text>
+</svg>

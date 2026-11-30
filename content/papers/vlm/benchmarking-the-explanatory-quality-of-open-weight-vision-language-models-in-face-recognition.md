@@ -48,7 +48,36 @@ VLM의 자연어 근거는 읽기 쉽다는 이유만으로 설명 가능하다�
 4. 판별 지표로 EER, accuracy, failure-to-acquire(FTA)를 보고한다.
 5. 불안정 특징 어휘가 등장한 비율의 여집합을 relevance로, 가려진 부위를 언급한 비율의 여집합을 faithfulness로 정의한다. 유효 JSON을 만들지 못한 경우까지 반영한 end-to-end 설명 품질도 함께 본다.
 
+# 핵심 그림
+
+이 논문의 핵심 기여는 새로운 얼굴 인코더보다 **구조화 생성과 설명 감사 지표를 연결한 전체 평가 파이프라인**에 있으므로, 개별 환각 사례 대신 입력부터 세 평가 축까지의 흐름을 골랐다.
+
+![두 얼굴 이미지가 open-weight VLM과 고정 JSON 스키마를 거쳐 특징별 설명과 유사도 점수로 변환되고, 판별 성능·relevance·faithfulness로 나뉘어 평가되는 구조화 설명 감사 파이프라인](/papers/assets/vlm/benchmarking-the-explanatory-quality-of-open-weight-vision-language-models-in-face-recognition/vlmfr-audit-pipeline.svg)
+
+*구조화 얼굴 비교 설명의 자동 감사 파이프라인. 논문의 [Figure 1–2와 §3.2](https://arxiv.org/pdf/2609.21879)를 바탕으로 재구성했다.*
+
+입력은 얼굴 쌍 `(I_a, I_b)`이고, VLM은 특징의 종류와 개수는 스스로 고르되 고정 JSON 스키마 안에서 이미지별 묘사, 특징별 비교, 종합 근거, 유사도 `s ∈ [0, 1]`을 낸다. 유사도는 EER와 accuracy로 이어지고, 얼굴 검출 실패나 유효하지 않은 JSON은 FTA로 별도 집계된다. 같은 특징 목록은 다시 두 감사기로 분기된다. 불안정 단서 어휘집에 걸린 비율 `U`를 세어 `R = 1 − U`를, 실제 가림 주석과 얼굴 부위 언급을 대조해 환각 비율 `H`와 `F = 1 − H`를 계산한다. 즉 최종 일치 판단이 맞더라도 설명이 배경·안경에 기대거나 가린 코를 묘사하면 별도의 실패로 드러난다.
+
+별도 학습은 없으며 모든 모델은 zero-shot, temperature 0으로 평가된다. 추론 때 constrained decoding이 스키마를 강제한다는 점이 자유 형식 근거 생성과의 차이다. 이 제약은 감사를 가능하게 하지만 작은 모델에서는 JSON 실패와 판별 성능 저하를 일으킬 수 있어, 설명 가능성 자체의 운영 비용도 함께 측정한다.
+
 # Experiments / Results
+
+## 주요 실험 결과
+
+아래는 원문 **Table 2**에서 전용 얼굴 인식기 ArcFace와, 네 데이터셋 중 세 곳에서 VLM 최저 EER를 기록한 Gemma3-27B를 같은 열로 옮긴 것이다. 단위는 모두 %이며, VLM은 구조화 JSON 출력 설정이다. ArcFace는 전용 모델이므로 이 비교는 동일 아키텍처 간 ablation이 아니라 현 기술 격차를 보여 주는 참조선이다.
+
+| 데이터셋 | 모델 | EER ↓ (%) | Accuracy ↑ (%) | FTA ↓ (%) | Accuracy 격차 (Gemma3−ArcFace, %p) |
+|---|---|---:|---:|---:|---:|
+| LFW | ArcFace | 0.3 | 99.9 | 0.0 | — |
+| LFW | Gemma3-27B | 5.2 | 94.7 | 0.0 | -5.2 |
+| ARFace | ArcFace | 0.1 | 100.0 | 0.0 | — |
+| ARFace | Gemma3-27B | 7.1 | 93.0 | 0.0 | -7.0 |
+| Soteria | ArcFace | 0.3 | 99.7 | 0.1 | — |
+| Soteria | Gemma3-27B | 4.6 | 95.5 | 0.1 | -4.2 |
+| CelebA | ArcFace | 3.0 | 98.1 | 0.2 | — |
+| CelebA | Gemma3-27B | 10.4 | 89.6 | 0.2 | -8.5 |
+
+출처: [원문 Table 2](https://arxiv.org/pdf/2609.21879). Gemma3-27B의 accuracy는 ArcFace보다 LFW 5.2%p, ARFace 7.0%p, Soteria 4.2%p, CelebA 8.5%p 낮다. 구조화 출력을 거의 항상 완성해 FTA는 낮지만, 그것이 전용 얼굴 인식기 수준의 판별력을 뜻하지는 않는다. 특히 CelebA의 8.5%p 격차는 설명 형식을 안정적으로 지키는 능력과 실제 생체 인식 성능을 분리해 봐야 함을 보여 준다.
 
 - 전용 얼굴 인식기 ArcFace 계열은 네 데이터셋에서 EER 0.1~3.0%를 기록해 모든 VLM보다 크게 앞섰다.
 - VLM 중 Gemma3-27B가 LFW 5.2%, ARFace 7.1%, Soteria 4.6% EER로 대부분의 데이터셋에서 가장 낮은 오류율을 보였다.
