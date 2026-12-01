@@ -331,6 +331,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/react-rolling-denoising-for-reactive-vla-control/overview.svg)
 
+### [ReflexMem: Fast, Verified Memory for Agentic VLA Policies](/papers/vla/reflexmem-fast-verified-memory-for-agentic-vla-policies)
+
+![](/papers/assets/vla/reflexmem-fast-verified-memory-for-agentic-vla-policies/architecture.png)
+
 ### [REKI: Registering Knowledge in VLAs](/papers/vla/reki-registering-knowledge-in-vlas)
 
 ![](/papers/assets/vla/reki-registering-knowledge-in-vlas/overview.svg)
@@ -358,6 +362,10 @@ paper_sync: true
 ### [Rollback: Experience Backtracking in World Models for Policy Improvement](/papers/vla/rollback-experience-backtracking-in-world-models)
 
 ![](/papers/assets/vla/rollback-experience-backtracking-in-world-models/overview.svg)
+
+### [RS-JEPA: Recursive Self-Models for Efficient Long-Horizon Planning](/papers/vla/rs-jepa-recursive-self-models-for-long-horizon-planning)
+
+![](/papers/assets/vla/rs-jepa-recursive-self-models-for-long-horizon-planning/architecture.svg)
 
 ### [Same Scene, Different Task: Skill Alignment for Compositional Generalization in VLAs](/papers/vla/craft-skill-alignment-for-compositional-generalization-in-vlas)
 

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">RS-JEPA의 재귀 self-model 계획 및 실행 기반 자기개선 구조</title>
+  <desc id="desc">관측과 목표를 잠재공간으로 인코딩하고, 상위 레벨 self-model이 도달 가능한 subgoal을 고르며, 레벨 0 세계모델이 action chunk를 탐색한다. 실제 실행 landing만으로 self-model을 다시 학습한다.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <marker id="dashArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/></marker>
+    <style>
+      .h{font:700 30px 'Segoe UI',sans-serif;fill:#0f172a}.sh{font:700 18px 'Segoe UI',sans-serif;fill:#0f172a}.t{font:15px 'Segoe UI',sans-serif;fill:#334155}.s{font:13px 'Segoe UI',sans-serif;fill:#475569}.box{rx:18;stroke-width:2}.a{stroke:#334155;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.d{stroke:#7c3aed;stroke-width:2.5;stroke-dasharray:8 7;fill:none;marker-end:url(#dashArrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <text x="60" y="58" class="h">RS-JEPA: 도달 가능한 subgoal을 고르는 재귀 self-model</text>
+  <text x="60" y="88" class="t">논문 Figure 2와 §3.1–3.4를 바탕으로 재구성 · 실선: 추론/실행 · 점선: 실행 후 자기개선</text>
+
+  <rect x="60" y="145" width="215" height="105" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="85" y="180" class="sh">현재 관측 + 목표</text>
+  <text x="85" y="208" class="t">카메라 oₜ, 언어 ℓ</text>
+  <text x="85" y="231" class="t">또는 goal image oɢ</text>
+
+  <rect x="340" y="145" width="220" height="105" class="box" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="385" y="180" class="sh">Visual encoder E</text>
+  <text x="376" y="208" class="t">zₜ = E(oₜ)</text>
+  <text x="376" y="231" class="t">goal head → zɢ</text>
+
+  <rect x="635" y="120" width="480" height="190" class="box" fill="#f3e8ff" stroke="#7c3aed"/>
+  <text x="675" y="158" class="sh">상위 레벨 k ≥ 1: self-model 기반 CEM</text>
+  <rect x="670" y="183" width="175" height="88" class="box" fill="#fff" stroke="#a78bfa"/>
+  <text x="696" y="214" class="sh">Subgoal prior</text>
+  <text x="690" y="241" class="s">저차원 code u 후보</text>
+  <rect x="895" y="183" width="185" height="88" class="box" fill="#fff" stroke="#a78bfa"/>
+  <text x="920" y="214" class="sh">Self-model Pθ</text>
+  <text x="912" y="241" class="s">πₖ₋₁의 실제 landing 예측</text>
+  <path d="M846 227 L892 227" class="a"/>
+  <text x="692" y="295" class="t">목표에 가깝고 하위 planner가 실제 도달할 subgoal g 선택</text>
+
+  <rect x="635" y="365" width="480" height="155" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="675" y="405" class="sh">Level 0: frozen JEPA world model</text>
+  <text x="675" y="438" class="t">P₀(zₜ, aₜ) → ẑₜ₊₁ · CEM으로 action chunk 탐색</text>
+  <text x="675" y="469" class="t">상위 subgoal에 도달하거나 예산 소진까지 폐루프 실행</text>
+  <text x="675" y="495" class="s">배포 중 E와 P₀는 고정; 개선은 상위 레벨에서 발생</text>
+
+  <rect x="340" y="390" width="220" height="105" class="box" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="385" y="425" class="sh">로봇 실행</text>
+  <text x="370" y="453" class="t">action chunk → 환경</text>
+  <text x="365" y="478" class="t">실제 도착 latent zʳᵉᵃᶜʰ</text>
+
+  <rect x="60" y="575" width="1055" height="92" class="box" fill="#fff7ed" stroke="#f97316"/>
+  <text x="90" y="610" class="sh">Grounded self-improvement (라운드별)</text>
+  <text x="90" y="638" class="t">실제 pursuit의 (시작 z, 목표 g, level k, landing zʳᵉᵃᶜʰ)와 hindsight relabel만 축적 → Pθ와 prior 재학습</text>
+  <text x="90" y="660" class="s">상상한 landing을 label로 쓰지 않아 search selection bias와 낙관적 subgoal 오류를 누적시키지 않는다.</text>
+
+  <path d="M277 198 L337 198" class="a"/>
+  <path d="M562 198 L632 198" class="a"/>
+  <path d="M875 312 L875 362" class="a"/>
+  <path d="M632 442 L563 442" class="a"/>
+  <path d="M450 498 L450 572" class="d"/>
+  <path d="M1010 572 C1010 545 1010 545 1010 523" class="d"/>
+  <text x="468" y="548" class="s" fill="#7c3aed">executed outcomes</text>
+</svg>
