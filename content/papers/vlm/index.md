@@ -220,3 +220,7 @@ paper_sync: true
 ## [Who Says What: Symbolic Trimodal Binding Mechanisms in Audio-Visual LLMs](/papers/vlm/who-says-what-symbolic-trimodal-binding-mechanisms-in-audio-visual-llms)
 
 ![](/papers/assets/vlm/who-says-what-symbolic-trimodal-binding-mechanisms-in-audio-visual-llms/trimodal-binding-pipeline.svg)
+
+## [Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory](/papers/vlm/youtu-vl-2-native-multimodal-moe)
+
+![](/papers/assets/vlm/youtu-vl-2-native-multimodal-moe/youtu-vl2-architecture.svg)

@@ -731,6 +731,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/who-says-what-symbolic-trimodal-binding-mechanisms-in-audio-visual-llms/trimodal-binding-pipeline.svg)
 
+### [Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory](/papers/vlm/youtu-vl-2-native-multimodal-moe)
+
+![](/papers/assets/vlm/youtu-vl-2-native-multimodal-moe/youtu-vl2-architecture.svg)
+
 ## [Agent](/papers/agent/)
 
 ### [Voyager: An Open-Ended Embodied Agent with Large Language Models](/papers/agent/voyager-open-ended-embodied-agent-with-large-language-models)
