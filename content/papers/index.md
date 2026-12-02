@@ -255,13 +255,13 @@ paper_sync: true
 
 ![](/papers/assets/vla/metawam-unified-robot-meta-frame/overview.svg)
 
-### [MiniWAM: Learning Compact Future Targets for Efficient World-Action Modeling](/papers/vla/miniwam-compact-future-targets-for-world-action-modeling)
-
-![](/papers/assets/vla/miniwam-compact-future-targets-for-world-action-modeling/overview.svg)
-
 ### [MIKU: Training-Free Adaptation via Retrieval-Augmented Flow Steering](/papers/vla/miku-retrieval-augmented-flow-steering)
 
 ![](/papers/assets/vla/miku-retrieval-augmented-flow-steering/architecture.svg)
+
+### [MiniWAM: Learning Compact Future Targets for Efficient World-Action Modeling](/papers/vla/miniwam-compact-future-targets-for-world-action-modeling)
+
+![](/papers/assets/vla/miniwam-compact-future-targets-for-world-action-modeling/overview.svg)
 
 ### [Modality-Autoregressive World-Action Models](/papers/vla/modality-autoregressive-world-action-models)
 
@@ -395,10 +395,6 @@ paper_sync: true
 
 ![](/papers/assets/vla/skelewam-skeleton-world-action-modeling/overview.svg)
 
-### [SpikeFlowVLA: Logic-Gated Spiking Flow Matching](/papers/vla/spikeflowvla-logic-gated-spiking-flow-matching)
-
-![](/papers/assets/vla/spikeflowvla-logic-gated-spiking-flow-matching/architecture.svg)
-
 ### [SLA: Scaling Spatial-Language-Action Model via Continual Pre-training](/papers/vla/sla-spatial-language-action-continual-pretraining)
 
 ![](/papers/assets/vla/sla-spatial-language-action-continual-pretraining/overview.svg)
@@ -412,6 +408,10 @@ paper_sync: true
 ### [Spatial-UMI-Dream: Scaling World Action Models with Metric Geometry for UMI Manipulation](/papers/vla/spatial-umi-dream-metric-geometry-wam)
 
 ![](/papers/assets/vla/spatial-umi-dream-metric-geometry-wam/overview.svg)
+
+### [SpikeFlowVLA: Logic-Gated Spiking Flow Matching](/papers/vla/spikeflowvla-logic-gated-spiking-flow-matching)
+
+![](/papers/assets/vla/spikeflowvla-logic-gated-spiking-flow-matching/architecture.svg)
 
 ### [Splat2Act: From Captured Scenes to Personalized VLA Manipulation](/papers/vla/splat2act-personalized-vla-manipulation)
 
