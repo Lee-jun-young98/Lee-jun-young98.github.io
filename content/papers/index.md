@@ -691,6 +691,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/thinking-in-streams-proactive-spatial-reasoning/prospace-vlm-architecture.svg)
 
+### [Time-Reversal On-Policy Distillation for Video LLMs](/papers/vlm/time-reversal-on-policy-distillation-video-llms)
+
+![](/papers/assets/vlm/time-reversal-on-policy-distillation-video-llms/trod-architecture.svg)
+
 ### [TRIAD: Benchmarking Omni-Modal Ambiguity in Multimodal Large Language Models](/papers/vlm/triad-benchmarking-omni-modal-ambiguity-in-multimodal-large-language-models)
 
 ![](/papers/assets/vlm/triad-benchmarking-omni-modal-ambiguity-in-multimodal-large-language-models/triad-evaluation-pipeline.svg)

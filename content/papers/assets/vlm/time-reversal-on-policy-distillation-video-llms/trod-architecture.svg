@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">TROD의 정방향·역방향 token-level push-and-pull 학습 구조</title>
+  <desc id="desc">같은 비디오를 정방향과 역방향으로 만들고, student rollout을 동일 순서 frozen teacher에 가깝게, 반대 순서 teacher에서 멀게 학습해 시간 불변 성분은 보존하고 방향 성분은 증폭하는 흐름</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fbff"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#059669"/></marker>
+    <marker id="redArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker>
+    <style>
+      .h1{font:700 34px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}.h2{font:700 22px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}.body{font:500 18px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#334155}.small{font:500 15px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#475569}.math{font:600 20px 'Segoe UI Symbol','Noto Sans KR',sans-serif;fill:#1e293b}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="800" y="55" text-anchor="middle" class="h1">TROD: 같은 영상의 두 시간 순서를 token-level 대조 신호로 사용</text>
+  <text x="800" y="88" text-anchor="middle" class="body">논문 Figure 3과 식 (3), (6)을 바탕으로 재구성</text>
+
+  <rect x="55" y="130" width="330" height="620" rx="22" fill="#eff6ff" stroke="#60a5fa" stroke-width="3"/>
+  <text x="220" y="170" text-anchor="middle" class="h2">1. 같은 clip, 두 시간 순서</text>
+  <text x="220" y="210" text-anchor="middle" class="body">질문 q + 16개 sampled frame</text>
+  <g transform="translate(90,250)">
+    <rect width="72" height="90" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><rect x="84" width="72" height="90" rx="8" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/><rect x="168" width="72" height="90" rx="8" fill="#60a5fa" stroke="#2563eb" stroke-width="2"/>
+    <text x="36" y="53" text-anchor="middle" class="math">v₁</text><text x="120" y="53" text-anchor="middle" class="math">v₂</text><text x="204" y="53" text-anchor="middle" class="math">vₙ</text>
+    <path d="M15,112 H225" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/><text x="120" y="145" text-anchor="middle" class="body">정방향 V</text>
+  </g>
+  <g transform="translate(90,475)">
+    <rect width="72" height="90" rx="8" fill="#60a5fa" stroke="#7c3aed" stroke-width="2"/><rect x="84" width="72" height="90" rx="8" fill="#93c5fd" stroke="#7c3aed" stroke-width="2"/><rect x="168" width="72" height="90" rx="8" fill="#bfdbfe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="36" y="53" text-anchor="middle" class="math">vₙ</text><text x="120" y="53" text-anchor="middle" class="math">v₂</text><text x="204" y="53" text-anchor="middle" class="math">v₁</text>
+    <path d="M15,112 H225" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow)"/><text x="120" y="145" text-anchor="middle" class="body">역방향 R(V)</text>
+  </g>
+  <text x="220" y="695" text-anchor="middle" class="small">appearance와 frame 집합은 같고</text><text x="220" y="720" text-anchor="middle" class="small">시간 순서만 정확히 반전</text>
+
+  <path d="M390,440 H440" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="445" y="130" width="690" height="620" rx="22" fill="#fff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="790" y="170" text-anchor="middle" class="h2">2. 두 rollout에서 매 token마다 push-and-pull</text>
+  <rect x="485" y="210" width="250" height="190" rx="18" fill="#ecfeff" stroke="#0891b2" stroke-width="3"/>
+  <text x="610" y="247" text-anchor="middle" class="h2">Student πθ</text><text x="610" y="285" text-anchor="middle" class="body">V → y: “사람이 접는다 …”</text><text x="610" y="320" text-anchor="middle" class="body">R(V) → ỹ: “사람이 …”</text><text x="610" y="360" text-anchor="middle" class="small">자기 prefix에서 full-vocab 분포</text>
+  <rect x="830" y="200" width="265" height="210" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+  <text x="962" y="238" text-anchor="middle" class="h2">Frozen teacher T</text><text x="962" y="278" text-anchor="middle" class="body">같은 prefix, 같은 순서 τsame</text><text x="962" y="315" text-anchor="middle" class="body">같은 prefix, 반대 순서 τopp</text><text x="962" y="355" text-anchor="middle" class="small">teacher parameter는 고정</text>
+  <path d="M830,270 C790,270 780,270 740,270" stroke="#059669" stroke-width="4" marker-end="url(#greenArrow)"/><text x="785" y="250" text-anchor="middle" class="body">pull</text>
+  <path d="M740,345 C780,345 790,345 830,345" stroke="#dc2626" stroke-width="4" marker-end="url(#redArrow)"/><text x="785" y="378" text-anchor="middle" class="body">push × λ</text>
+  <rect x="505" y="480" width="590" height="205" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="800" y="520" text-anchor="middle" class="h2">대칭 손실: V와 R(V) 모두 직접 학습</text>
+  <text x="800" y="565" text-anchor="middle" class="math">Lᵥ = KL(sᵥ ‖ τᵥ) − λ KL(sᵥ ‖ τᴿ⁽ⱽ⁾)</text>
+  <text x="800" y="610" text-anchor="middle" class="math">Lᴿ⁽ⱽ⁾ = KL(sᴿ⁽ⱽ⁾ ‖ τᴿ⁽ⱽ⁾) − λ KL(sᴿ⁽ⱽ⁾ ‖ τᵥ)</text>
+  <text x="800" y="650" text-anchor="middle" class="small">λ = 0.5 · vision encoder 고정 · LLM decoder만 갱신</text>
+
+  <path d="M1140,440 H1190" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1195" y="130" width="350" height="620" rx="22" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="3"/>
+  <text x="1370" y="170" text-anchor="middle" class="h2">3. 학습되는 것</text>
+  <rect x="1235" y="220" width="270" height="120" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1370" y="258" text-anchor="middle" class="h2">불변 성분 finv</text><text x="1370" y="298" text-anchor="middle" class="body">object · scene · 문법</text><text x="1370" y="325" text-anchor="middle" class="small">그대로 보존</text>
+  <text x="1370" y="390" text-anchor="middle" class="math">+</text>
+  <rect x="1235" y="430" width="270" height="150" rx="16" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="1370" y="468" text-anchor="middle" class="h2">방향 성분 fdir</text><text x="1370" y="508" text-anchor="middle" class="body">접기 ↔ 펼치기</text><text x="1370" y="545" text-anchor="middle" class="math">× ρ, ρ=(1+λ)/(1−λ)</text><text x="1370" y="570" text-anchor="middle" class="small">λ=0.5이면 3배</text>
+  <rect x="1250" y="635" width="240" height="70" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="1370" y="678" text-anchor="middle" class="body">추론: student 하나만 사용</text>
+  <text x="800" y="815" text-anchor="middle" class="body">동일 순서 teacher는 내용 anchor, 반대 순서 teacher는 signed counterfactual — 외부 label·reward·새 architecture 불필요</text>
+  <text x="800" y="855" text-anchor="middle" class="small">출처: Jha et al., Figure 3, Equations 3 and 6 (arXiv:2612.01875v1)</text>
+</svg>
