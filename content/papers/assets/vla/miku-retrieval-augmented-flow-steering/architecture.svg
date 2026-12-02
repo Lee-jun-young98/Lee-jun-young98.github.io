@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">MIKU retrieval-augmented flow steering architecture</title>
+  <desc id="desc">A corrected episode stores a latent key and human direction. A new observation retrieves the nearest key, applies a distance gate, writes the direction into flow noise, and a frozen VLA produces an action chunk.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>.t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#0f172a}.h{font-size:26px;font-weight:700}.b{font-size:18px}.s{font-size:15px;fill:#475569}.box{rx:18;stroke-width:2}.a{fill:#eff6ff;stroke:#2563eb}.g{fill:#ecfdf5;stroke:#059669}.y{fill:#fffbeb;stroke:#d97706}.p{fill:#f5f3ff;stroke:#7c3aed}.line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="700" fill="#f8fafc"/>
+  <text x="60" y="54" class="t h">MIKU: 교정을 weight가 아닌 즉시 사용 가능한 memory로 저장</text>
+  <rect x="55" y="90" width="1090" height="235" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="124" class="t b" font-weight="700">1. 교정 episode — 기록</text>
+  <rect x="80" y="150" width="190" height="120" class="box a"/><text x="175" y="186" text-anchor="middle" class="t b">관측 + instruction</text><text x="175" y="218" text-anchor="middle" class="t s">images · proprioception</text><text x="175" y="245" text-anchor="middle" class="t s">operator 방향 u</text>
+  <rect x="335" y="150" width="220" height="120" class="box p"/><text x="445" y="186" text-anchor="middle" class="t b">Frozen VLA backbone</text><text x="445" y="218" text-anchor="middle" class="t s">layer-8 image tokens</text><text x="445" y="245" text-anchor="middle" class="t s">pool · center · normalize</text>
+  <rect x="625" y="150" width="205" height="120" class="box g"/><text x="728" y="190" text-anchor="middle" class="t b">Memory write</text><text x="728" y="225" text-anchor="middle" class="t s">(latent key k, 방향 u)</text>
+  <rect x="900" y="150" width="205" height="120" class="box y"/><text x="1003" y="186" text-anchor="middle" class="t b">Flow Control</text><text x="1003" y="218" text-anchor="middle" class="t s">noise 첫 L translation</text><text x="1003" y="245" text-anchor="middle" class="t s">← σu</text>
+  <path d="M270 210 H335" class="line"/><path d="M555 210 H625" class="line"/><path d="M830 210 H900" class="line"/>
+  <rect x="55" y="360" width="1090" height="270" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="397" class="t b" font-weight="700">2. 새 episode — retrieval과 즉시 재사용 (gradient 없음)</text>
+  <rect x="80" y="435" width="190" height="120" class="box a"/><text x="175" y="475" text-anchor="middle" class="t b">새 관측</text><text x="175" y="510" text-anchor="middle" class="t s">현재 latent key kₜ</text>
+  <rect x="330" y="435" width="220" height="120" class="box g"/><text x="440" y="472" text-anchor="middle" class="t b">Nearest-key recall</text><text x="440" y="505" text-anchor="middle" class="t s">1 − kₜᵀkⱼ ≤ τ ?</text><text x="440" y="532" text-anchor="middle" class="t s">τ는 memory 간격에서 계산</text>
+  <rect x="610" y="435" width="220" height="120" class="box y"/><text x="720" y="470" text-anchor="middle" class="t b">Noise steering</text><text x="720" y="503" text-anchor="middle" class="t s">가까우면 저장 방향 uⱼ</text><text x="720" y="530" text-anchor="middle" class="t s">멀면 원래 noise 유지</text>
+  <rect x="890" y="435" width="215" height="120" class="box p"/><text x="998" y="470" text-anchor="middle" class="t b">Frozen flow expert</text><text x="998" y="503" text-anchor="middle" class="t s">현재 관측으로 적분</text><text x="998" y="530" text-anchor="middle" class="t s">→ action chunk</text>
+  <path d="M270 495 H330" class="line"/><path d="M550 495 H610" class="line"/><path d="M830 495 H890" class="line"/>
+  <text x="600" y="674" text-anchor="middle" class="t s">원 논문 Figure 1 및 §III-B–D를 바탕으로 재구성 · CC BY 4.0 paper</text>
+</svg>

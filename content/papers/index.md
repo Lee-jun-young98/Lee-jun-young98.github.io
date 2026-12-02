@@ -259,6 +259,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/miniwam-compact-future-targets-for-world-action-modeling/overview.svg)
 
+### [MIKU: Training-Free Adaptation via Retrieval-Augmented Flow Steering](/papers/vla/miku-retrieval-augmented-flow-steering)
+
+![](/papers/assets/vla/miku-retrieval-augmented-flow-steering/architecture.svg)
+
 ### [Modality-Autoregressive World-Action Models](/papers/vla/modality-autoregressive-world-action-models)
 
 ### [Multi-Dimensional Featurizers Yield Fine-Grained Steering and Data Shaping in Robot Foundation Models](/papers/vla/multi-dimensional-featurizers-for-robot-foundation-models)
@@ -390,6 +394,10 @@ paper_sync: true
 ### [SkeleWAM: Skeleton World-Action Modeling for Efficient Robotic Manipulation](/papers/vla/skelewam-skeleton-world-action-modeling)
 
 ![](/papers/assets/vla/skelewam-skeleton-world-action-modeling/overview.svg)
+
+### [SpikeFlowVLA: Logic-Gated Spiking Flow Matching](/papers/vla/spikeflowvla-logic-gated-spiking-flow-matching)
+
+![](/papers/assets/vla/spikeflowvla-logic-gated-spiking-flow-matching/architecture.svg)
 
 ### [SLA: Scaling Spatial-Language-Action Model via Continual Pre-training](/papers/vla/sla-spatial-language-action-continual-pretraining)
 

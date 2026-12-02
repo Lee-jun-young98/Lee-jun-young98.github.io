@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">SpikeFlowVLA logic-gated spiking flow matching architecture</title>
+  <desc id="desc">Dense multimodal encoders create a condition once. Noisy action and time enter a shallow binary spiking velocity predictor with two gated suppressive residual blocks, and Euler integration outputs an action chunk.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>.t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#0f172a}.h{font-size:26px;font-weight:700}.b{font-size:18px}.s{font-size:15px;fill:#475569}.box{rx:18;stroke-width:2}.a{fill:#eff6ff;stroke:#2563eb}.g{fill:#ecfdf5;stroke:#059669}.y{fill:#fffbeb;stroke:#d97706}.p{fill:#f5f3ff;stroke:#7c3aed}.r{fill:#fff1f2;stroke:#e11d48}.line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="700" fill="#f8fafc"/>
+  <text x="55" y="52" class="t h">SpikeFlowVLA: dense semantic encoder + 반복되는 binary-spiking action head</text>
+  <rect x="50" y="85" width="1100" height="170" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="75" y="118" class="t b" font-weight="700">Multimodal Condition Encoding — action chunk당 한 번</text>
+  <rect x="75" y="140" width="190" height="80" class="box a"/><text x="170" y="174" text-anchor="middle" class="t b">Images + Instruction</text><text x="170" y="202" text-anchor="middle" class="t s">multi-camera input</text>
+  <rect x="330" y="140" width="210" height="80" class="box p"/><text x="435" y="174" text-anchor="middle" class="t b">VLM + Q-Former</text><text x="435" y="202" text-anchor="middle" class="t s">semantic condition</text>
+  <rect x="610" y="140" width="180" height="80" class="box a"/><text x="700" y="174" text-anchor="middle" class="t b">State history</text><text x="700" y="202" text-anchor="middle" class="t s">proprioception</text>
+  <rect x="855" y="140" width="220" height="80" class="box g"/><text x="965" y="174" text-anchor="middle" class="t b">GRU + gated FiLM</text><text x="965" y="202" text-anchor="middle" class="t s">condition c</text>
+  <path d="M265 180 H330" class="line"/><path d="M790 180 H855" class="line"/><path d="M540 180 C650 180 720 260 850 300" class="line"/><path d="M965 220 V300" class="line"/>
+  <rect x="50" y="300" width="1100" height="300" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="75" y="338" class="t b" font-weight="700">Lightweight Spiking Flow Matching — Euler step마다 velocity 평가 (K=10)</text>
+  <rect x="75" y="380" width="190" height="120" class="box y"/><text x="170" y="417" text-anchor="middle" class="t b">Noisy action xₜ</text><text x="170" y="450" text-anchor="middle" class="t s">+ condition c</text><text x="170" y="477" text-anchor="middle" class="t s">+ time + position</text>
+  <rect x="325" y="380" width="150" height="120" class="box r"/><text x="400" y="422" text-anchor="middle" class="t b">LIF</text><text x="400" y="455" text-anchor="middle" class="t s">binary spike</text><text x="400" y="480" text-anchor="middle" class="t s">{0,1}</text>
+  <rect x="535" y="365" width="245" height="150" class="box g"/><text x="658" y="400" text-anchor="middle" class="t b">GSR block × 2</text><text x="658" y="438" text-anchor="middle" class="t b">output = S ∧ ¬R</text><text x="658" y="472" text-anchor="middle" class="t s">residual은 새 spike를 더하지 않고</text><text x="658" y="495" text-anchor="middle" class="t s">shortcut spike를 선택적으로 억제</text>
+  <rect x="840" y="380" width="220" height="120" class="box p"/><text x="950" y="417" text-anchor="middle" class="t b">Velocity vθ</text><text x="950" y="450" text-anchor="middle" class="t s">xₜ₊Δₜ = xₜ + Δt·vθ</text><text x="950" y="477" text-anchor="middle" class="t s">→ parallel action chunk</text>
+  <path d="M265 440 H325" class="line"/><path d="M475 440 H535" class="line"/><path d="M780 440 H840" class="line"/>
+  <path d="M950 500 C950 560 170 560 170 500" class="line" stroke-dasharray="8 7"/>
+  <text x="600" y="575" text-anchor="middle" class="t s">조건 c는 재사용 · velocity head만 반복 · chunk의 첫 8 step 실행 후 replan</text>
+  <text x="600" y="660" text-anchor="middle" class="t s">원 논문 Figure 2, §3.1–3.4, Equation 6을 바탕으로 재구성</text>
+</svg>
