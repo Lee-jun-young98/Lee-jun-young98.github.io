@@ -375,13 +375,13 @@ paper_sync: true
 
 ![](/papers/assets/vla/rs-jepa-recursive-self-models-for-long-horizon-planning/architecture.svg)
 
-### [Same Scene, Different Task: Skill Alignment for Compositional Generalization in VLAs](/papers/vla/craft-skill-alignment-for-compositional-generalization-in-vlas)
-
-![](/papers/assets/vla/craft-skill-alignment-for-compositional-generalization-in-vlas/overview.svg)
-
 ### [SageVLA-D0: High-Frequency Interaction-Aware Dexterous Manipulation](/papers/vla/sagevla-d0-dual-system-dexterous-manipulation)
 
 ![](/papers/assets/vla/sagevla-d0-dual-system-dexterous-manipulation/architecture.svg)
+
+### [Same Scene, Different Task: Skill Alignment for Compositional Generalization in VLAs](/papers/vla/craft-skill-alignment-for-compositional-generalization-in-vlas)
+
+![](/papers/assets/vla/craft-skill-alignment-for-compositional-generalization-in-vlas/overview.svg)
 
 ### [SANA-Robot: Efficient World Action Model with Hybrid Memory](/papers/vla/sana-robot-efficient-world-action-model-hybrid-memory)
 
