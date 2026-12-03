@@ -51,6 +51,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/beyond-actions-action-future-coupled-effect-learning/overview.svg)
 
+### [Beyond Text Coordinates: A Dorsal Pathway for VLA Models](/papers/vla/beyond-text-coordinates-dorsal-pathway-vla)
+
+![](/papers/assets/vla/beyond-text-coordinates-dorsal-pathway-vla/architecture.svg)
+
 ### [BiCAT: Bimanual Coordination Action Tokenization](/papers/vla/bicat-bimanual-coordination-action-tokenization)
 
 ![](/papers/assets/vla/bicat-bimanual-coordination-action-tokenization/architecture.png)
@@ -374,6 +378,10 @@ paper_sync: true
 ### [Same Scene, Different Task: Skill Alignment for Compositional Generalization in VLAs](/papers/vla/craft-skill-alignment-for-compositional-generalization-in-vlas)
 
 ![](/papers/assets/vla/craft-skill-alignment-for-compositional-generalization-in-vlas/overview.svg)
+
+### [SageVLA-D0: High-Frequency Interaction-Aware Dexterous Manipulation](/papers/vla/sagevla-d0-dual-system-dexterous-manipulation)
+
+![](/papers/assets/vla/sagevla-d0-dual-system-dexterous-manipulation/architecture.svg)
 
 ### [SANA-Robot: Efficient World Action Model with Hybrid Memory](/papers/vla/sana-robot-efficient-world-action-model-hybrid-memory)
 
