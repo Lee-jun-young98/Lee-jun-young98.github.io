@@ -105,6 +105,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/omnicapbench-deep-structured-audio-visual-captioning-evaluation/omnicapbench-evaluation-pipeline.svg)
 
+## [PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing](/papers/vlm/paddleocr-vl-1-8-document-parsing)
+
+![](/papers/assets/vlm/paddleocr-vl-1-8-document-parsing/architecture.png)
+
 ## [PhysCount: Do MLLMs Count Visual Appearances or Physical Entities?](/papers/vlm/physcount-do-mllms-count-visual-appearances-or-physical-entities)
 
 ![](/papers/assets/vlm/physcount-do-mllms-count-visual-appearances-or-physical-entities/physcount-pipeline.svg)
