@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Self-Imagination Post-Training loop for World Action Models</title>
+  <desc id="desc">A world model imagines future latents from context, a frozen inverse-dynamics action expert decodes actions, and the environment returns a binary rollout success label. Successful imagined futures are selected to update only the world model with flow matching.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>.h1{font:700 30px Arial,sans-serif;fill:#0f172a}.h2{font:700 20px Arial,sans-serif;fill:#0f172a}.t{font:16px Arial,sans-serif;fill:#1e293b}.s{font:14px Arial,sans-serif;fill:#475569}.box{stroke-width:2}.arr{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#64748b;stroke-width:2.5;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="700" fill="#f8fafc"/>
+  <text x="55" y="55" class="h1">SIP: align imagination to executable action</text>
+  <text x="55" y="86" class="s">Roll out → select successful self-imaginations → update only the world model</text>
+  <rect x="55" y="145" width="210" height="120" rx="18" fill="#e0f2fe" stroke="#0284c7" class="box"/>
+  <text x="85" y="185" class="h2">Policy context c<tspan baseline-shift="sub">t</tspan></text>
+  <text x="85" y="218" class="t">Observation + state</text><text x="85" y="246" class="t">+ instruction</text>
+  <path d="M265 205 H340" class="arr"/>
+  <rect x="340" y="130" width="250" height="150" rx="18" fill="#f3e8ff" stroke="#9333ea" class="box"/>
+  <text x="378" y="175" class="h2">World model p<tspan baseline-shift="sub">ψ</tspan></text>
+  <text x="378" y="210" class="t">Imagine future latent F<tspan baseline-shift="sub">t</tspan></text>
+  <text x="378" y="243" class="s">trainable flow model</text>
+  <path d="M590 205 H665" class="arr"/>
+  <rect x="665" y="130" width="250" height="150" rx="18" fill="#fee2e2" stroke="#e11d48" class="box"/>
+  <text x="696" y="175" class="h2">Action expert q<tspan baseline-shift="sub">φ</tspan></text>
+  <text x="696" y="210" class="t">Decode action chunk a<tspan baseline-shift="sub">t</tspan></text>
+  <text x="696" y="243" class="s">FROZEN inverse dynamics</text>
+  <path d="M915 205 H990" class="arr"/>
+  <rect x="990" y="145" width="165" height="120" rx="18" fill="#dcfce7" stroke="#16a34a" class="box"/>
+  <text x="1020" y="187" class="h2">Environment</text><text x="1020" y="222" class="t">Execute action</text>
+  <path d="M1072 265 V335 H160 V265" class="dash"/>
+  <text x="405" y="320" class="s">Next observation becomes the next context; it is not the training target.</text>
+  <rect x="55" y="370" width="1100" height="250" rx="22" fill="#fff" stroke="#94a3b8" class="box"/>
+  <text x="85" y="412" class="h2">Post-training from rollout-level feedback</text>
+  <rect x="90" y="450" width="235" height="110" rx="16" fill="#fef3c7" stroke="#f59e0b" class="box"/>
+  <text x="120" y="486" class="t">Store imagined futures</text><text x="120" y="518" class="s">F<tspan baseline-shift="sub">1</tspan>, F<tspan baseline-shift="sub">2</tspan>, … per rollout</text><text x="120" y="544" class="s">+ binary success y(τ)</text>
+  <path d="M325 505 H415" class="arr"/>
+  <rect x="415" y="450" width="260" height="110" rx="16" fill="#dcfce7" stroke="#16a34a" class="box"/>
+  <text x="447" y="486" class="t">Success-conditioned selection</text><text x="447" y="518" class="s">Keep y(τ)=1 futures</text><text x="447" y="544" class="s">Task-balanced weighting</text>
+  <path d="M675 505 H765" class="arr"/>
+  <rect x="765" y="450" width="340" height="110" rx="16" fill="#f3e8ff" stroke="#9333ea" class="box"/>
+  <text x="797" y="486" class="t">Self-imagination flow matching</text><text x="797" y="518" class="s">Fit world model to successful F<tspan baseline-shift="sub">t</tspan></text><text x="797" y="544" class="s">Update ψ only; keep φ frozen</text>
+  <path d="M935 450 V355 H465 V280" class="dash"/>
+  <text x="85" y="596" class="s">No critic, reward model, candidate ranking, or inference-time graph change.</text>
+</svg>

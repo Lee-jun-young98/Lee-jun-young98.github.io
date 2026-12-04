@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">SageVLA-A2 unified autoregressive architecture</title>
+  <desc id="desc">Visual history, instruction, current observations and robot state enter one causal VLM. It generates structured text reasoning and learns future-first or action-first token orders. A flow-matching expert reads VLM key-value states and decodes continuous robot actions.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>
+      .h1{font:700 30px Arial,sans-serif;fill:#0f172a}.h2{font:700 20px Arial,sans-serif;fill:#0f172a}.t{font:16px Arial,sans-serif;fill:#1e293b}.s{font:14px Arial,sans-serif;fill:#475569}.box{stroke-width:2;rx:18}.arr{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#f8fafc"/>
+  <text x="60" y="55" class="h1">SageVLA-A2: one causal stream for reasoning, world modeling, and action</text>
+  <rect x="55" y="105" width="245" height="420" class="box" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="82" y="145" class="h2">Context prefix</text>
+  <rect x="82" y="175" width="190" height="55" rx="12" fill="#fff" stroke="#38bdf8"/><text x="103" y="208" class="t">Visual history</text>
+  <rect x="82" y="248" width="190" height="55" rx="12" fill="#fff" stroke="#38bdf8"/><text x="103" y="281" class="t">Optional demo</text>
+  <rect x="82" y="321" width="190" height="55" rx="12" fill="#fff" stroke="#38bdf8"/><text x="103" y="354" class="t">Instruction + mode</text>
+  <rect x="82" y="394" width="190" height="55" rx="12" fill="#fff" stroke="#38bdf8"/><text x="103" y="427" class="t">Multi-view images</text>
+  <rect x="82" y="467" width="190" height="38" rx="12" fill="#fff" stroke="#38bdf8"/><text x="103" y="492" class="t">Robot state</text>
+  <path d="M300 315 H365" class="arr"/>
+  <rect x="365" y="105" width="500" height="420" class="box" fill="#f3e8ff" stroke="#9333ea"/>
+  <text x="397" y="145" class="h2">Qwen3.5-4B autoregressive VLM</text>
+  <text x="397" y="174" class="s">Shared token space under a causal mask</text>
+  <rect x="405" y="205" width="420" height="70" rx="14" fill="#fff" stroke="#c084fc"/>
+  <text x="430" y="235" class="t">Structured text reasoning</text><text x="430" y="258" class="s">Memory M<tspan baseline-shift="sub">t</tspan> → Scene C<tspan baseline-shift="sub">t</tspan> → Subtask S<tspan baseline-shift="sub">t</tspan></text>
+  <path d="M615 275 V315" class="arr"/>
+  <rect x="405" y="320" width="195" height="130" rx="14" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="432" y="352" class="h2">IDM order</text><text x="432" y="384" class="t">Future image</text><text x="432" y="414" class="t">→ discrete action</text><text x="432" y="438" class="s">goal-directed planning</text>
+  <rect x="630" y="320" width="195" height="130" rx="14" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="657" y="352" class="h2">FDM order</text><text x="657" y="384" class="t">Discrete action</text><text x="657" y="414" class="t">→ future image</text><text x="657" y="438" class="s">forward dynamics</text>
+  <text x="490" y="495" class="s">IBQ image tokens + FAST action tokens</text>
+  <path d="M865 315 H920" class="arr"/>
+  <rect x="920" y="175" width="225" height="280" class="box" fill="#fee2e2" stroke="#e11d48"/>
+  <text x="948" y="215" class="h2">825M action expert</text>
+  <text x="948" y="250" class="t">Reads visible VLM K/V</text>
+  <text x="948" y="282" class="t">+ noisy action chunk</text>
+  <rect x="955" y="315" width="155" height="65" rx="14" fill="#fff" stroke="#fb7185"/>
+  <text x="978" y="342" class="t">Flow matching</text><text x="982" y="366" class="s">continuous decode</text>
+  <text x="970" y="420" class="h2">Robot action</text>
+  <path d="M1032 455 V530" class="arr"/>
+  <rect x="840" y="560" width="305" height="80" rx="16" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="870" y="593" class="t">Inference: reasoning / future optional</text>
+  <text x="870" y="620" class="s">Direct action: 128.6 ms per chunk</text>
+  <rect x="55" y="560" width="735" height="80" rx="16" fill="#fff" stroke="#94a3b8"/>
+  <text x="82" y="592" class="t">Training: mix future-first IDM and action-first FDM at 1:1</text>
+  <text x="82" y="620" class="s">Joint next-token prediction teaches planning and consequences before continuous decoding.</text>
+</svg>

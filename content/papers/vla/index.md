@@ -373,6 +373,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/rs-jepa-recursive-self-models-for-long-horizon-planning/architecture.svg)
 
+## [SageVLA-A2: Unified Autoregressive Reasoning for Zero-Shot Manipulation](/papers/vla/sagevla-a2-unified-autoregressive-reasoning)
+
+![](/papers/assets/vla/sagevla-a2-unified-autoregressive-reasoning/architecture.svg)
+
 ## [SageVLA-D0: High-Frequency Interaction-Aware Dexterous Manipulation](/papers/vla/sagevla-d0-dual-system-dexterous-manipulation)
 
 ![](/papers/assets/vla/sagevla-d0-dual-system-dexterous-manipulation/architecture.svg)
@@ -396,6 +400,10 @@ paper_sync: true
 ## [Self-Labeled Preference Transfer for Steerable Robot Manipulation](/papers/vla/self-labeled-preference-transfer-for-steerable-robot-manipulation)
 
 ![](/papers/assets/vla/self-labeled-preference-transfer-for-steerable-robot-manipulation/overview.svg)
+
+## [SIP: Aligning Imagination to Action in World Action Models](/papers/vla/sip-aligning-imagination-to-action)
+
+![](/papers/assets/vla/sip-aligning-imagination-to-action/architecture.svg)
 
 ## [SkeleWAM: Skeleton World-Action Modeling for Efficient Robotic Manipulation](/papers/vla/skelewam-skeleton-world-action-modeling)
 
