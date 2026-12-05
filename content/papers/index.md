@@ -651,13 +651,13 @@ paper_sync: true
 
 ![](/papers/assets/vlm/paddleocr-vl-1-8-document-parsing/architecture.png)
 
-### [QAPT: Question-Aware Path Tracing for Vision-Language Models](/papers/vlm/qapt-question-aware-path-tracing)
-
-![](/papers/assets/vlm/qapt-question-aware-path-tracing/qapt-pipeline.png)
-
 ### [PhysCount: Do MLLMs Count Visual Appearances or Physical Entities?](/papers/vlm/physcount-do-mllms-count-visual-appearances-or-physical-entities)
 
 ![](/papers/assets/vlm/physcount-do-mllms-count-visual-appearances-or-physical-entities/physcount-pipeline.svg)
+
+### [QAPT: Question-Aware Path Tracing for Vision-Language Models](/papers/vlm/qapt-question-aware-path-tracing)
+
+![](/papers/assets/vlm/qapt-question-aware-path-tracing/qapt-pipeline.png)
 
 ### [Read Together, Answer Apart: How Earlier Questions Help Vision-Language Models Look](/papers/vlm/read-together-answer-apart)
 
