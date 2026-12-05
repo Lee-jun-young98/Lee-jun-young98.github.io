@@ -59,6 +59,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/bicat-bimanual-coordination-action-tokenization/architecture.png)
 
+### [CASC: Cross-Attention Safety Critic for Failure Prediction and Mitigation](/papers/vla/casc-cross-attention-safety-critic)
+
+![](/papers/assets/vla/casc-cross-attention-safety-critic/architecture.svg)
+
 ### [Catch Me If You Can: Real-Time Feedback Denoising for Responsive VLAs](/papers/vla/catch-me-if-you-can-real-time-feedback-denoising-for-responsive-vlas)
 
 ### [Causal Analysis of Robot Foundation Models Enables Efficiency Gains](/papers/vla/causal-analysis-of-robot-foundation-models-enables-efficiency-gains)
@@ -206,6 +210,10 @@ paper_sync: true
 ### [HuRo: Robotizing Human Videos for Scalable VLA Pretraining](/papers/vla/huro-robotizing-human-videos-for-scalable-vla-pretraining)
 
 ### [IMLE-VLA: Fast Single-Step Action Generation for Vision-Language-Action Policies](/papers/vla/imle-vla-fast-single-step-action-generation-for-vision-language-action-policies)
+
+### [InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning](/papers/vla/insync-system1-system2-agentic-robotics-rl)
+
+![](/papers/assets/vla/insync-system1-system2-agentic-robotics-rl/architecture.svg)
 
 ### [InteractVLA: Turning VLAs into Interactive Tools for Agentic Robotic Manipulation](/papers/vla/interactvla-interactive-agentic-manipulation)
 
