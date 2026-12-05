@@ -93,6 +93,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/mmsearch-opd-long-horizon-multimodal-search-agents/mmsearch-opd-pipeline.svg)
 
+## [Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning](/papers/vlm/not-all-tokens-are-worth-seeing-halotok)
+
+![](/papers/assets/vlm/not-all-tokens-are-worth-seeing-halotok/halotok-architecture.svg)
+
 ## [OccludeBench: Can VLMs Find What's Missing?](/papers/vlm/occludebench-can-vlms-find-whats-missing)
 
 ![](/papers/assets/vlm/occludebench-can-vlms-find-whats-missing/occludebench-diagnostic-pipeline.svg)
