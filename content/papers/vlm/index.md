@@ -51,6 +51,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/from-patching-to-pruning-visual-computation-in-vision-language-models/p2p-architecture.svg)
 
+## [FastLVU: Fast Long-Video Understanding via Parametric Memory Retrieval](/papers/vlm/fastlvu-parametric-memory-retrieval)
+
+![](/papers/assets/vlm/fastlvu-parametric-memory-retrieval/fastlvu-architecture.svg)
+
 ## [GazeLens for Efficient Egocentric Video Question Answering with Simple Gaze-Driven Adaptive Token Reduction](/papers/vlm/gazelens-efficient-egocentric-video-question-answering)
 
 ![](/papers/assets/vlm/gazelens-efficient-egocentric-video-question-answering/gazelens-architecture.svg)
