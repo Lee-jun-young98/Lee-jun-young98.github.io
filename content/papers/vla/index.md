@@ -279,6 +279,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/multi-dimensional-featurizers-for-robot-foundation-models/overview.svg)
 
+## [Next-WAM: Any-to-any World Action Model for Robotic Manipulation](/papers/vla/next-wam-any-to-any-world-action-model)
+
+![](/papers/assets/vla/next-wam-any-to-any-world-action-model/architecture.svg)
+
 ## [Noise Space Learning for VLA Adaptation](/papers/vla/noise-space-learning-for-vla-adaptation)
 
 ![](/papers/assets/vla/noise-space-learning-for-vla-adaptation/overview.svg)
@@ -468,6 +472,10 @@ paper_sync: true
 ## [TempoBridge: Language-Guided Tempo Control for Vision-Language-Action Policies](/papers/vla/tempobridge-language-guided-tempo-control)
 
 ![](/papers/assets/vla/tempobridge-language-guided-tempo-control/overview.svg)
+
+## [Think Less, Act Better: Adaptive Reasoning for Vision-Language-Action Models](/papers/vla/think-less-act-better-aware)
+
+![](/papers/assets/vla/think-less-act-better-aware/architecture.svg)
 
 ## [ThinkWAM: Rethinking Latent Futures for Action Refinement](/papers/vla/thinkwam-proposal-rethink-refine)
 
