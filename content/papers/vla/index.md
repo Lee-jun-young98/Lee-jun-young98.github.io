@@ -117,6 +117,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/diwali-latent-action-world-model/architecture.png)
 
+## [DOLA: Latent Action Representation Learning from Delta Observations](/papers/vla/dola-delta-observation-latent-actions)
+
+![](/papers/assets/vla/dola-delta-observation-latent-actions/architecture.svg)
+
 ## [DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies](/papers/vla/driftopd-sequence-level-reverse-kl-distillation-for-one-step-vla-policies)
 
 ![](/papers/assets/vla/driftopd-sequence-level-reverse-kl-distillation-for-one-step-vla-policies/overview.svg)
@@ -326,6 +330,10 @@ paper_sync: true
 ## [ProactiveVLA: Augmenting Embodied Memory through Proactive Environment Exploration](/papers/vla/proactivevla-proactive-environment-exploration)
 
 ![](/papers/assets/vla/proactivevla-proactive-environment-exploration/overview.svg)
+
+## [Ψ₀.₁: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation](/papers/vla/psi-0-1-steerable-humanoid-vla)
+
+![](/papers/assets/vla/psi-0-1-steerable-humanoid-vla/architecture.svg)
 
 ## [Quantize by Doing: Task-Guided Mixed-Precision Quantization of Vision-Language-Action Models](/papers/vla/quantize-by-doing-task-guided-mixed-precision-vla-quantization)
 
