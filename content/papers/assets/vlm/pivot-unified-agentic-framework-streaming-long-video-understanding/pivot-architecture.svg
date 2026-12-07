@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">PIVOT streaming video agent architecture</title>
+  <desc id="desc">Streaming video chunks are summarized into bounded structured memory. For every active question, a planner retrieves memory, analyzes the current chunk, reflects, and decides to answer or defer.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+    <linearGradient id="memory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
+    <linearGradient id="planner" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+    <style>
+      .title{font:700 34px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}.subtitle{font:500 18px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#475569}.stage{font:700 22px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#1e293b}.label{font:700 19px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}.small{font:500 16px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#334155}.tiny{font:500 14px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#475569}.box{stroke:#94a3b8;stroke-width:2}.flow{fill:none;stroke:#475569;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#7c3aed;stroke-width:3;stroke-dasharray:9 8;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" rx="28" fill="url(#bg)"/>
+  <text x="80" y="72" class="title">PIVOT: 제한된 기억 위에서 답변 시점을 결정하는 streaming video agent</text>
+  <text x="80" y="108" class="subtitle">Strict sequential access · 50K token-equivalent shared memory · past / present / future 질문을 하나의 action loop로 처리</text>
+
+  <rect x="70" y="150" width="1460" height="300" rx="24" fill="#ffffff" class="box" filter="url(#shadow)"/>
+  <text x="100" y="190" class="stage">1. Streaming memory maintenance — 매 chunk마다 먼저 실행</text>
+  <rect x="105" y="225" width="230" height="150" rx="18" fill="#e0f2fe" class="box"/>
+  <text x="220" y="270" text-anchor="middle" class="label">연속 video stream</text>
+  <text x="220" y="305" text-anchor="middle" class="small">C₁ → C₂ → … → Cₖ</text>
+  <text x="220" y="338" text-anchor="middle" class="tiny">현재 chunk + 짧은 overlap</text>
+  <path d="M335 300 H410" class="flow"/>
+  <rect x="415" y="225" width="245" height="150" rx="18" fill="#cffafe" class="box"/>
+  <text x="538" y="270" text-anchor="middle" class="label">Memory manager</text>
+  <text x="538" y="304" text-anchor="middle" class="small">장면 요약 · 인물 갱신</text>
+  <text x="538" y="337" text-anchor="middle" class="tiny">raw frame은 처리 뒤 폐기</text>
+  <path d="M660 300 H735" class="flow"/>
+  <rect x="740" y="210" width="590" height="180" rx="20" fill="url(#memory)" stroke="#3b82f6" stroke-width="3"/>
+  <text x="1035" y="248" text-anchor="middle" class="label">Bounded structured memory Mₖ</text>
+  <rect x="770" y="273" width="125" height="75" rx="12" fill="#fff" class="box"/><text x="833" y="303" text-anchor="middle" class="small">Frame</text><text x="833" y="327" text-anchor="middle" class="tiny">buffer</text>
+  <rect x="910" y="273" width="125" height="75" rx="12" fill="#fff" class="box"/><text x="973" y="303" text-anchor="middle" class="small">Scene</text><text x="973" y="327" text-anchor="middle" class="tiny">log</text>
+  <rect x="1050" y="273" width="125" height="75" rx="12" fill="#fff" class="box"/><text x="1113" y="303" text-anchor="middle" class="small">Character</text><text x="1113" y="327" text-anchor="middle" class="tiny">registry</text>
+  <rect x="1190" y="273" width="110" height="75" rx="12" fill="#fff" class="box"/><text x="1245" y="303" text-anchor="middle" class="small">Question</text><text x="1245" y="327" text-anchor="middle" class="tiny">evidence</text>
+  <rect x="1360" y="232" width="135" height="135" rx="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="1428" y="273" text-anchor="middle" class="small">Budget</text><text x="1428" y="300" text-anchor="middle" class="small">control</text><text x="1428" y="333" text-anchor="middle" class="tiny">reservoir</text>
+  <path d="M1360 300 H1332" class="flow"/>
+
+  <rect x="70" y="485" width="1460" height="340" rx="24" fill="#ffffff" class="box" filter="url(#shadow)"/>
+  <text x="100" y="527" class="stage">2. Agentic question processing — 활성 질문마다 반복</text>
+  <rect x="105" y="570" width="225" height="130" rx="18" fill="#fef3c7" class="box"/>
+  <text x="218" y="612" text-anchor="middle" class="label">질문 qᵢ 도착</text>
+  <text x="218" y="646" text-anchor="middle" class="small">유형 label 없음</text>
+  <text x="218" y="674" text-anchor="middle" class="tiny">past / present / future</text>
+  <path d="M330 635 H405" class="flow"/>
+  <rect x="410" y="555" width="280" height="160" rx="26" fill="url(#planner)" stroke="#7c3aed" stroke-width="3"/>
+  <text x="550" y="600" text-anchor="middle" class="label">Core planner</text>
+  <text x="550" y="636" text-anchor="middle" class="small">다음 action 선택</text>
+  <text x="550" y="670" text-anchor="middle" class="tiny">evidence 충분성 판단</text>
+  <rect x="760" y="545" width="205" height="80" rx="15" fill="#ede9fe" class="box"/><text x="863" y="578" text-anchor="middle" class="small">Memory retrieval</text><text x="863" y="602" text-anchor="middle" class="tiny">관련 과거 기록 검색</text>
+  <rect x="990" y="545" width="205" height="80" rx="15" fill="#e0f2fe" class="box"/><text x="1093" y="578" text-anchor="middle" class="small">Chunk analysis</text><text x="1093" y="602" text-anchor="middle" class="tiny">현재 관찰과 결합</text>
+  <rect x="1220" y="545" width="205" height="80" rx="15" fill="#fce7f3" class="box"/><text x="1323" y="578" text-anchor="middle" class="small">Reflection</text><text x="1323" y="602" text-anchor="middle" class="tiny">후보 답 검증</text>
+  <path d="M690 605 H752" class="flow"/><path d="M965 585 H982" class="flow"/><path d="M1195 585 H1212" class="flow"/>
+  <path d="M1320 625 C1320 690 750 740 690 660" class="dash"/>
+  <path d="M550 715 V758 H1030" class="flow"/>
+  <path d="M690 680 H1345 V710" class="flow"/>
+  <rect x="1040" y="718" width="170" height="78" rx="18" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+  <text x="1125" y="755" text-anchor="middle" class="label">ANSWER</text><text x="1125" y="780" text-anchor="middle" class="tiny">지금 답변</text>
+  <rect x="1260" y="718" width="170" height="78" rx="18" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+  <text x="1345" y="755" text-anchor="middle" class="label">DEFER</text><text x="1345" y="780" text-anchor="middle" class="tiny">다음 chunk 대기</text>
+  <path d="M1345 718 C1345 670 1470 650 1470 430 C1470 415 1450 405 1428 405" class="dash"/>
+  <text x="90" y="866" class="tiny">논문 Figure 2와 Sections 5.1–5.2를 바탕으로 재구성 · 별도 학습 없이 inference-only API pipeline</text>
+</svg>
