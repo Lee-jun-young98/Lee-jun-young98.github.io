@@ -605,13 +605,13 @@ paper_sync: true
 
 ![](/papers/assets/vlm/exemplar2vqa-scalable-exemplar-driven-visual-question-answering-generation/exemplar2vqa-pipeline.svg)
 
-### [From Patching to Pruning Visual Computation in Vision-Language Models](/papers/vlm/from-patching-to-pruning-visual-computation-in-vision-language-models)
-
-![](/papers/assets/vlm/from-patching-to-pruning-visual-computation-in-vision-language-models/p2p-architecture.svg)
-
 ### [FastLVU: Fast Long-Video Understanding via Parametric Memory Retrieval](/papers/vlm/fastlvu-parametric-memory-retrieval)
 
 ![](/papers/assets/vlm/fastlvu-parametric-memory-retrieval/fastlvu-architecture.svg)
+
+### [From Patching to Pruning Visual Computation in Vision-Language Models](/papers/vlm/from-patching-to-pruning-visual-computation-in-vision-language-models)
+
+![](/papers/assets/vlm/from-patching-to-pruning-visual-computation-in-vision-language-models/p2p-architecture.svg)
 
 ### [GazeLens for Efficient Egocentric Video Question Answering with Simple Gaze-Driven Adaptive Token Reduction](/papers/vlm/gazelens-efficient-egocentric-video-question-answering)
 
