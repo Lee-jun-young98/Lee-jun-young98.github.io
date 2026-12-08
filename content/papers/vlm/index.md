@@ -109,10 +109,6 @@ paper_sync: true
 
 ![](/papers/assets/vlm/omni-embed-mini-binding-modalities-without-forgetting/omni-embed-mini-architecture.svg)
 
-## [PIVOT: A Unified Agentic Framework for Streaming Long-Video Understanding](/papers/vlm/pivot-unified-agentic-framework-streaming-long-video-understanding)
-
-![](/papers/assets/vlm/pivot-unified-agentic-framework-streaming-long-video-understanding/pivot-architecture.svg)
-
 ## [OmniCapBench: A Deep-Structured Evaluation Framework for Fine-Grained Audio-Visual Captioning](/papers/vlm/omnicapbench-deep-structured-audio-visual-captioning-evaluation)
 
 ![](/papers/assets/vlm/omnicapbench-deep-structured-audio-visual-captioning-evaluation/omnicapbench-evaluation-pipeline.svg)
@@ -124,6 +120,10 @@ paper_sync: true
 ## [PhysCount: Do MLLMs Count Visual Appearances or Physical Entities?](/papers/vlm/physcount-do-mllms-count-visual-appearances-or-physical-entities)
 
 ![](/papers/assets/vlm/physcount-do-mllms-count-visual-appearances-or-physical-entities/physcount-pipeline.svg)
+
+## [PIVOT: A Unified Agentic Framework for Streaming Long-Video Understanding](/papers/vlm/pivot-unified-agentic-framework-streaming-long-video-understanding)
+
+![](/papers/assets/vlm/pivot-unified-agentic-framework-streaming-long-video-understanding/pivot-architecture.svg)
 
 ## [QAPT: Question-Aware Path Tracing for Vision-Language Models](/papers/vlm/qapt-question-aware-path-tracing)
 

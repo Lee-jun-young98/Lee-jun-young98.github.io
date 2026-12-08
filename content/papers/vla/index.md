@@ -331,10 +331,6 @@ paper_sync: true
 
 ![](/papers/assets/vla/proactivevla-proactive-environment-exploration/overview.svg)
 
-## [Ψ₀.₁: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation](/papers/vla/psi-0-1-steerable-humanoid-vla)
-
-![](/papers/assets/vla/psi-0-1-steerable-humanoid-vla/architecture.svg)
-
 ## [Quantize by Doing: Task-Guided Mixed-Precision Quantization of Vision-Language-Action Models](/papers/vla/quantize-by-doing-task-guided-mixed-precision-vla-quantization)
 
 ![](/papers/assets/vla/quantize-by-doing-task-guided-mixed-precision-vla-quantization/overview.svg)
@@ -564,3 +560,7 @@ paper_sync: true
 ## [Z-sight: Unifying Vision-Language-Action and Latent World Modeling](/papers/vla/z-sight-native-latent-world-action-model)
 
 ![](/papers/assets/vla/z-sight-native-latent-world-action-model/architecture.png)
+
+## [Ψ₀.₁: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation](/papers/vla/psi-0-1-steerable-humanoid-vla)
+
+![](/papers/assets/vla/psi-0-1-steerable-humanoid-vla/architecture.svg)
