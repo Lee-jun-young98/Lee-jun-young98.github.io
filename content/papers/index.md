@@ -739,6 +739,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/the-alignment-illusion-in-multimodal-large-language-models/alignment-illusion-pipeline.svg)
 
+### [TEMPURA: TEMPoral Understanding via Rerouting of Activations to Deeper Layers in Video MLLMs](/papers/vlm/tempura-temporal-understanding-rerouting-activations)
+
+![](/papers/assets/vlm/tempura-temporal-understanding-rerouting-activations/tempura-architecture.svg)
+
 ### [The Answer Knows Where to Look: Zooming before MLLMs Answer under Visual-Token Budgets](/papers/vlm/the-answer-knows-where-to-look-zooming-before-mllms-answer)
 
 ![](/papers/assets/vlm/the-answer-knows-where-to-look-zooming-before-mllms-answer/lookzoom-architecture.svg)

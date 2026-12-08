@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">TEMPURA 중간 층 시간 표현 라우팅 구조</title>
+  <desc id="desc">입력 영상이 동결된 비전 인코더를 통과한다. 마지막 층은 native connector로, probe-selected 중간 층은 세 종류 중 하나의 TEMPURA router로 전달된다. 두 경로의 token이 합쳐져 동결된 언어 decoder에 입력된다.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#334155"/></marker>
+    <style>
+      text{font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;fill:#172033} .h{font-size:38px;font-weight:700}.s{font-size:24px;font-weight:700}.b{font-size:20px}.sm{font-size:17px}.light{fill:#ffffff}.muted{fill:#cbd5e1}.box{stroke:#334155;stroke-width:2.5;rx:18}.arr{stroke:#334155;stroke-width:4;fill:none;marker-end:url(#arrow)}.dash{stroke:#7c3aed;stroke-width:4;stroke-dasharray:10 8;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="800" y="62" text-anchor="middle" class="h">TEMPURA: 사라지는 시간 단서를 중간 층에서 다시 전달</text>
+  <rect x="55" y="345" width="190" height="120" class="box" fill="#dbeafe"/>
+  <text x="150" y="393" text-anchor="middle" class="s">입력 영상</text><text x="150" y="429" text-anchor="middle" class="b">8 frame clip</text>
+  <path d="M245 405 H320" class="arr"/>
+  <rect x="320" y="130" width="390" height="550" class="box" fill="#ffffff"/>
+  <text x="515" y="176" text-anchor="middle" class="s">동결된 비전 인코더</text>
+  <rect x="375" y="220" width="280" height="82" class="box" fill="#e2e8f0"/><text x="515" y="270" text-anchor="middle" class="b">초기 층</text>
+  <path d="M515 302 V342" class="arr"/>
+  <rect x="355" y="350" width="320" height="105" class="box" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="515" y="391" text-anchor="middle" class="s">probe-selected 층 ℓ*</text><text x="515" y="426" text-anchor="middle" class="b">시간 방향 신호가 가장 풍부</text>
+  <path d="M515 455 V500" class="arr"/>
+  <rect x="375" y="508" width="280" height="82" class="box" fill="#e2e8f0"/><text x="515" y="558" text-anchor="middle" class="b">깊은 층</text>
+  <path d="M515 590 V625" class="arr"/>
+  <text x="515" y="658" text-anchor="middle" class="sm">마지막 층 L: 시간 신호 희석</text>
+  <path d="M675 402 H780" class="dash"/>
+  <rect x="780" y="215" width="370" height="375" class="box" fill="#faf5ff" stroke="#7c3aed"/>
+  <text x="965" y="258" text-anchor="middle" class="s">TEMPURA router Rθ</text>
+  <rect x="825" y="295" width="280" height="62" class="box" fill="#ffffff"/><text x="965" y="334" text-anchor="middle" class="b">Frame-MLP: frame별 평균</text>
+  <text x="965" y="390" text-anchor="middle" class="b">또는</text>
+  <rect x="825" y="410" width="280" height="62" class="box" fill="#ffffff"/><text x="965" y="449" text-anchor="middle" class="b">Attn-Pool: frame별 주의</text>
+  <text x="965" y="505" text-anchor="middle" class="b">또는</text>
+  <rect x="825" y="525" width="280" height="62" class="box" fill="#ffffff"/><text x="965" y="564" text-anchor="middle" class="b">LQCA: 전 frame 교차주의</text>
+  <path d="M710 625 H780 V680 H950" class="arr"/>
+  <rect x="795" y="620" width="300" height="88" class="box" fill="#dcfce7"/>
+  <text x="945" y="654" text-anchor="middle" class="b">native connector C</text><text x="945" y="686" text-anchor="middle" class="sm">Znative = C(H(L))</text>
+  <path d="M1150 402 H1240 V360" class="dash"/>
+  <text x="1215" y="420" text-anchor="middle" class="sm" fill="#7c3aed">Ztemp</text>
+  <path d="M1095 664 H1240 V450" class="arr"/>
+  <rect x="1240" y="300" width="300" height="210" class="box" fill="#ffedd5"/>
+  <text x="1390" y="350" text-anchor="middle" class="s">token 결합</text>
+  <text x="1390" y="398" text-anchor="middle" class="b">[ native ; relay ; text ]</text>
+  <text x="1390" y="438" text-anchor="middle" class="sm">native 경로는 유지</text><text x="1390" y="470" text-anchor="middle" class="sm">relay가 시간 evidence 보완</text>
+  <path d="M1390 510 V595" class="arr"/>
+  <rect x="1240" y="595" width="300" height="120" class="box" fill="#fee2e2"/>
+  <text x="1390" y="641" text-anchor="middle" class="s">동결된 언어 decoder</text><text x="1390" y="682" text-anchor="middle" class="b">시간 추론 답변</text>
+  <rect x="280" y="770" width="1040" height="78" rx="18" fill="#172033"/>
+  <text x="800" y="804" text-anchor="middle" class="b light">학습: router θ만 갱신 (약 1.1M 파라미터) · 추론: 중간 시간 단서와 마지막 층 의미 단서를 함께 사용</text>
+  <text x="800" y="834" text-anchor="middle" class="sm muted">논문 Figure 1·3 및 Equations 1–5를 바탕으로 재구성</text>
+</svg>
