@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">RoboMOPD specialist consolidation training loop</title>
+  <desc id="desc">A shared student gathers on-policy observations, routes conditional flow queries to task specialists, learns by analytic KL, reallocates rollout quotas by teacher gap, and reuses observations with refreshed flow states.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>
+      .t{font:700 28px Arial,sans-serif;fill:#0f172a}.h{font:700 18px Arial,sans-serif;fill:#0f172a}.b{font:15px Arial,sans-serif;fill:#334155}.s{font:13px Arial,sans-serif;fill:#475569}.box{stroke:#64748b;stroke-width:2;rx:14}.a{fill:#dbeafe}.g{fill:#dcfce7}.o{fill:#ffedd5}.p{fill:#f3e8ff}.r{fill:#fee2e2}.line{stroke:#334155;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.dash{stroke:#7c3aed;stroke-width:2.5;stroke-dasharray:7 6;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="55" y="48" class="t">RoboMOPD: 제한된 rollout으로 specialist들을 shared VLA에 통합</text>
+  <rect x="65" y="105" width="210" height="105" class="box a"/>
+  <text x="170" y="140" text-anchor="middle" class="h">Shared student</text><text x="170" y="168" text-anchor="middle" class="b">conditional flow ODE</text><text x="170" y="192" text-anchor="middle" class="s">action chunk → prefix 실행</text>
+  <rect x="345" y="105" width="210" height="105" class="box g"/>
+  <text x="450" y="140" text-anchor="middle" class="h">Robot / simulator</text><text x="450" y="168" text-anchor="middle" class="b">on-policy observation</text><text x="450" y="192" text-anchor="middle" class="s">image · proprio · instruction</text>
+  <rect x="625" y="90" width="245" height="135" class="box p"/>
+  <text x="747" y="125" text-anchor="middle" class="h">Query router</text><text x="747" y="153" text-anchor="middle" class="b">(oₜ, xτ, τ, task i)</text><text x="747" y="181" text-anchor="middle" class="s">student flow state sample</text><text x="747" y="204" text-anchor="middle" class="s">group i로 specialist 선택</text>
+  <rect x="940" y="75" width="200" height="165" class="box o"/>
+  <text x="1040" y="110" text-anchor="middle" class="h">Frozen specialists</text><text x="1040" y="142" text-anchor="middle" class="b">teacher 1</text><text x="1040" y="168" text-anchor="middle" class="b">teacher 2</text><text x="1040" y="194" text-anchor="middle" class="b">… teacher i</text><text x="1040" y="220" text-anchor="middle" class="s">task-routed velocity</text>
+  <path d="M275 157 H345" class="line"/><path d="M555 157 H625" class="line"/><path d="M870 157 H940" class="line"/>
+  <rect x="395" y="300" width="410" height="115" class="box r"/>
+  <text x="600" y="334" text-anchor="middle" class="h">Analytic KL flow distillation</text><text x="600" y="365" text-anchor="middle" class="b">Dₖₗ(qstudent ∥ qteacher) ∝ ‖vθ − vφᵢ‖²</text><text x="600" y="394" text-anchor="middle" class="s">같은 observation · flow state · time에서 velocity 비교</text>
+  <path d="M1040 240 V270 H760 V300" class="line"/><path d="M680 225 V275 H560 V300" class="line"/><path d="M395 357 H300 V210" class="line"/>
+  <rect x="65" y="490" width="310" height="120" class="box g"/>
+  <text x="220" y="525" text-anchor="middle" class="h">Gap-guided allocation</text><text x="220" y="554" text-anchor="middle" class="b">specialist 대비 상대 success gap</text><text x="220" y="582" text-anchor="middle" class="s">큰 gap → rollout quota + query share 증가</text>
+  <rect x="445" y="490" width="310" height="120" class="box p"/>
+  <text x="600" y="525" text-anchor="middle" class="h">Rollout reuse (R = 2)</text><text x="600" y="554" text-anchor="middle" class="b">observation pool 재사용</text><text x="600" y="582" text-anchor="middle" class="s">새 noise · flow state · teacher target 갱신</text>
+  <rect x="825" y="490" width="310" height="120" class="box a"/>
+  <text x="980" y="525" text-anchor="middle" class="h">다음 training round</text><text x="980" y="554" text-anchor="middle" class="b">총 trajectory / query budget 고정</text><text x="980" y="582" text-anchor="middle" class="s">추론에는 shared student만 배포</text>
+  <path d="M500 415 V455 H220 V490" class="line"/><path d="M600 415 V490" class="line"/><path d="M375 550 H445" class="line"/><path d="M755 550 H825" class="line"/><path d="M980 490 V455 H170 V210" class="dash"/>
+  <text x="55" y="660" class="b">Standard MOPD: 균등 allocation · R=1  →  RoboMOPD: gap 기반 allocation · refreshed reuse</text>
+  <text x="1140" y="680" text-anchor="end" class="s">논문 Figure 2·4, Algorithm 1, Eq. 2–9 기반 재구성</text>
+</svg>

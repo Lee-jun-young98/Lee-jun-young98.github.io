@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">EdgeWAM training and edge inference architecture</title>
+  <desc id="desc">Training uses all thirty video DiT blocks with future video and pointmap losses. Edge inference keeps the first sixteen blocks, grouped dynamic layer mixing, and a one-step kinematics-aware action decoder.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>
+      .t{font:700 28px Arial,sans-serif;fill:#0f172a}.h{font:700 19px Arial,sans-serif;fill:#0f172a}.b{font:15px Arial,sans-serif;fill:#334155}.s{font:13px Arial,sans-serif;fill:#475569}.box{stroke:#64748b;stroke-width:2;rx:14}.a{fill:#dbeafe}.g{fill:#dcfce7}.o{fill:#ffedd5}.p{fill:#f3e8ff}.muted{fill:#f1f5f9}.dash{stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 6;fill:none}.line{stroke:#334155;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="55" y="48" class="t">EdgeWAM: 학습은 깊게, edge 추론은 얕고 한 번에</text>
+  <rect x="35" y="75" width="1130" height="285" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="58" y="108" class="h">학습 경로</text>
+  <rect x="65" y="145" width="170" height="90" class="box a"/>
+  <text x="150" y="178" text-anchor="middle" class="h">Multi-view RGB</text><text x="150" y="204" text-anchor="middle" class="b">현재 + 미래 frame</text>
+  <rect x="65" y="255" width="170" height="65" class="box p"/>
+  <text x="150" y="282" text-anchor="middle" class="h">언어 · proprio</text><text x="150" y="304" text-anchor="middle" class="s">conditioning context</text>
+  <rect x="290" y="145" width="150" height="90" class="box a"/>
+  <text x="365" y="178" text-anchor="middle" class="h">Frozen VAE</text><text x="365" y="204" text-anchor="middle" class="b">video latent</text>
+  <rect x="500" y="130" width="250" height="125" class="box g"/>
+  <text x="625" y="164" text-anchor="middle" class="h">Wan2.2 Video DiT</text><text x="625" y="193" text-anchor="middle" class="b">30 blocks 전체 학습</text><text x="625" y="222" text-anchor="middle" class="s">first-frame-causal mask</text>
+  <rect x="820" y="105" width="270" height="70" class="box o"/>
+  <text x="955" y="134" text-anchor="middle" class="h">미래 video flow loss</text><text x="955" y="157" text-anchor="middle" class="s">dynamics prior</text>
+  <rect x="820" y="195" width="270" height="70" class="box o"/>
+  <text x="955" y="224" text-anchor="middle" class="h">현재 pointmap loss</text><text x="955" y="247" text-anchor="middle" class="s">training-only geometry</text>
+  <path d="M235 190 H290" class="line"/><path d="M440 190 H500" class="line"/><path d="M235 287 H460 Q485 287 500 235" class="line"/><path d="M750 175 H800 Q810 175 820 140" class="line"/><path d="M750 210 H820" class="line"/>
+  <rect x="35" y="385" width="1130" height="270" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="58" y="420" class="h">Edge 추론 경로 (Jetson Orin NX)</text>
+  <rect x="65" y="465" width="180" height="90" class="box a"/>
+  <text x="155" y="498" text-anchor="middle" class="h">현재 frame만</text><text x="155" y="525" text-anchor="middle" class="b">VAE → latent</text>
+  <rect x="300" y="450" width="230" height="120" class="box g"/>
+  <text x="415" y="484" text-anchor="middle" class="h">앞 16 DiT blocks</text><text x="415" y="512" text-anchor="middle" class="b">hidden 1 … hidden 16</text><text x="415" y="540" text-anchor="middle" class="s">deep 14 blocks 제거</text>
+  <rect x="585" y="450" width="240" height="120" class="box p"/>
+  <text x="705" y="484" text-anchor="middle" class="h">GDLM</text><text x="705" y="512" text-anchor="middle" class="b">2-layer group 공유 readout</text><text x="705" y="540" text-anchor="middle" class="s">concat + feature fusion</text>
+  <rect x="880" y="450" width="235" height="120" class="box o"/>
+  <text x="997" y="484" text-anchor="middle" class="h">One-step MLP</text><text x="997" y="512" text-anchor="middle" class="b">action chunk × 32</text><text x="997" y="540" text-anchor="middle" class="s">FK pose loss로 학습</text>
+  <path d="M245 510 H300" class="line"/><path d="M530 510 H585" class="line"/><path d="M825 510 H880" class="line"/>
+  <path d="M625 255 V385" class="dash"/>
+  <text x="650" y="315" class="s">학습된 shallow representation만 배포</text>
+  <text x="58" y="625" class="b">추론 제외: noisy future token · blocks 17–30 · pointmap head · iterative ActionDiT</text>
+  <text x="1140" y="680" text-anchor="end" class="s">논문 Figure 2 · §3.1–3.4 기반 재구성</text>
+</svg>

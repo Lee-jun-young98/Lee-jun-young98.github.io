@@ -137,6 +137,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/e0-5-geometry-native-world-action-model/overview.svg)
 
+### [EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation](/papers/vla/edgewam-efficient-one-step-edge-world-action-model)
+
+![](/papers/assets/vla/edgewam-efficient-one-step-edge-world-action-model/architecture.svg)
+
 ### [EM-WAM: Endogenous and Exogenous Memory for World Action Models](/papers/vla/em-wam-endogenous-exogenous-memory)
 
 ![](/papers/assets/vla/em-wam-endogenous-exogenous-memory/architecture.svg)
@@ -382,6 +386,10 @@ paper_sync: true
 ### [RoboDuo: Attempt, Check and Atomic Recovery through Code for Vision-Language-Action Models](/papers/vla/roboduo-attempt-check-and-atomic-recovery)
 
 ![](/papers/assets/vla/roboduo-attempt-check-and-atomic-recovery/overview.svg)
+
+### [RoboMOPD: Interaction-Efficient Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models](/papers/vla/robomopd-multi-teacher-on-policy-distillation)
+
+![](/papers/assets/vla/robomopd-multi-teacher-on-policy-distillation/architecture.svg)
 
 ### [Rollback: Experience Backtracking in World Models for Policy Improvement](/papers/vla/rollback-experience-backtracking-in-world-models)
 
