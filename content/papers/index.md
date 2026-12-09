@@ -591,6 +591,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/beyond-modality-preference-controlling-multimodal-arbitration/arbitration-head-steering.svg)
 
+### [Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding](/papers/vlm/bigger-is-not-better-counterfactual-visual-grounding)
+
+![](/papers/assets/vlm/bigger-is-not-better-counterfactual-visual-grounding/visarb-architecture.svg)
+
 ### [BioLoom: Scaling Biomedical Vision-Language Models by Learning from the Structure of Scientific Articles](/papers/vlm/bioloom-structure-aware-biomedical-vision-language-pretraining)
 
 ![](/papers/assets/vlm/bioloom-structure-aware-biomedical-vision-language-pretraining/bioloom-architecture.svg)
