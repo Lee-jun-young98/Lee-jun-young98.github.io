@@ -743,13 +743,13 @@ paper_sync: true
 
 ![](/papers/assets/vlm/syn-omni-structured-specialization-and-progressive-collaboration-for-omnimodal-embeddings/syn-omni-architecture.svg)
 
-### [The Alignment Illusion in Multimodal Large Language Models](/papers/vlm/the-alignment-illusion-in-multimodal-large-language-models)
-
-![](/papers/assets/vlm/the-alignment-illusion-in-multimodal-large-language-models/alignment-illusion-pipeline.svg)
-
 ### [TEMPURA: TEMPoral Understanding via Rerouting of Activations to Deeper Layers in Video MLLMs](/papers/vlm/tempura-temporal-understanding-rerouting-activations)
 
 ![](/papers/assets/vlm/tempura-temporal-understanding-rerouting-activations/tempura-architecture.svg)
+
+### [The Alignment Illusion in Multimodal Large Language Models](/papers/vlm/the-alignment-illusion-in-multimodal-large-language-models)
+
+![](/papers/assets/vlm/the-alignment-illusion-in-multimodal-large-language-models/alignment-illusion-pipeline.svg)
 
 ### [The Answer Knows Where to Look: Zooming before MLLMs Answer under Visual-Token Budgets](/papers/vlm/the-answer-knows-where-to-look-zooming-before-mllms-answer)
 
