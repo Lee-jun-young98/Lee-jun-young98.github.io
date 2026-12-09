@@ -41,6 +41,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/autopruner-agentic-depth-pruning-for-vlas/overview.svg)
 
+### [Awomo-0.5: Image/Video Generator 기반 World Action Model](/papers/vla/awomo-0-5-world-action-model)
+
+![](/papers/assets/vla/awomo-0-5-world-action-model/architecture.png)
+
 ### [Backtrack: Lightweight Recovery for Frozen VLAs](/papers/vla/backtrack-lightweight-recovery-for-frozen-vlas)
 
 ![](/papers/assets/vla/backtrack-lightweight-recovery-for-frozen-vlas/overview.svg)
@@ -460,6 +464,10 @@ paper_sync: true
 ### [SplatWAM: Real-Time 3D World-Action Modeling with Gaussian Tokens](/papers/vla/splatwam-real-time-3d-world-action-model)
 
 ![](/papers/assets/vla/splatwam-real-time-3d-world-action-model/architecture.png)
+
+### [StateWAM: Persistent World State for World Action Models](/papers/vla/statewam-persistent-world-state)
+
+![](/papers/assets/vla/statewam-persistent-world-state/architecture.svg)
 
 ### [SR-VLA: Stall-Reduced VLA Execution via Predicted-Input Lookahead and Selective KV Cache Repair](/papers/vla/sr-vla-predicted-input-lookahead-kv-repair)
 
