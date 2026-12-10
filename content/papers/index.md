@@ -209,6 +209,10 @@ paper_sync: true
 
 ### [GeoAAC: Geometry-Based Adaptive Action Chunking from Denoising Trajectories in VLA Policies](/papers/vla/geoaac-geometry-based-adaptive-action-chunking-from-denoising-trajectories)
 
+### [GPS-VLA: Grounded Perceptual and Symbolic Memory for VLA Models](/papers/vla/gps-vla-grounded-perceptual-symbolic-memory)
+
+![](/papers/assets/vla/gps-vla-grounded-perceptual-symbolic-memory/architecture.svg)
+
 ### [GT-VLA: Target-Conditioned Trace Guidance for Generalizable Robotic Manipulation](/papers/vla/gt-vla-target-conditioned-trace-guidance-for-generalizable-robotic-manipulation)
 
 ### [H-VLA: Hierarchical Vision-Language-Action Model with Key-Action Reasoning and Motion Planning in a Unified Action Space](/papers/vla/h-vla-hierarchical-vision-language-action-model-with-key-action-reasoning)
@@ -220,6 +224,10 @@ paper_sync: true
 ### [HIL-UMI: Bringing Human-in-the-Loop Post-Training of Vision-Language-Action Models to Universal Manipulation Interface](/papers/vla/hil-umi-human-in-the-loop-post-training-of-vision-language-action-models)
 
 ### [HuRo: Robotizing Human Videos for Scalable VLA Pretraining](/papers/vla/huro-robotizing-human-videos-for-scalable-vla-pretraining)
+
+### [Hy-Embodied-Apexio-1.0: Always-On PerAction with On-Demand Cognition](/papers/vla/hy-embodied-apexio-always-on-peraction)
+
+![](/papers/assets/vla/hy-embodied-apexio-always-on-peraction/architecture.png)
 
 ### [IMLE-VLA: Fast Single-Step Action Generation for Vision-Language-Action Policies](/papers/vla/imle-vla-fast-single-step-action-generation-for-vision-language-action-policies)
 
