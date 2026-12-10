@@ -463,10 +463,6 @@ paper_sync: true
 
 ![](/papers/assets/vla/splatwam-real-time-3d-world-action-model/architecture.png)
 
-## [StateWAM: Persistent World State for World Action Models](/papers/vla/statewam-persistent-world-state)
-
-![](/papers/assets/vla/statewam-persistent-world-state/architecture.svg)
-
 ## [SR-VLA: Stall-Reduced VLA Execution via Predicted-Input Lookahead and Selective KV Cache Repair](/papers/vla/sr-vla-predicted-input-lookahead-kv-repair)
 
 ![](/papers/assets/vla/sr-vla-predicted-input-lookahead-kv-repair/overview.svg)
@@ -474,6 +470,10 @@ paper_sync: true
 ## [STAR: Steering Action Representations with Proprioception for VLA Inference](/papers/vla/star-steering-action-representations)
 
 ![](/papers/assets/vla/star-steering-action-representations/overview.svg)
+
+## [StateWAM: Persistent World State for World Action Models](/papers/vla/statewam-persistent-world-state)
+
+![](/papers/assets/vla/statewam-persistent-world-state/architecture.svg)
 
 ## [SWAP: Stepwise Action Policy Routing for Vision-Language-Action Models](/papers/vla/swap-stepwise-action-policy-routing)
 
