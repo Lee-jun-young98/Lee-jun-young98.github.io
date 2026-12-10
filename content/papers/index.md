@@ -653,6 +653,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/how-far-are-we-from-removing-the-visual-encoder/encoder-free-scaling-overview.svg)
 
+### [How Native Are Native Vision-Language Models?](/papers/vlm/how-native-are-native-vision-language-models)
+
+![](/papers/assets/vlm/how-native-are-native-vision-language-models/native-vs-encoder-depth.svg)
+
 ### [How VLMs Plan What's Next](/papers/vlm/how-vlms-plan-whats-next)
 
 ![](/papers/assets/vlm/how-vlms-plan-whats-next/vlm-planning-mechanism.svg)
