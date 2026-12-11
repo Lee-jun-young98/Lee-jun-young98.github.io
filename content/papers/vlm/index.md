@@ -105,6 +105,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/mmsearch-opd-long-horizon-multimodal-search-agents/mmsearch-opd-pipeline.svg)
 
+## [Natural Emergence of Cross-Modal Features in VLM Residual Streams](/papers/vlm/natural-emergence-cross-modal-features-vlm-residual-streams)
+
+![](/papers/assets/vlm/natural-emergence-cross-modal-features-vlm-residual-streams/cross-modal-sae-pipeline.svg)
+
 ## [Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning](/papers/vlm/not-all-tokens-are-worth-seeing-halotok)
 
 ![](/papers/assets/vlm/not-all-tokens-are-worth-seeing-halotok/halotok-architecture.svg)

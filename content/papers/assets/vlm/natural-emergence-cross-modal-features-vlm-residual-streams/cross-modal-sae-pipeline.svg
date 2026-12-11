@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">VLM residual stream의 cross-modal sparse feature 발견과 활용 파이프라인</title>
+  <desc id="desc">이미지와 캡션을 각각 VLM에 통과시킨 뒤 같은 Top-K sparse autoencoder로 분석하고, 시각 영역 및 텍스트 단어 선택성의 교집합으로 cross-modal feature를 찾은 다음 steering과 논리 판독에 사용하는 흐름</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .title{font:700 34px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}
+      .sub{font:500 17px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#475569}
+      .head{font:700 22px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}
+      .body{font:500 17px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#334155}
+      .small{font:500 15px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#475569}
+      .box{stroke-width:2.5;rx:22;ry:22}
+      .arrow{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#64748b;stroke-width:2.5;fill:none;stroke-dasharray:9 8;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="800" y="58" text-anchor="middle" class="title">보는 개념과 말하는 개념은 같은 방향을 쓰는가?</text>
+  <text x="800" y="91" text-anchor="middle" class="sub">표준 Top-K SAE로 VLM residual stream의 feature-level cross-modal correspondence를 검증</text>
+
+  <rect x="55" y="155" width="260" height="205" fill="#dbeafe" stroke="#2563eb" class="box"/>
+  <text x="185" y="194" text-anchor="middle" class="head">분리된 입력 pass</text>
+  <rect x="86" y="220" width="198" height="49" rx="12" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="185" y="251" text-anchor="middle" class="body">이미지 패치</text>
+  <rect x="86" y="286" width="198" height="49" rx="12" fill="#f5f3ff" stroke="#a78bfa"/>
+  <text x="185" y="317" text-anchor="middle" class="body">캡션 토큰</text>
+  <text x="185" y="389" text-anchor="middle" class="small">서로 다른 forward pass</text>
+  <text x="185" y="412" text-anchor="middle" class="small">image-conditioned 누출 방지</text>
+
+  <rect x="385" y="155" width="300" height="205" fill="#e0e7ff" stroke="#4f46e5" class="box"/>
+  <text x="535" y="194" text-anchor="middle" class="head">VLM residual stream</text>
+  <text x="535" y="235" text-anchor="middle" class="body">image / text activation h</text>
+  <g fill="#818cf8">
+    <circle cx="440" cy="286" r="16"/><circle cx="487" cy="286" r="16"/><circle cx="534" cy="286" r="16"/><circle cx="581" cy="286" r="16"/><circle cx="628" cy="286" r="16"/>
+  </g>
+  <text x="535" y="333" text-anchor="middle" class="small">7 checkpoints · late layer hook</text>
+
+  <rect x="760" y="135" width="320" height="245" fill="#fef3c7" stroke="#d97706" class="box"/>
+  <text x="920" y="178" text-anchor="middle" class="head">공유 Top-K SAE</text>
+  <text x="920" y="219" text-anchor="middle" class="body">z = TopK(Wenc(h − b) + benc)</text>
+  <text x="920" y="252" text-anchor="middle" class="body">ĥ = b + Wdec z</text>
+  <rect x="799" y="280" width="242" height="55" rx="13" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="920" y="314" text-anchor="middle" class="body">희소 latent z · 방향 dⱼ</text>
+  <text x="920" y="357" text-anchor="middle" class="small">reconstruction + AuxK만 학습</text>
+  <text x="920" y="405" text-anchor="middle" class="small">범주 supervision / alignment loss 없음</text>
+
+  <path d="M315 258 H385" class="arrow"/>
+  <path d="M685 258 H760" class="arrow"/>
+
+  <rect x="1135" y="125" width="410" height="290" fill="#ecfdf5" stroke="#059669" class="box"/>
+  <text x="1340" y="168" text-anchor="middle" class="head">동일 latent의 양쪽 선택성</text>
+  <rect x="1170" y="195" width="165" height="145" rx="16" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="1252" y="228" text-anchor="middle" class="body">시각 분기</text>
+  <text x="1252" y="260" text-anchor="middle" class="small">활성 patch ↔ bbox</text>
+  <text x="1252" y="286" text-anchor="middle" class="small">IoU · coverage</text>
+  <text x="1252" y="312" text-anchor="middle" class="small">category selectivity</text>
+  <rect x="1350" y="195" width="160" height="145" rx="16" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="1430" y="228" text-anchor="middle" class="body">텍스트 분기</text>
+  <text x="1430" y="260" text-anchor="middle" class="small">범주 단어 activation</text>
+  <text x="1430" y="286" text-anchor="middle" class="small">coverage</text>
+  <text x="1430" y="312" text-anchor="middle" class="small">token selectivity</text>
+  <text x="1340" y="378" text-anchor="middle" class="body">교집합 ⇒ cross-modal feature</text>
+  <path d="M1080 258 H1135" class="arrow"/>
+
+  <rect x="80" y="535" width="440" height="250" fill="#ffffff" stroke="#0f766e" class="box"/>
+  <text x="300" y="578" text-anchor="middle" class="head">Held-out 검증</text>
+  <text x="300" y="620" text-anchor="middle" class="body">COCOLogic-V2 · Pascal VOC · Open Images</text>
+  <text x="300" y="663" text-anchor="middle" class="body">객체 범주의 90% 이상에서 후보 발견</text>
+  <rect x="126" y="700" width="348" height="48" rx="12" fill="#f0fdfa" stroke="#14b8a6"/>
+  <text x="300" y="731" text-anchor="middle" class="small">후보·threshold를 discovery split에서 고정</text>
+
+  <rect x="585" y="535" width="430" height="250" fill="#ffffff" stroke="#be123c" class="box"/>
+  <text x="800" y="578" text-anchor="middle" class="head">Causal steering</text>
+  <text x="800" y="620" text-anchor="middle" class="body">h′ = h + αⱼ dⱼ</text>
+  <text x="800" y="663" text-anchor="middle" class="body">목표 개념 추가 · 반대 방향/clamp로 억제</text>
+  <text x="800" y="710" text-anchor="middle" class="small">Qwen/LLaVA best Regex: 68.8–83.4%</text>
+  <text x="800" y="741" text-anchor="middle" class="small">Qwen clamp: 67.9% 제거 · 90.7% 보존</text>
+
+  <rect x="1080" y="535" width="440" height="250" fill="#ffffff" stroke="#7c3aed" class="box"/>
+  <text x="1300" y="578" text-anchor="middle" class="head">Compositional readout</text>
+  <text x="1300" y="620" text-anchor="middle" class="body">image activation max-pool</text>
+  <text x="1300" y="654" text-anchor="middle" class="body">→ depth-4 decision tree</text>
+  <text x="1300" y="705" text-anchor="middle" class="small">Boolean 객체 규칙 balanced accuracy</text>
+  <text x="1300" y="741" text-anchor="middle" class="body">전체 90.7% · 경계 음성 73.7%</text>
+
+  <path d="M1340 415 C1340 470 300 465 300 535" class="dash"/>
+  <path d="M1340 415 C1340 480 800 470 800 535" class="dash"/>
+  <path d="M1340 415 C1340 480 1300 470 1300 535" class="dash"/>
+  <text x="800" y="850" text-anchor="middle" class="small">논문 Figure 1 및 식 (1)–(10)을 바탕으로 재구성 · 원문: arXiv:2612.17128</text>
+</svg>
