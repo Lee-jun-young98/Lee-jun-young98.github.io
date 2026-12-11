@@ -207,6 +207,10 @@ paper_sync: true
 
 ## [GeoAAC: Geometry-Based Adaptive Action Chunking from Denoising Trajectories in VLA Policies](/papers/vla/geoaac-geometry-based-adaptive-action-chunking-from-denoising-trajectories)
 
+## [GeoAlign-WAM: 4D Geometry–Action Alignment for Robust Robot Manipulation](/papers/vla/geoalign-wam-4d-geometry-action-alignment)
+
+![](/papers/assets/vla/geoalign-wam-4d-geometry-action-alignment/architecture.svg)
+
 ## [GPS-VLA: Grounded Perceptual and Symbolic Memory for VLA Models](/papers/vla/gps-vla-grounded-perceptual-symbolic-memory)
 
 ![](/papers/assets/vla/gps-vla-grounded-perceptual-symbolic-memory/architecture.svg)
@@ -570,6 +574,10 @@ paper_sync: true
 ## [When Plans Change, Remember: Replanning-Guided Visual Memory for Vision-Language-Action Models](/papers/vla/replanmem-vla-replanning-guided-visual-memory)
 
 ![](/papers/assets/vla/replanmem-vla-replanning-guided-visual-memory/overview.svg)
+
+## [WM4VLA: Real-Time VLAs with World Model Foresight](/papers/vla/wm4vla-real-time-world-model-foresight)
+
+![](/papers/assets/vla/wm4vla-real-time-world-model-foresight/architecture.svg)
 
 ## [WorldBridge: Bridging Video and Action for Task Generalization in World Action Models](/papers/vla/worldbridge-video-action-task-generalization)
 
