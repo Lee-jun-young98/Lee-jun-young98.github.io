@@ -695,6 +695,10 @@ paper_sync: true
 
 ### [Look Where It Counts: A Free, Label-Free Visual Evidence Signal for Fine-Grained Vision-Language Reasoning](/papers/vlm/look-where-it-counts-label-free-visual-evidence-for-fine-grained-vision-language-reasoning)
 
+### [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](/papers/vlm/mi-mmsearch-multi-image-vision-centric-benchmark)
+
+![](/papers/assets/vlm/mi-mmsearch-multi-image-vision-centric-benchmark/mi-mmsearch-pipeline.svg)
+
 ### [MIRA: Reinforcing Multimodal Reasoning via Deceptive Contextual Augmentation](/papers/vlm/mira-reinforcing-multimodal-reasoning-via-deceptive-contextual-augmentation)
 
 ![](/papers/assets/vlm/mira-reinforcing-multimodal-reasoning-via-deceptive-contextual-augmentation/mira-training-pipeline.svg)

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">MI-MMSearch 벤치마크 생성과 평가 파이프라인</title>
+  <desc id="desc">Wikidata와 Wikipedia에서 seed를 고르고 MasterGraph와 topology subgraph를 만든 뒤 visual-first 질문 생성과 검증을 거쳐 멀티모달 검색 에이전트를 평가하는 흐름</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#12213b"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1e3a5f"/><stop offset="1" stop-color="#24557a"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3d2d66"/><stop offset="1" stop-color="#6650a4"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174c4a"/><stop offset="1" stop-color="#238378"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#8bd5ff"/></marker>
+    <style>
+      .h{font:700 38px 'Segoe UI',Arial,sans-serif;fill:#f4f8ff}.sh{font:600 23px 'Segoe UI',Arial,sans-serif;fill:#dcecff}.t{font:19px 'Segoe UI',Arial,sans-serif;fill:#e8f1ff}.s{font:16px 'Segoe UI',Arial,sans-serif;fill:#b9cee8}.n{font:700 18px 'Segoe UI',Arial,sans-serif;fill:#071426}.box{stroke:#6fbce5;stroke-width:2}.arr{stroke:#8bd5ff;stroke-width:4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="70" y="70" class="h">MI-MMSearch: 이미지가 ‘필수 단서’가 되는 벤치마크</text>
+  <text x="70" y="105" class="s">논문 Figure 1–2와 Section 2를 바탕으로 재구성 · 별도 모델 학습 없음</text>
+
+  <rect x="70" y="155" width="260" height="210" rx="22" fill="url(#a)" class="box"/>
+  <circle cx="105" cy="190" r="18" fill="#8bd5ff"/><text x="99" y="197" class="n">1</text>
+  <text x="135" y="198" class="sh">Seed 선별</text>
+  <text x="95" y="245" class="t">Wikidata snapshot</text>
+  <text x="95" y="280" class="s">관계 밀도 · 이미지 이웃</text>
+  <text x="95" y="310" class="s">statement · sitelink</text>
+  <text x="95" y="340" class="s">시각 grounding 점수</text>
+
+  <rect x="390" y="155" width="300" height="210" rx="22" fill="url(#b)" class="box"/>
+  <circle cx="425" cy="190" r="18" fill="#c8b3ff"/><text x="419" y="197" class="n">2</text>
+  <text x="455" y="198" class="sh">MasterGraph</text>
+  <text x="415" y="245" class="t">깊이 2 BFS</text>
+  <text x="415" y="280" class="s">Wikidata relation</text>
+  <text x="415" y="310" class="s">Wikipedia hyperlink</text>
+  <text x="415" y="340" class="s">검증된 LLM densification</text>
+
+  <rect x="750" y="155" width="300" height="210" rx="22" fill="url(#b)" class="box"/>
+  <circle cx="785" cy="190" r="18" fill="#c8b3ff"/><text x="779" y="197" class="n">3</text>
+  <text x="815" y="198" class="sh">Topology 표본화</text>
+  <text x="775" y="248" class="t">path → 순차 multi-hop</text>
+  <text x="775" y="285" class="t">star → 다중 제약</text>
+  <text x="775" y="322" class="t">triangle → 교차 source</text>
+
+  <rect x="1110" y="155" width="420" height="210" rx="22" fill="url(#c)" class="box"/>
+  <circle cx="1145" cy="190" r="18" fill="#76e0cf"/><text x="1139" y="197" class="n">4</text>
+  <text x="1175" y="198" class="sh">Visual-first VQA</text>
+  <text x="1135" y="245" class="t">fact sheet + 이미지 + graph 구조</text>
+  <text x="1135" y="282" class="s">entity 이름 제거 · 이미지별 독립 단서</text>
+  <text x="1135" y="315" class="s">마지막 이미지에서 답까지 1–2 web hop</text>
+  <text x="1135" y="345" class="s">어느 이미지도 빼면 풀 수 없게 rewrite</text>
+
+  <path d="M330 260 H380" class="arr"/><path d="M690 260 H740" class="arr"/><path d="M1050 260 H1100" class="arr"/>
+
+  <rect x="170" y="455" width="600" height="270" rx="24" fill="#152b42" class="box"/>
+  <text x="205" y="505" class="sh">4단계 validation + 사람 검증</text>
+  <rect x="210" y="545" width="235" height="55" rx="12" fill="#214765"/><text x="232" y="580" class="t">① 정확 문자열 누출</text>
+  <rect x="485" y="545" width="235" height="55" rx="12" fill="#214765"/><text x="507" y="580" class="t">② 암시적 누출 audit</text>
+  <rect x="210" y="625" width="235" height="55" rx="12" fill="#214765"/><text x="232" y="660" class="t">③ 단일 정답성</text>
+  <rect x="485" y="625" width="235" height="55" rx="12" fill="#214765"/><text x="507" y="660" class="t">④ 외부 검색 필요성</text>
+
+  <rect x="850" y="425" width="680" height="350" rx="24" fill="#172c35" stroke="#76e0cf" stroke-width="3"/>
+  <text x="885" y="475" class="sh">출력: 339개 멀티이미지 agentic-search 문항</text>
+  <text x="885" y="515" class="s">1 image: 98 · 2 images: 144 · 3 images: 97</text>
+  <rect x="900" y="555" width="165" height="80" rx="15" fill="#24557a"/><text x="930" y="587" class="t">Image search</text><text x="933" y="615" class="s">entity grounding</text>
+  <rect x="1110" y="555" width="165" height="80" rx="15" fill="#6650a4"/><text x="1142" y="587" class="t">Text search</text><text x="1143" y="615" class="s">관계 · 사실 탐색</text>
+  <rect x="1320" y="555" width="165" height="80" rx="15" fill="#238378"/><text x="1352" y="587" class="t">Web visit</text><text x="1345" y="615" class="s">근거 확인 · 결합</text>
+  <path d="M1065 595 H1100" class="arr"/><path d="M1275 595 H1310" class="arr"/>
+  <path d="M1398 646 C1398 720 980 720 980 646" class="arr"/>
+  <text x="1035" y="750" class="s">검색 뒤 이미지를 다시 보는 interleaved reasoning</text>
+
+  <path d="M1320 365 V405 H785 V590 H840" class="arr"/>
+  <path d="M770 590 H840" class="arr"/>
+  <text x="70" y="845" class="s">평가: direct vs agent inference · 이미지 제거 · 도구 순서 제한 · 이미지 수 증가에 따른 정확도/odds 변화</text>
+</svg>
