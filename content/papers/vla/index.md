@@ -125,6 +125,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/dola-delta-observation-latent-actions/architecture.svg)
 
+## [DoS-VLA: Distilling Optimized Safety Policies into VLA Models](/papers/vla/dos-vla-distilled-optimized-safety-policies)
+
+![](/papers/assets/vla/dos-vla-distilled-optimized-safety-policies/architecture.svg)
+
 ## [DriftOPD: Sequence-Level Reverse-KL Distillation for One-Step VLA Policies](/papers/vla/driftopd-sequence-level-reverse-kl-distillation-for-one-step-vla-policies)
 
 ![](/papers/assets/vla/driftopd-sequence-level-reverse-kl-distillation-for-one-step-vla-policies/overview.svg)
@@ -224,6 +228,10 @@ paper_sync: true
 ![](/papers/assets/vla/hi3r-vla-grounding-semantics-actions-in-3d/architecture.svg)
 
 ## [HIL-UMI: Bringing Human-in-the-Loop Post-Training of Vision-Language-Action Models to Universal Manipulation Interface](/papers/vla/hil-umi-human-in-the-loop-post-training-of-vision-language-action-models)
+
+## [How Far Next: Interaction-Guided Adaptive Action Chunking](/papers/vla/how-far-next-interaction-guided-action-chunking)
+
+![](/papers/assets/vla/how-far-next-interaction-guided-action-chunking/architecture.svg)
 
 ## [HuRo: Robotizing Human Videos for Scalable VLA Pretraining](/papers/vla/huro-robotizing-human-videos-for-scalable-vla-pretraining)
 

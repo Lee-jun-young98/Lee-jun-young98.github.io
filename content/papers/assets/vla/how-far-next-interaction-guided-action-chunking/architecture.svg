@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">IGAC interaction-guided adaptive action chunking architecture</title>
+  <desc id="desc">Frozen VLA candidates feed a calibrated uncertainty path, robot feedback feeds an HSMM interaction path, and both determine an execution horizon before candidate zero is executed.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/></marker>
+    <style>.h{font:700 28px Arial,sans-serif;fill:#0f172a}.t{font:700 20px Arial,sans-serif;fill:#0f172a}.b{font:16px Arial,sans-serif;fill:#334155}.s{font:14px Arial,sans-serif;fill:#475569}.box{stroke:#334155;stroke-width:2;rx:16}.arr{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="60" y="55" class="h">IGAC: 예측 불일치 + 실제 상호작용으로 실행 길이 결정</text>
+  <rect x="55" y="105" width="180" height="120" class="box" fill="#dbeafe"/><text x="145" y="142" class="t" text-anchor="middle">입력</text><text x="145" y="172" class="b" text-anchor="middle">front / wrist RGB</text><text x="145" y="197" class="b" text-anchor="middle">instruction · proprio</text>
+  <path d="M235 165 H285" class="arr"/>
+  <rect x="285" y="95" width="225" height="140" class="box" fill="#e0e7ff"/><text x="397" y="135" class="t" text-anchor="middle">Frozen VLA</text><text x="397" y="166" class="b" text-anchor="middle">N=10 parallel chunks</text><text x="397" y="194" class="b" text-anchor="middle">길이 H · candidate 0 실행</text><text x="397" y="218" class="s" text-anchor="middle">action 값은 수정하지 않음</text>
+  <path d="M510 150 H570" class="arr"/>
+  <rect x="570" y="80" width="270" height="160" class="box" fill="#fef3c7"/><text x="705" y="118" class="t" text-anchor="middle">Candidate disagreement</text><text x="705" y="149" class="b" text-anchor="middle">translation / rotation entropy</text><text x="705" y="176" class="b" text-anchor="middle">gripper binary entropy</text><text x="705" y="203" class="b" text-anchor="middle">CDF calibration → uⱼ</text><text x="705" y="226" class="s" text-anchor="middle">switch·small-motion 가중치 wⱼ</text>
+  <rect x="55" y="350" width="220" height="150" class="box" fill="#dcfce7"/><text x="165" y="390" class="t" text-anchor="middle">실행 feedback</text><text x="165" y="422" class="b" text-anchor="middle">gripper width</text><text x="165" y="450" class="b" text-anchor="middle">EE motion / velocity</text><text x="165" y="478" class="b" text-anchor="middle">wrist token similarity</text>
+  <path d="M275 425 H345" class="arr"/>
+  <rect x="345" y="335" width="300" height="180" class="box" fill="#ccfbf1"/><text x="495" y="375" class="t" text-anchor="middle">Interaction HSMM</text><text x="495" y="408" class="b" text-anchor="middle">approach → closed → holding</text><text x="495" y="436" class="b" text-anchor="middle">empty grasp · release</text><text x="495" y="464" class="b" text-anchor="middle">stage + duration posterior</text><text x="495" y="492" class="s" text-anchor="middle">unresolved mismatch evidence eₜ</text>
+  <path d="M840 160 H935 V300" class="arr"/><path d="M645 425 H935 V360" class="arr"/>
+  <rect x="805" y="300" width="300" height="165" class="box" fill="#fee2e2"/><text x="955" y="340" class="t" text-anchor="middle">Budgeted prefix selector</text><text x="955" y="373" class="b" text-anchor="middle">Σ(wⱼuⱼ + λeₜmⱼ) ≤ B</text><text x="955" y="402" class="b" text-anchor="middle">motion lower bound 보정</text><text x="955" y="432" class="t" text-anchor="middle">실행 horizon h*</text>
+  <path d="M955 465 V535" class="arr"/>
+  <rect x="790" y="535" width="330" height="105" class="box" fill="#ede9fe"/><text x="955" y="575" class="t" text-anchor="middle">candidate 0의 앞 h* actions 실행</text><text x="955" y="607" class="b" text-anchor="middle">새 관측 → 다음 replanning</text>
+  <path d="M790 590 H165 V500" class="arr"/><text x="435" y="620" class="s" text-anchor="middle">실행 결과가 다음 HSMM posterior를 갱신하는 closed loop</text>
+  <text x="60" y="690" class="s">논문 Figure 2, §3.1–3.5, Algorithm 1을 바탕으로 재구성 · arXiv:2612.16123</text>
+</svg>
