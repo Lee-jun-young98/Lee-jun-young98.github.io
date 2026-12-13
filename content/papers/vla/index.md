@@ -179,6 +179,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/focusvla-future-intent-guided-view-routing/overview.svg)
 
+## [FocalRoute: Task-Conditioned Visual Token Routing for VLAs](/papers/vla/focalroute-task-conditioned-visual-token-routing)
+
+![](/papers/assets/vla/focalroute-task-conditioned-visual-token-routing/architecture.svg)
+
 ## [ForceWAM: Decoupling Future and Response Learning from Demo and Play Data](/papers/vla/forcewam-visual-wrench-futures-for-contact-rich-manipulation)
 
 ![](/papers/assets/vla/forcewam-visual-wrench-futures-for-contact-rich-manipulation/overview.svg)
@@ -300,6 +304,10 @@ paper_sync: true
 ## [MIKU: Training-Free Adaptation via Retrieval-Augmented Flow Steering](/papers/vla/miku-retrieval-augmented-flow-steering)
 
 ![](/papers/assets/vla/miku-retrieval-augmented-flow-steering/architecture.svg)
+
+## [MiDiVLA: Multi-Scale Decoupled Latent Actions from Internet Videos](/papers/vla/midivla-multiscale-decoupled-latent-actions)
+
+![](/papers/assets/vla/midivla-multiscale-decoupled-latent-actions/architecture.svg)
 
 ## [MiniWAM: Learning Compact Future Targets for Efficient World-Action Modeling](/papers/vla/miniwam-compact-future-targets-for-world-action-modeling)
 
