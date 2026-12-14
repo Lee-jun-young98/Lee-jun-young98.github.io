@@ -219,6 +219,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/geoalign-wam-4d-geometry-action-alignment/architecture.svg)
 
+## [Gesture-in-the-Loop: Continuous and Compositional VLA Interaction](/papers/vla/gesture-in-the-loop-continuous-vla-interaction)
+
+![](/papers/assets/vla/gesture-in-the-loop-continuous-vla-interaction/architecture.svg)
+
 ## [GPS-VLA: Grounded Perceptual and Symbolic Memory for VLA Models](/papers/vla/gps-vla-grounded-perceptual-symbolic-memory)
 
 ![](/papers/assets/vla/gps-vla-grounded-perceptual-symbolic-memory/architecture.svg)
@@ -318,6 +322,10 @@ paper_sync: true
 ## [Multi-Dimensional Featurizers Yield Fine-Grained Steering and Data Shaping in Robot Foundation Models](/papers/vla/multi-dimensional-featurizers-for-robot-foundation-models)
 
 ![](/papers/assets/vla/multi-dimensional-featurizers-for-robot-foundation-models/overview.svg)
+
+## [NetVLA: Networked VLA for Coordinated Multi-Robot Manipulation](/papers/vla/netvla-networked-multi-robot-manipulation)
+
+![](/papers/assets/vla/netvla-networked-multi-robot-manipulation/architecture.svg)
 
 ## [Next-WAM: Any-to-any World Action Model for Robotic Manipulation](/papers/vla/next-wam-any-to-any-world-action-model)
 
