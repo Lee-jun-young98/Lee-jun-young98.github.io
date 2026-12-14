@@ -175,13 +175,13 @@ paper_sync: true
 
 ## [Find Something You Can't Do: Agentic Real-World Reinforcement Learning for Self-Improving VLA Models](/papers/vla/find-agentic-real-world-reinforcement-learning-for-self-improving-vla-models)
 
-## [FocusVLA: Future-Intent Guided Dynamic View Routing for Vision-Language-Action Models](/papers/vla/focusvla-future-intent-guided-view-routing)
-
-![](/papers/assets/vla/focusvla-future-intent-guided-view-routing/overview.svg)
-
 ## [FocalRoute: Task-Conditioned Visual Token Routing for VLAs](/papers/vla/focalroute-task-conditioned-visual-token-routing)
 
 ![](/papers/assets/vla/focalroute-task-conditioned-visual-token-routing/architecture.svg)
+
+## [FocusVLA: Future-Intent Guided Dynamic View Routing for Vision-Language-Action Models](/papers/vla/focusvla-future-intent-guided-view-routing)
+
+![](/papers/assets/vla/focusvla-future-intent-guided-view-routing/overview.svg)
 
 ## [ForceWAM: Decoupling Future and Response Learning from Demo and Play Data](/papers/vla/forcewam-visual-wrench-futures-for-contact-rich-manipulation)
 
@@ -301,13 +301,13 @@ paper_sync: true
 
 ![](/papers/assets/vla/metawam-unified-robot-meta-frame/overview.svg)
 
-## [MIKU: Training-Free Adaptation via Retrieval-Augmented Flow Steering](/papers/vla/miku-retrieval-augmented-flow-steering)
-
-![](/papers/assets/vla/miku-retrieval-augmented-flow-steering/architecture.svg)
-
 ## [MiDiVLA: Multi-Scale Decoupled Latent Actions from Internet Videos](/papers/vla/midivla-multiscale-decoupled-latent-actions)
 
 ![](/papers/assets/vla/midivla-multiscale-decoupled-latent-actions/architecture.svg)
+
+## [MIKU: Training-Free Adaptation via Retrieval-Augmented Flow Steering](/papers/vla/miku-retrieval-augmented-flow-steering)
+
+![](/papers/assets/vla/miku-retrieval-augmented-flow-steering/architecture.svg)
 
 ## [MiniWAM: Learning Compact Future Targets for Efficient World-Action Modeling](/papers/vla/miniwam-compact-future-targets-for-world-action-modeling)
 
