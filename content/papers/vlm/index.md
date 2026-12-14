@@ -97,6 +97,10 @@ paper_sync: true
 
 ## [Look Where It Counts: A Free, Label-Free Visual Evidence Signal for Fine-Grained Vision-Language Reasoning](/papers/vlm/look-where-it-counts-label-free-visual-evidence-for-fine-grained-vision-language-reasoning)
 
+## [Looking Without Seeing: Visual Grounding Is Frozen at the Prompt in Vision-Language Models](/papers/vlm/looking-without-seeing-visual-grounding-frozen-at-prompt)
+
+![](/papers/assets/vlm/looking-without-seeing-visual-grounding-frozen-at-prompt/phase-resolved-grounding.svg)
+
 ## [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](/papers/vlm/mi-mmsearch-multi-image-vision-centric-benchmark)
 
 ![](/papers/assets/vlm/mi-mmsearch-multi-image-vision-centric-benchmark/mi-mmsearch-pipeline.svg)

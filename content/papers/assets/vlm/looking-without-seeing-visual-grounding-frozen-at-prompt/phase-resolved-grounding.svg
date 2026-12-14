@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">프롬프트와 생성 단계의 시각 grounding을 분리하는 실험 구조</title>
+  <desc id="desc">이미지 토큰과 질문 토큰을 입력한 뒤 정상 조건, 프롬프트 차단, 생성 차단을 비교하고 질문 토큰 상태 교란으로 시각 정보 위치를 추적한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/></marker>
+    <marker id="redArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
+    <style>
+      .t{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}.h{font-size:34px;font-weight:700}.sh{font-size:24px;font-weight:700}.b{font-size:20px}.s{font-size:17px}.box{rx:18;stroke-width:2}.flow{fill:none;stroke:#334155;stroke-width:4;marker-end:url(#arrow)}.cut{fill:none;stroke:#dc2626;stroke-width:5;stroke-dasharray:12 9}.lane{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2;rx:22}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <text x="800" y="55" text-anchor="middle" class="t h">Phase-resolved visual grounding: 언제 이미지 정보가 필요한가?</text>
+
+  <rect x="55" y="105" width="1490" height="265" class="lane"/>
+  <text x="90" y="145" class="t sh">1. 공통 프롬프트 인코딩</text>
+  <rect x="100" y="185" width="260" height="120" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="230" y="232" text-anchor="middle" class="t sh">이미지 토큰 I</text>
+  <text x="230" y="270" text-anchor="middle" class="t b">vision encoder 출력</text>
+  <rect x="480" y="185" width="290" height="120" class="box" fill="#ffedd5" stroke="#c2410c"/>
+  <text x="625" y="232" text-anchor="middle" class="t sh">질문 토큰 Q</text>
+  <text x="625" y="270" text-anchor="middle" class="t b">이미지를 읽어 상태에 저장</text>
+  <path d="M360 245 H475" class="flow"/>
+  <text x="417" y="222" text-anchor="middle" class="t s">I → Q attention</text>
+  <rect x="900" y="185" width="300" height="120" class="box" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="1050" y="232" text-anchor="middle" class="t sh">생성 토큰 Y</text>
+  <text x="1050" y="270" text-anchor="middle" class="t b">자기회귀 답변 / 설명</text>
+  <path d="M770 245 H895" class="flow"/>
+  <path d="M360 285 C590 355 820 350 900 285" class="flow"/>
+  <text x="715" y="345" text-anchor="middle" class="t s">generation-time image read</text>
+  <rect x="1275" y="185" width="220" height="120" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="1385" y="232" text-anchor="middle" class="t sh">출력</text>
+  <text x="1385" y="270" text-anchor="middle" class="t b">답 / 캡션</text>
+  <path d="M1200 245 H1270" class="flow"/>
+
+  <text x="70" y="420" class="t sh">2. 동일 모델, 차단 시점만 변경</text>
+  <rect x="55" y="450" width="465" height="240" class="lane"/>
+  <text x="287" y="492" text-anchor="middle" class="t sh">Base</text>
+  <rect x="90" y="530" width="110" height="65" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <rect x="230" y="530" width="110" height="65" class="box" fill="#ffedd5" stroke="#c2410c"/>
+  <rect x="370" y="530" width="110" height="65" class="box" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="145" y="570" text-anchor="middle" class="t b">I</text><text x="285" y="570" text-anchor="middle" class="t b">Q</text><text x="425" y="570" text-anchor="middle" class="t b">Y</text>
+  <path d="M200 562 H225" class="flow"/><path d="M340 562 H365" class="flow"/>
+  <text x="287" y="642" text-anchor="middle" class="t b">모든 단계에서 image access 유지</text>
+
+  <rect x="567" y="450" width="465" height="240" class="lane"/>
+  <text x="800" y="492" text-anchor="middle" class="t sh">Prompt-blind</text>
+  <rect x="602" y="530" width="110" height="65" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <rect x="742" y="530" width="110" height="65" class="box" fill="#ffedd5" stroke="#c2410c"/>
+  <rect x="882" y="530" width="110" height="65" class="box" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="657" y="570" text-anchor="middle" class="t b">I</text><text x="797" y="570" text-anchor="middle" class="t b">Q</text><text x="937" y="570" text-anchor="middle" class="t b">Y</text>
+  <path d="M712 562 H737" class="flow"/><path d="M852 562 H877" class="flow"/>
+  <path d="M714 515 L737 610" class="cut"/><text x="800" y="642" text-anchor="middle" class="t b">Q부터 I를 읽지 못함 → 시각 통합 제거</text>
+
+  <rect x="1080" y="450" width="465" height="240" class="lane"/>
+  <text x="1312" y="492" text-anchor="middle" class="t sh">Generation-blind</text>
+  <rect x="1115" y="530" width="110" height="65" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <rect x="1255" y="530" width="110" height="65" class="box" fill="#ffedd5" stroke="#c2410c"/>
+  <rect x="1395" y="530" width="110" height="65" class="box" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="1170" y="570" text-anchor="middle" class="t b">I</text><text x="1310" y="570" text-anchor="middle" class="t b">Q</text><text x="1450" y="570" text-anchor="middle" class="t b">Y</text>
+  <path d="M1225 562 H1250" class="flow"/><path d="M1365 562 H1390" class="flow"/>
+  <path d="M1378 515 L1410 610" class="cut"/><text x="1312" y="642" text-anchor="middle" class="t b">Q의 시각 상태는 유지, I의 KV만 퇴거</text>
+
+  <rect x="55" y="730" width="1490" height="125" class="lane"/>
+  <text x="90" y="775" class="t sh">3. Causal tracing</text>
+  <text x="90" y="817" class="t b">중간 깊이 질문 토큰 상태를 image-blind 상태 또는 다른 이미지의 상태로 교체</text>
+  <path d="M760 800 H1010" class="flow"/>
+  <rect x="1025" y="755" width="465" height="75" class="box" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="1257" y="785" text-anchor="middle" class="t b">답 손실 / donor 답 추종 측정</text>
+  <text x="1257" y="815" text-anchor="middle" class="t s">시각 정보가 Q residual stream에 고정되는 깊이 확인</text>
+  <text x="800" y="885" text-anchor="middle" class="t s">논문 Figure 1 · Equation 1 · Sections 3–4를 바탕으로 재구성</text>
+</svg>
