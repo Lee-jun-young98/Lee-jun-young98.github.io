@@ -31,6 +31,10 @@ paper_sync: true
 
 ## [Canonical Color as a Lens into Concept Decodability in Vision Encoders and VLMs](/papers/vlm/canonical-color-as-a-lens-into-concept-decodability-in-vision-encoders-and-vlms)
 
+## [DescripTok: Making Vision Tokens Human-Readable](/papers/vlm/descriptok-making-vision-tokens-human-readable)
+
+![](/papers/assets/vlm/descriptok-making-vision-tokens-human-readable/descriptok-architecture.png)
+
 ## [DiaVLo: Diagnosing Behaviours of Vision-Language Models](/papers/vlm/diavlo-diagnosing-behaviours-of-vision-language-models)
 
 ![](/papers/assets/vlm/diavlo-diagnosing-behaviours-of-vision-language-models/diavlo-diagnostic-pipeline.svg)
