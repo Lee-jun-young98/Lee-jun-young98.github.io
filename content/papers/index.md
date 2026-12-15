@@ -63,13 +63,13 @@ paper_sync: true
 
 ![](/papers/assets/vla/bicat-bimanual-coordination-action-tokenization/architecture.png)
 
-### [CASC: Cross-Attention Safety Critic for Failure Prediction and Mitigation](/papers/vla/casc-cross-attention-safety-critic)
-
-![](/papers/assets/vla/casc-cross-attention-safety-critic/architecture.svg)
-
 ### [CAPE-VLA: Progressive Robust Learning for Continuous-Action VLAs](/papers/vla/cape-vla-progressive-robust-learning)
 
 ![](/papers/assets/vla/cape-vla-progressive-robust-learning/architecture.svg)
+
+### [CASC: Cross-Attention Safety Critic for Failure Prediction and Mitigation](/papers/vla/casc-cross-attention-safety-critic)
+
+![](/papers/assets/vla/casc-cross-attention-safety-critic/architecture.svg)
 
 ### [Catch Me If You Can: Real-Time Feedback Denoising for Responsive VLAs](/papers/vla/catch-me-if-you-can-real-time-feedback-denoising-for-responsive-vlas)
 
