@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">CAPE-VLA robust training architecture</title>
+  <desc id="desc">A structured curriculum moves from clean data to atomic and compositional perturbations and back to clean-dominant recovery, while action-chunk maximum correntropy weights each temporal residual independently.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#334155"/></marker>
+    <style>.t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#0f172a}.h{font-size:28px;font-weight:700}.m{font-size:20px;font-weight:700}.s{font-size:16px}.box{stroke:#334155;stroke-width:2}.a{fill:none;stroke:#334155;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#64748b;stroke-width:2.5;stroke-dasharray:8 7;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="600" y="44" text-anchor="middle" class="t h">CAPE-VLA: Exposure Curriculum + Residual Influence Control</text>
+  <text x="45" y="91" class="t m">Structured Robust Curriculum Training (SRCT)</text>
+  <rect x="45" y="120" width="235" height="120" rx="16" class="box" fill="#dcfce7"/>
+  <text x="162" y="157" text-anchor="middle" class="t m">1 · Clean Acquisition</text><text x="162" y="191" text-anchor="middle" class="t s">nominal behavior first</text><text x="162" y="218" text-anchor="middle" class="t s">no perturbation</text>
+  <rect x="335" y="120" width="235" height="120" rx="16" class="box" fill="#dbeafe"/>
+  <text x="452" y="157" text-anchor="middle" class="t m">2 · Atomic Adaptation</text><text x="452" y="191" text-anchor="middle" class="t s">observation OR action</text><text x="452" y="218" text-anchor="middle" class="t s">OR environment</text>
+  <rect x="625" y="120" width="235" height="120" rx="16" class="box" fill="#ede9fe"/>
+  <text x="742" y="157" text-anchor="middle" class="t m">3 · Composition</text><text x="742" y="191" text-anchor="middle" class="t s">cross-channel mixtures</text><text x="742" y="218" text-anchor="middle" class="t s">increasing complexity</text>
+  <rect x="915" y="120" width="235" height="120" rx="16" class="box" fill="#fef3c7"/>
+  <text x="1032" y="157" text-anchor="middle" class="t m">4 · Recovery</text><text x="1032" y="191" text-anchor="middle" class="t s">clean-dominant data</text><text x="1032" y="218" text-anchor="middle" class="t s">retain weak mixtures</text>
+  <path d="M280 180 L335 180" class="a"/><path d="M570 180 L625 180" class="a"/><path d="M860 180 L915 180" class="a"/>
+  <rect x="45" y="305" width="250" height="170" rx="18" class="box" fill="#e0f2fe"/>
+  <text x="170" y="343" text-anchor="middle" class="t m">Training Input</text><text x="170" y="380" text-anchor="middle" class="t s">visual observation</text><text x="170" y="410" text-anchor="middle" class="t s">language instruction</text><text x="170" y="440" text-anchor="middle" class="t s">δobs · δact · δenv</text>
+  <rect x="375" y="305" width="250" height="170" rx="18" class="box" fill="#ede9fe"/>
+  <text x="500" y="343" text-anchor="middle" class="t m">Continuous-Action VLA</text><text x="500" y="380" text-anchor="middle" class="t s">Transformer / diffusion</text><text x="500" y="410" text-anchor="middle" class="t s">/ flow matching</text><text x="500" y="440" text-anchor="middle" class="t s">predict action chunk Âₜ</text>
+  <rect x="705" y="290" width="445" height="200" rx="18" class="box" fill="#fee2e2"/>
+  <text x="927" y="328" text-anchor="middle" class="t m">Action-Chunk Maximum Correntropy</text>
+  <rect x="738" y="355" width="88" height="72" rx="12" fill="#fff" stroke="#ef4444"/><text x="782" y="382" text-anchor="middle" class="t s">r₁</text><text x="782" y="410" text-anchor="middle" class="t s">w₁</text>
+  <rect x="842" y="355" width="88" height="72" rx="12" fill="#fff" stroke="#ef4444"/><text x="886" y="382" text-anchor="middle" class="t s">r₂</text><text x="886" y="410" text-anchor="middle" class="t s">w₂</text>
+  <text x="954" y="400" text-anchor="middle" class="t m">…</text>
+  <rect x="990" y="355" width="88" height="72" rx="12" fill="#fff" stroke="#ef4444"/><text x="1034" y="382" text-anchor="middle" class="t s">rₕ</text><text x="1034" y="410" text-anchor="middle" class="t s">wₕ</text>
+  <text x="927" y="464" text-anchor="middle" class="t s">wₕ ∝ exp(−‖rₕ‖² / 2σ²) · large residual → low influence</text>
+  <path d="M295 390 L375 390" class="a"/><path d="M625 390 L705 390" class="a"/>
+  <path d="M927 490 C927 555 500 555 500 475" class="dash"/><text x="710" y="548" text-anchor="middle" class="t s">position-wise weighted training gradient</text>
+  <rect x="300" y="580" width="600" height="90" rx="16" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="600" y="611" text-anchor="middle" class="t m">Inference</text><text x="600" y="640" text-anchor="middle" class="t s">original VLA architecture only · no perturbation generator</text><text x="600" y="662" text-anchor="middle" class="t s">no extra inference module or latency</text>
+  <path d="M500 475 L500 580" class="a"/>
+  <text x="600" y="700" text-anchor="middle" class="t s">SRCT controls which residuals are exposed; AC-MCC controls how strongly each residual updates the policy.</text>
+</svg>

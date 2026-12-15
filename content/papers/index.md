@@ -67,6 +67,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/casc-cross-attention-safety-critic/architecture.svg)
 
+### [CAPE-VLA: Progressive Robust Learning for Continuous-Action VLAs](/papers/vla/cape-vla-progressive-robust-learning)
+
+![](/papers/assets/vla/cape-vla-progressive-robust-learning/architecture.svg)
+
 ### [Catch Me If You Can: Real-Time Feedback Denoising for Responsive VLAs](/papers/vla/catch-me-if-you-can-real-time-feedback-denoising-for-responsive-vlas)
 
 ### [Causal Analysis of Robot Foundation Models Enables Efficiency Gains](/papers/vla/causal-analysis-of-robot-foundation-models-enables-efficiency-gains)
@@ -266,6 +270,10 @@ paper_sync: true
 ### [Juno: Taming Predictive Latents for Vision-Language-Action Models](/papers/vla/juno-taming-predictive-latents-for-vlas)
 
 ![](/papers/assets/vla/juno-taming-predictive-latents-for-vlas/overview.svg)
+
+### [KA-VLA: Kinematics-Aware Cross-Embodiment Transfer](/papers/vla/ka-vla-kinematics-aware-cross-embodiment-transfer)
+
+![](/papers/assets/vla/ka-vla-kinematics-aware-cross-embodiment-transfer/architecture.svg)
 
 ### [Kintsugi-VLA: Turning Failed Robot Rollouts into Recovery Data through Interventional Recoverability](/papers/vla/kintsugi-vla-turning-failed-robot-rollouts-into-recovery-data)
 

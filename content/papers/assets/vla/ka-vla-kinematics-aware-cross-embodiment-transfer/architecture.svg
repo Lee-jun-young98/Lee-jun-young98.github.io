@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">KA-VLA two-stage kinematics-aware architecture</title>
+  <desc id="desc">Synthetic Product-of-Exponentials geometry and joint states train a structure encoder with forward and inverse kinematics objectives, then frozen kinematic tokens condition a vision-language-action flow-matching expert.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#334155"/></marker>
+    <style>.t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#0f172a}.h{font-size:28px;font-weight:700}.m{font-size:20px;font-weight:700}.s{font-size:16px}.box{stroke:#334155;stroke-width:2}.a{fill:none;stroke:#334155;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#64748b;stroke-width:2.5;stroke-dasharray:8 7;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="600" y="43" text-anchor="middle" class="t h">KA-VLA: Kinematic Pretraining → Morphology-Conditioned Action</text>
+  <rect x="30" y="78" width="1140" height="265" rx="24" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="55" y="112" class="t m">Stage 1 · Synthetic Kinematic Representation Learning</text>
+  <rect x="65" y="150" width="200" height="125" rx="16" class="box" fill="#dbeafe"/>
+  <text x="165" y="185" text-anchor="middle" class="t m">Synthetic Arm</text><text x="165" y="218" text-anchor="middle" class="t s">POE screws ξ₁…ξₙ</text><text x="165" y="247" text-anchor="middle" class="t s">home pose M · joints q</text>
+  <rect x="335" y="145" width="235" height="135" rx="16" class="box" fill="#dcfce7"/>
+  <text x="452" y="182" text-anchor="middle" class="t m">Shared Tokenizer</text><text x="452" y="215" text-anchor="middle" class="t s">StructureEncoder(ξ, M)</text><text x="452" y="245" text-anchor="middle" class="t s">+ joint-state projection(q)</text>
+  <rect x="655" y="128" width="210" height="92" rx="16" class="box" fill="#fef3c7"/>
+  <text x="760" y="162" text-anchor="middle" class="t m">FK Branch</text><text x="760" y="193" text-anchor="middle" class="t s">pose + Jacobian</text>
+  <rect x="655" y="238" width="210" height="82" rx="16" class="box" fill="#ffedd5"/>
+  <text x="760" y="271" text-anchor="middle" class="t m">IK Branch</text><text x="760" y="300" text-anchor="middle" class="t s">target pose → Δq</text>
+  <rect x="935" y="150" width="195" height="125" rx="16" class="box" fill="#ede9fe"/>
+  <text x="1032" y="184" text-anchor="middle" class="t m">Analytic Targets</text><text x="1032" y="216" text-anchor="middle" class="t s">FK · Jacobian</text><text x="1032" y="246" text-anchor="middle" class="t s">updated-pose loss</text>
+  <path d="M265 212 L335 212" class="a"/><path d="M570 190 L655 174" class="a"/><path d="M570 235 L655 275" class="a"/><path d="M865 174 L935 194" class="a"/><path d="M865 279 L935 238" class="a"/>
+  <rect x="30" y="382" width="1140" height="288" rx="24" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="55" y="418" class="t m">Stage 2 · Morphology-Conditioned VLA Policy</text>
+  <rect x="65" y="462" width="195" height="135" rx="16" class="box" fill="#dbeafe"/>
+  <text x="162" y="497" text-anchor="middle" class="t m">Inputs</text><text x="162" y="530" text-anchor="middle" class="t s">images · instruction</text><text x="162" y="560" text-anchor="middle" class="t s">robot geometry · q</text>
+  <rect x="330" y="452" width="245" height="155" rx="16" class="box" fill="#dcfce7"/>
+  <text x="452" y="487" text-anchor="middle" class="t m">Kinematic Tokens</text><text x="452" y="522" text-anchor="middle" class="t s">frozen StructureEncoder</text><text x="452" y="552" text-anchor="middle" class="t s">+ trainable adapter</text><text x="452" y="582" text-anchor="middle" class="t s">joint-level prefix</text>
+  <rect x="650" y="452" width="245" height="155" rx="16" class="box" fill="#ede9fe"/>
+  <text x="772" y="487" text-anchor="middle" class="t m">VLM + Action Expert</text><text x="772" y="522" text-anchor="middle" class="t s">image · joint · text prefix</text><text x="772" y="552" text-anchor="middle" class="t s">flow-matching expert</text><text x="772" y="582" text-anchor="middle" class="t s">source-robot demonstrations</text>
+  <rect x="965" y="472" width="165" height="115" rx="16" class="box" fill="#fee2e2"/>
+  <text x="1047" y="507" text-anchor="middle" class="t m">Output</text><text x="1047" y="540" text-anchor="middle" class="t s">EEF targets</text><text x="1047" y="569" text-anchor="middle" class="t s">+ gripper chunk</text>
+  <path d="M260 530 L330 530" class="a"/><path d="M575 530 L650 530" class="a"/><path d="M895 530 L965 530" class="a"/>
+  <path d="M452 280 C452 350 452 380 452 452" class="dash"/><text x="468" y="367" class="t s">pretrained encoder transferred &amp; frozen</text>
+  <text x="600" y="699" text-anchor="middle" class="t s">Inference: target morphology + current joint state condition a shared EEF action interface; no target-policy fine-tuning</text>
+</svg>
