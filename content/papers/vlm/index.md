@@ -261,6 +261,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/visual-tokens-on-demand-multi-image-reasoning/mmvb-architecture.svg)
 
+## [VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images](/papers/vlm/visualreasoninggym-adaptive-verifiable-rlvr-datasets)
+
+![](/papers/assets/vlm/visualreasoninggym-adaptive-verifiable-rlvr-datasets/visualreasoninggym-pipeline.svg)
+
 ## [What Does Anti-Hallucination Training Buy? Saying Less, Cheap Pruning, and the Rest](/papers/vlm/what-does-anti-hallucination-training-buy)
 
 ![](/papers/assets/vlm/what-does-anti-hallucination-training-buy/audit-pipeline.svg)
