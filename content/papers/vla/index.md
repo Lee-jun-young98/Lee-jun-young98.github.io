@@ -99,6 +99,10 @@ paper_sync: true
 
 ## [Correcting WHERE, Preserving HOW: Compositional Generalization for Vision-Language-Action Models via Referential Guidance](/papers/vla/correcting-where-preserving-how-referential-guidance-for-vlas)
 
+## [Cosmos-Latent-Policy: Acting Through a Video World Model's Latent Gateway](/papers/vla/cosmos-latent-policy)
+
+![](/papers/assets/vla/cosmos-latent-policy/architecture.svg)
+
 ## [Coupling Execution Horizon and Sampling Depth in Flow-Matching VLA Policies](/papers/vla/horizon-depth-coupling-in-flow-matching-vla-policies)
 
 ![](/papers/assets/vla/horizon-depth-coupling-in-flow-matching-vla-policies/overview.svg)
@@ -246,6 +250,10 @@ paper_sync: true
 ![](/papers/assets/vla/how-far-next-interaction-guided-action-chunking/architecture.svg)
 
 ## [HuRo: Robotizing Human Videos for Scalable VLA Pretraining](/papers/vla/huro-robotizing-human-videos-for-scalable-vla-pretraining)
+
+## [HWM-0: Unified World Modeling for Scalable Robot Learning](/papers/vla/hwm-0-unified-world-modeling)
+
+![](/papers/assets/vla/hwm-0-unified-world-modeling/architecture.svg)
 
 ## [Hy-Embodied-Apexio-1.0: Always-On PerAction with On-Demand Cognition](/papers/vla/hy-embodied-apexio-always-on-peraction)
 

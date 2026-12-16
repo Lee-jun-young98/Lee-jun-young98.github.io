@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Cosmos-Latent-Policy의 두 단계 latent gateway 학습</title>
+  <desc id="desc">첫 단계에서 동결된 비디오 생성기가 query를 학습하고 둘째 단계에서 생성기를 제거한 뒤 visual과 query state로 action expert를 조건화하는 구조</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/></linearGradient>
+    <style>
+      .t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#0f172a}.h{font-size:30px;font-weight:700}.m{font-size:21px;font-weight:700}.s{font-size:16px}.tiny{font-size:14px}.box{stroke-width:2;rx:18}.arrow{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:8 7}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <text class="t h" x="55" y="55">Cosmos-Latent-Policy: generator로 gateway를 배우고, generator 없이 행동</text>
+  <rect class="box" x="50" y="95" width="1100" height="235" fill="#fff7ed" stroke="#f97316"/>
+  <text class="t m" x="80" y="130">Stage 1 · Imagine — 동결된 world model에서 query만 학습</text>
+  <rect class="box" x="85" y="165" width="190" height="105" fill="#ffffff" stroke="#94a3b8"/><text class="t s" x="115" y="202">Caption + 첫 frame</text><text class="t tiny" x="115" y="233">2.84M clips</text>
+  <rect class="box" x="335" y="155" width="220" height="125" fill="#eff6ff" stroke="#2563eb"/><text class="t s" x="375" y="195">Frozen reasoner</text><text class="t tiny" x="375" y="226">prompt encoding</text><text class="t tiny" x="375" y="250">text state는 전달 안 함</text>
+  <rect class="box" x="615" y="145" width="210" height="145" fill="#f5f3ff" stroke="#7c3aed"/><text class="t s" x="650" y="185">Latent gateway</text><text class="t s" x="650" y="216">256 queries</text><text class="t tiny" x="650" y="247">1.05M trainable params</text>
+  <rect class="box" x="885" y="155" width="220" height="125" fill="#f0fdf4" stroke="#16a34a"/><text class="t s" x="920" y="195">Frozen generator</text><text class="t tiny" x="920" y="226">future-video denoising</text><text class="t tiny" x="920" y="250">flow loss → query</text>
+  <path class="arrow" d="M275 217 H330"/><path class="arrow" d="M555 217 H610"/><path class="arrow" d="M825 217 H880"/>
+  <rect class="box" x="50" y="375" width="1100" height="255" fill="#f0fdfa" stroke="#0f766e"/>
+  <text class="t m" x="80" y="412">Stage 2 · Act — generator·VAE 제거, action supervision만 사용</text>
+  <rect class="box" x="85" y="450" width="215" height="115" fill="#ffffff" stroke="#94a3b8"/><text class="t s" x="115" y="486">Camera views</text><text class="t s" x="115" y="516">Instruction + state</text><text class="t tiny" x="115" y="544">9 embodiments</text>
+  <rect class="box" x="355" y="440" width="230" height="135" fill="#eff6ff" stroke="#2563eb"/><text class="t s" x="395" y="478">Fine-tuned reasoner</text><text class="t tiny" x="395" y="508">visual states Vₗ</text><text class="t tiny" x="395" y="535">query states Qₗ</text>
+  <rect class="box" x="650" y="430" width="220" height="155" fill="#f5f3ff" stroke="#7c3aed"/><text class="t s" x="688" y="470">Action expert</text><text class="t tiny" x="688" y="501">1.3B parameters</text><text class="t tiny" x="688" y="528">visual + query cross-attn</text><text class="t tiny" x="688" y="555">text는 직접 읽지 않음</text>
+  <rect class="box" x="935" y="450" width="170" height="115" fill="#ecfdf5" stroke="#059669"/><text class="t s" x="970" y="490">16 actions</text><text class="t tiny" x="970" y="520">10 Euler steps</text><text class="t tiny" x="970" y="545">video 생성 없음</text>
+  <path class="arrow" d="M300 507 H350"/><path class="arrow" d="M585 507 H645"/><path class="arrow" d="M870 507 H930"/>
+  <path class="arrow dash" d="M720 290 V425"/><text class="t tiny" x="738" y="356">Stage 1 query로 초기화</text>
+  <line x1="905" y1="370" x2="1085" y2="370" stroke="#dc2626" stroke-width="5"/><text class="t tiny" x="920" y="356" fill="#dc2626">Generator / VAE 제거</text>
+  <text class="t tiny" x="55" y="680">논문 Figure 2와 프로젝트 Method §2.1–2.3을 바탕으로 재구성 · 실선은 inference 흐름, 점선은 단계 간 query 전달</text>
+</svg>

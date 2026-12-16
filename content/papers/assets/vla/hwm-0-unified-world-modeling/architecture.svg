@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">HWM-0 통합 world-action 아키텍처</title>
+  <desc id="desc">지시와 관측을 VLM이 의미 표현으로 바꾸고, video branch가 미래 latent를 예측하며 action branch가 비디오 특징을 추가로 읽어 공유 행동을 생성하는 흐름</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+    <style>
+      .t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#0f172a}.h{font-size:30px;font-weight:700}.m{font-size:21px;font-weight:700}.s{font-size:16px}.tiny{font-size:14px}.box{stroke-width:2;rx:18}.arrow{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:8 7}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <text class="t h" x="60" y="55">HWM-0: 의미 이해 · 미래 예측 · 행동 생성을 하나의 world model로</text>
+  <rect class="box" x="55" y="105" width="210" height="210" fill="#fff7ed" stroke="#f97316"/>
+  <text class="t m" x="82" y="145">입력 경험</text>
+  <text class="t s" x="82" y="184">Task instruction</text><text class="t s" x="82" y="215">현재·과거 관측</text><text class="t s" x="82" y="246">Proprioception</text><text class="t s" x="82" y="277">human / robot / sim</text>
+  <rect class="box" x="335" y="105" width="290" height="210" fill="#eff6ff" stroke="#2563eb"/>
+  <text class="t m" x="370" y="145">Understanding branch</text>
+  <text class="t s" x="370" y="184">Embodied VLM</text><text class="t s" x="370" y="215">object · spatial relation</text><text class="t s" x="370" y="246">subtask · process grounding</text>
+  <rect x="370" y="266" width="220" height="32" rx="16" fill="#dbeafe"/><text class="t tiny" x="395" y="287">semantic representation</text>
+  <path class="arrow" d="M265 210 H330"/>
+  <rect class="box" x="705" y="90" width="420" height="225" fill="#f0fdf4" stroke="#16a34a"/>
+  <text class="t m" x="745" y="130">Video branch · latent flow matching</text>
+  <text class="t s" x="745" y="170">history packing → causal video VAE latent</text><text class="t s" x="745" y="201">Video DiT predicts future dynamics</text><text class="t s" x="745" y="232">비디오-only sample도 학습 가능</text>
+  <rect x="745" y="255" width="335" height="35" rx="17" fill="#dcfce7"/><text class="t tiny" x="785" y="278">미래 관측의 predictive visual features</text>
+  <path class="arrow" d="M625 175 H700"/>
+  <rect class="box" x="705" y="390" width="420" height="225" fill="#faf5ff" stroke="#9333ea"/>
+  <text class="t m" x="745" y="430">Action branch · 32-block Transformer</text>
+  <text class="t s" x="745" y="470">state token + 48 noisy action tokens @ 30 Hz</text><text class="t s" x="745" y="501">shared 20D EEF pose/opening</text><text class="t s" x="745" y="532">embodiment-specific native heads</text>
+  <rect x="745" y="555" width="335" height="35" rx="17" fill="#f3e8ff"/><text class="t tiny" x="795" y="578">48-step robot action chunk</text>
+  <path class="arrow" d="M625 250 C670 250 660 480 700 480"/>
+  <path class="arrow dash" d="M915 315 V385"/>
+  <text class="t tiny" x="930" y="350">비대칭 world→action attention</text>
+  <rect class="box" x="55" y="405" width="570" height="190" fill="#ffffff" stroke="#64748b"/>
+  <text class="t m" x="90" y="445">공동 학습과 시간 정렬</text>
+  <text class="t s" x="90" y="485">L = λvideo Lvideo + λaction Laction (가용 label만 masking)</text>
+  <text class="t s" x="90" y="520">Modality-aligned RoPE: video timestamp → action-step 축</text>
+  <text class="t s" x="90" y="555">학습: 의미 + 미래 + 행동 / 추론: task-conditioned control</text>
+  <path class="arrow" d="M625 520 H700"/>
+  <text class="t tiny" x="60" y="677">논문 Figure 2와 §2.1–2.4를 바탕으로 재구성 · 화살표는 조건화 및 feature 흐름</text>
+</svg>
