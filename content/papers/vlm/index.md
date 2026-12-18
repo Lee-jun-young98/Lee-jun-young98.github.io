@@ -269,6 +269,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/what-does-anti-hallucination-training-buy/audit-pipeline.svg)
 
+## [What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models](/papers/vlm/what-to-trust-what-to-learn-grounded-self-evolving-mllms)
+
+![](/papers/assets/vlm/what-to-trust-what-to-learn-grounded-self-evolving-mllms/grounded-curriculum-pipeline.svg)
+
 ## [What Transfers from Text to Vision? Capability Scaling Laws and Transfer Dynamics for VLMs](/papers/vlm/what-transfers-from-text-to-vision-capability-scaling-laws)
 
 ![](/papers/assets/vlm/what-transfers-from-text-to-vision-capability-scaling-laws/cdm-scaling-pipeline.svg)

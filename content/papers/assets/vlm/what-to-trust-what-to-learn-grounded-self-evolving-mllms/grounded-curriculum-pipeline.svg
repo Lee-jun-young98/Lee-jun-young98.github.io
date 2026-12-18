@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Grounded learning curriculum 재구성</title>
+  <desc id="desc">Frozen detector와 compiler가 supported answer set을 만들고, 두 동일한 Solver branch의 probe 향상도 차이로 Proposer를 갱신하며, 추론에는 Solver만 남는 학습 파이프라인</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f9fc"/><stop offset="1" stop-color="#eef3ff"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#23365d" flood-opacity="0.13"/></filter>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,0 L10,5.5 L0,11 Z" fill="#42587c"/></marker>
+    <style>
+      text{font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;fill:#17233b}.h{font-size:34px;font-weight:700}.s{font-size:24px;font-weight:700}.b{font-size:20px}.sm{font-size:17px}.box{rx:22;filter:url(#shadow)}.arr{stroke:#42587c;stroke-width:4;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:10 8}.train{fill:#fff4dd;stroke:#e7a83e;stroke-width:3}.evidence{fill:#e7f7ef;stroke:#29a56c;stroke-width:3}.model{fill:#eaf0ff;stroke:#5878d8;stroke-width:3}.probe{fill:#f3eaff;stroke:#8c5ac7;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="70" y="62" class="h">Grounded Learning Curriculum</text>
+  <text x="70" y="98" class="b">무엇을 믿을지 = 외부 시각 근거 · 무엇을 배울지 = 실제 probe 향상도</text>
+  <rect x="60" y="150" width="245" height="145" class="box evidence"/>
+  <text x="182" y="194" text-anchor="middle" class="s">비라벨 이미지 I</text>
+  <rect x="105" y="218" width="64" height="48" rx="8" fill="#bddfcf"/><circle cx="207" cy="241" r="24" fill="#89c9aa"/>
+  <path d="M116 257l20-20 18 13 14-10" stroke="#357a5b" stroke-width="4" fill="none"/><text x="255" y="252" text-anchor="middle" class="sm">COCO 사진</text>
+  <rect x="365" y="135" width="300" height="175" class="box evidence"/>
+  <text x="515" y="180" text-anchor="middle" class="s">Frozen RT-DETRv2</text><text x="515" y="220" text-anchor="middle" class="b">category + bounding box</text><text x="515" y="254" text-anchor="middle" class="sm">Solver와 독립된 visual witness</text><text x="515" y="282" text-anchor="middle" class="sm">학습 중에만 사용</text><path d="M305 222H360" class="arr"/>
+  <rect x="730" y="135" width="340" height="175" class="box evidence"/>
+  <text x="900" y="180" text-anchor="middle" class="s">Fixed question compiler</text><text x="900" y="220" text-anchor="middle" class="b">left/right + above/below</text><text x="900" y="254" text-anchor="middle" class="sm">candidate q와 supported set W(I,q)</text><text x="900" y="282" text-anchor="middle" class="sm">support 없는 질문 제거</text><path d="M665 222H725" class="arr"/>
+  <rect x="1135" y="135" width="395" height="175" class="box train"/>
+  <text x="1332" y="180" text-anchor="middle" class="s">Proposer πφ</text><text x="1332" y="220" text-anchor="middle" class="b">이미지 + 질문만 보고 점수화</text><text x="1332" y="254" text-anchor="middle" class="sm">W는 보지 않음 · B₀, B₁ 표본화</text><text x="1332" y="282" text-anchor="middle" class="sm">entropy가 아닌 progress로 갱신</text><path d="M1070 222H1130" class="arr"/>
+  <rect x="205" y="390" width="430" height="180" class="box model"/>
+  <text x="420" y="430" text-anchor="middle" class="s">Solver branch 0</text><text x="420" y="468" text-anchor="middle" class="b">같은 θ, optimizer, random state</text><text x="420" y="504" text-anchor="middle" class="b">B₀로 2회 update</text><text x="420" y="538" text-anchor="middle" class="sm">Lₛ = −log Σₐ∈W exp ℓθ(a|I,q)</text>
+  <rect x="965" y="390" width="430" height="180" class="box model"/>
+  <text x="1180" y="430" text-anchor="middle" class="s">Solver branch 1</text><text x="1180" y="468" text-anchor="middle" class="b">같은 θ, optimizer, random state</text><text x="1180" y="504" text-anchor="middle" class="b">B₁로 2회 update</text><text x="1180" y="538" text-anchor="middle" class="sm">Lₛ = −log Σₐ∈W exp ℓθ(a|I,q)</text>
+  <path d="M1260 310V350H420V385" class="arr"/><path d="M1400 310V350H1180V385" class="arr"/><path d="M900 310V365H610V385" class="arr dash"/><path d="M900 310V365H990V385" class="arr dash"/>
+  <rect x="570" y="630" width="460" height="130" class="box probe"/>
+  <text x="800" y="672" text-anchor="middle" class="s">64개 held-out probe P</text><text x="800" y="710" text-anchor="middle" class="b">U₀, U₁ = supported-set score 향상</text><text x="800" y="739" text-anchor="middle" class="sm">두 branch를 같은 probe로 비교</text><path d="M420 570V600H690V625" class="arr"/><path d="M1180 570V600H910V625" class="arr"/>
+  <rect x="1120" y="645" width="410" height="115" class="box train"/>
+  <text x="1325" y="690" text-anchor="middle" class="s">Δ = U₀ − U₁</text><text x="1325" y="728" text-anchor="middle" class="b">Proposer credit · Solver 계보는 fair coin</text><path d="M1030 695H1115" class="arr"/><path d="M1450 645V345H1465V315" class="arr dash"/>
+  <rect x="70" y="645" width="410" height="115" class="box model"/>
+  <text x="275" y="687" text-anchor="middle" class="s">추론</text><text x="275" y="725" text-anchor="middle" class="b">이미지 + 질문 → Solver → 답변</text><text x="275" y="748" text-anchor="middle" class="sm">detector·compiler·Proposer 제거</text>
+  <line x1="70" y1="820" x2="1530" y2="820" stroke="#b7c3d8" stroke-width="2"/><text x="70" y="858" class="sm">논문 Figure 3 및 Eq. (2)–(4)를 바탕으로 재구성 · 원본 이미지는 포함하지 않음</text>
+</svg>
