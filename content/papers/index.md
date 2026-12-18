@@ -157,6 +157,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/edgewam-efficient-one-step-edge-world-action-model/architecture.svg)
 
+### [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](/papers/vla/egocraft-human-experience-to-robot-skills)
+
+![](/papers/assets/vla/egocraft-human-experience-to-robot-skills/architecture.svg)
+
 ### [EM-WAM: Endogenous and Exogenous Memory for World Action Models](/papers/vla/em-wam-endogenous-exogenous-memory)
 
 ![](/papers/assets/vla/em-wam-endogenous-exogenous-memory/architecture.svg)
@@ -616,6 +620,10 @@ paper_sync: true
 ### [When Plans Change, Remember: Replanning-Guided Visual Memory for Vision-Language-Action Models](/papers/vla/replanmem-vla-replanning-guided-visual-memory)
 
 ![](/papers/assets/vla/replanmem-vla-replanning-guided-visual-memory/overview.svg)
+
+### [WAMology: What Matters in World Action Modeling](/papers/vla/wamology-what-matters-in-world-action-modeling)
+
+![](/papers/assets/vla/wamology-what-matters-in-world-action-modeling/architecture.svg)
 
 ### [WM4VLA: Real-Time VLAs with World Model Foresight](/papers/vla/wm4vla-real-time-world-model-foresight)
 

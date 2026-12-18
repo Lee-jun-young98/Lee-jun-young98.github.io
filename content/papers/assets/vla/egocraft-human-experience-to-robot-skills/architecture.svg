@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">EgoCraft supervision-aware VLA architecture</title>
+  <desc id="desc">Human and robot data are routed by supervision quality to a Qwen vision-language backbone, a Joint DiT, and three training losses for action, future vision, and VQA.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>.h{font:700 28px Arial,sans-serif;fill:#0f172a}.t{font:600 18px Arial,sans-serif;fill:#0f172a}.s{font:15px Arial,sans-serif;fill:#334155}.box{stroke:#475569;stroke-width:2;rx:18}.a{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="50" y="55" class="h">EgoCraft: 신뢰도에 따른 supervision routing</text>
+  <rect x="45" y="105" width="250" height="145" class="box" fill="#dbeafe"/>
+  <text x="70" y="145" class="t">입력 corpus</text><text x="70" y="180" class="s">인간 1인칭 영상 100K+ h</text><text x="70" y="207" class="s">로봇 trajectory · 공개 영상</text>
+  <rect x="45" y="300" width="250" height="270" class="box" fill="#fef3c7"/>
+  <text x="70" y="340" class="t">품질별 routing</text><text x="70" y="380" class="s">L1–L2: action + vision</text><text x="70" y="415" class="s">L3–L5: vision only</text><text x="70" y="450" class="s">정적 frame: embodied VQA</text><text x="70" y="495" class="s">낮은 품질 action은 mask</text><text x="70" y="525" class="s">영상 정보는 보존</text>
+  <rect x="400" y="105" width="330" height="145" class="box" fill="#e0e7ff"/>
+  <text x="435" y="145" class="t">Qwen3.5-VL-4B</text><text x="435" y="180" class="s">head/wrist image + instruction</text><text x="435" y="210" class="s">공통 conditioning cₜ · VQA head</text>
+  <rect x="400" y="300" width="330" height="270" class="box" fill="#dcfce7"/>
+  <text x="435" y="340" class="t">Joint DiT (~300M)</text><text x="435" y="380" class="s">state 1 + visual 196 + action 30 tokens</text><text x="435" y="415" class="s">4× cross-attention → joint attention</text><text x="435" y="455" class="s">미래 DINOv3 feature (t+1 s)</text><text x="435" y="490" class="s">52-D, 30-step action chunk</text><text x="435" y="530" class="s">flow matching 공동 denoising</text>
+  <rect x="850" y="120" width="300" height="120" class="box" fill="#fce7f3"/>
+  <text x="890" y="160" class="t">LQ: embodied VQA</text><text x="890" y="195" class="s">언어 grounding · 공간/객체 이해</text>
+  <rect x="850" y="300" width="300" height="120" class="box" fill="#cffafe"/>
+  <text x="890" y="340" class="t">LV: future visual</text><text x="890" y="375" class="s">action-free video도 학습에 기여</text>
+  <rect x="850" y="480" width="300" height="120" class="box" fill="#fee2e2"/>
+  <text x="890" y="520" class="t">LA: robot action</text><text x="890" y="555" class="s">검증된 channel → action chunk</text>
+  <path d="M295 175 H400" class="a"/><path d="M295 435 H400" class="a"/><path d="M565 250 V300" class="a"/><path d="M730 175 H850" class="a"/><path d="M730 390 H850" class="a"/><path d="M730 520 H850" class="a"/>
+  <text x="400" y="660" class="s">학습: LA + LV + LQ를 sample별 선택 · 추론: 실제 state/action encoder로 action chunk 출력</text>
+</svg>
