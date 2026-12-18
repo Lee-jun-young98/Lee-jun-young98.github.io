@@ -611,6 +611,10 @@ paper_sync: true
 
 ## [VLaRL: Augmenting Vision-Language-Action Models with Simulation-Trained Latent-Conditioned Residual RL](/papers/vla/vlarl-simulation-trained-latent-conditioned-residual-rl-for-vlas)
 
+## [WAMology: What Matters in World Action Modeling](/papers/vla/wamology-what-matters-in-world-action-modeling)
+
+![](/papers/assets/vla/wamology-what-matters-in-world-action-modeling/architecture.svg)
+
 ## [WEVO: World Model-Enabled VLA Optimization for Whole-Body Loco-Manipulation](/papers/vla/wevo-world-model-vla-optimization)
 
 ![](/papers/assets/vla/wevo-world-model-vla-optimization/architecture.png)
@@ -618,10 +622,6 @@ paper_sync: true
 ## [When Plans Change, Remember: Replanning-Guided Visual Memory for Vision-Language-Action Models](/papers/vla/replanmem-vla-replanning-guided-visual-memory)
 
 ![](/papers/assets/vla/replanmem-vla-replanning-guided-visual-memory/overview.svg)
-
-## [WAMology: What Matters in World Action Modeling](/papers/vla/wamology-what-matters-in-world-action-modeling)
-
-![](/papers/assets/vla/wamology-what-matters-in-world-action-modeling/architecture.svg)
 
 ## [WM4VLA: Real-Time VLAs with World Model Foresight](/papers/vla/wm4vla-real-time-world-model-foresight)
 
