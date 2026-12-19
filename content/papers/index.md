@@ -931,6 +931,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/who-says-what-symbolic-trimodal-binding-mechanisms-in-audio-visual-llms/trimodal-binding-pipeline.svg)
 
+### [Your Large Vision-Language Model Already Knows How to Localize Changes](/papers/vlm/your-large-vision-language-model-already-knows-how-to-localize-changes)
+
+![](/papers/assets/vlm/your-large-vision-language-model-already-knows-how-to-localize-changes/change-localization-pipeline.svg)
+
 ### [Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory](/papers/vlm/youtu-vl-2-native-multimodal-moe)
 
 ![](/papers/assets/vlm/youtu-vl-2-native-multimodal-moe/youtu-vl2-architecture.svg)

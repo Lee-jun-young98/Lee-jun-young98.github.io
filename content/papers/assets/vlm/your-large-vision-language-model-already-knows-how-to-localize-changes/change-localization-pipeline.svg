@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">LVLM 내부 attention을 활용한 training-free 변화 위치 추정</title>
+  <desc id="desc">오프라인에서 self-reference deviation과 이미지 순서 일관성으로 top-3 attention head를 고르고, 추론에서 semantic-guided diffusion과 SAM을 거쳐 변화 마스크를 만드는 흐름</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker>
+    <style>
+      .t{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}.h{font-size:30px;font-weight:700}.m{font-size:22px;font-weight:700}.s{font-size:18px}.xs{font-size:16px}.box{rx:18;stroke-width:3}.a{stroke:#334155;stroke-width:4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <text x="800" y="58" text-anchor="middle" class="t h">숨은 change head를 mask로 바꾸는 training-free 파이프라인</text>
+  <rect x="45" y="100" width="1510" height="300" rx="26" fill="#eff6ff" stroke="#60a5fa" stroke-width="3"/>
+  <text x="75" y="142" class="t m">① 오프라인 head 탐색 · VL-CMU-CD 1,000쌍 · pixel label 불필요</text>
+  <rect x="85" y="185" width="250" height="145" class="box" fill="#fff" stroke="#64748b"/>
+  <text x="210" y="225" text-anchor="middle" class="t m">세 입력쌍</text>
+  <text x="210" y="260" text-anchor="middle" class="t s">변화쌍 (Iₐ, Iᵦ)</text>
+  <text x="210" y="288" text-anchor="middle" class="t s">self-reference (Iₐ, Îₐ)</text>
+  <text x="210" y="316" text-anchor="middle" class="t s">역순쌍 (Iᵦ, Iₐ)</text>
+  <path d="M335 258 H430" class="a"/>
+  <rect x="445" y="185" width="270" height="145" class="box" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="580" y="225" text-anchor="middle" class="t m">Frozen LVLM</text>
+  <text x="580" y="263" text-anchor="middle" class="t s">마지막 prompt token →</text>
+  <text x="580" y="291" text-anchor="middle" class="t s">각 image patch attention</text>
+  <text x="580" y="317" text-anchor="middle" class="t xs">모든 layer × head 측정</text>
+  <path d="M715 258 H810" class="a"/>
+  <rect x="825" y="170" width="305" height="175" class="box" fill="#fefce8" stroke="#eab308"/>
+  <text x="978" y="212" text-anchor="middle" class="t m">두 필터</text>
+  <text x="978" y="252" text-anchor="middle" class="t s">1. 실제쌍 − self-reference</text>
+  <text x="978" y="282" text-anchor="middle" class="t s">Attention Sum Deviation</text>
+  <text x="978" y="314" text-anchor="middle" class="t s">2. 순서 반전 map cosine</text>
+  <path d="M1130 258 H1225" class="a"/>
+  <rect x="1240" y="185" width="250" height="145" class="box" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="1365" y="229" text-anchor="middle" class="t m">고정 top-3 head</text>
+  <text x="1365" y="268" text-anchor="middle" class="t s">전체 head의 ≤ 0.7%</text>
+  <text x="1365" y="302" text-anchor="middle" class="t s">모든 평가셋에 공유</text>
+  <rect x="45" y="445" width="1510" height="365" rx="26" fill="#f0fdf4" stroke="#4ade80" stroke-width="3"/>
+  <text x="75" y="488" class="t m">② 추론 · backbone과 top-3 head 고정 · gradient update 없음</text>
+  <rect x="80" y="540" width="220" height="150" class="box" fill="#fff" stroke="#64748b"/>
+  <text x="190" y="580" text-anchor="middle" class="t m">입력</text>
+  <text x="190" y="618" text-anchor="middle" class="t s">이미지쌍 + prompt</text>
+  <text x="190" y="650" text-anchor="middle" class="t xs">[context]가 유효 변화 정의</text>
+  <path d="M300 615 H370" class="a"/>
+  <rect x="385" y="540" width="245" height="150" class="box" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="508" y="580" text-anchor="middle" class="t m">양방향 deviation</text>
+  <text x="508" y="618" text-anchor="middle" class="t s">top-3 map 보간·합산</text>
+  <text x="508" y="650" text-anchor="middle" class="t xs">희소하지만 change-specific</text>
+  <path d="M630 615 H700" class="a"/>
+  <rect x="715" y="525" width="285" height="180" class="box" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="858" y="568" text-anchor="middle" class="t m">SAD</text>
+  <text x="858" y="605" text-anchor="middle" class="t s">vision encoder patch affinity</text>
+  <text x="858" y="635" text-anchor="middle" class="t s">→ 의미적 이웃으로 확산</text>
+  <text x="858" y="670" text-anchor="middle" class="t xs">희소 seed를 안정된 response로</text>
+  <path d="M1000 615 H1070" class="a"/>
+  <rect x="1085" y="540" width="210" height="150" class="box" fill="#faf5ff" stroke="#a855f7"/>
+  <text x="1190" y="580" text-anchor="middle" class="t m">SAM / MedSAM</text>
+  <text x="1190" y="618" text-anchor="middle" class="t s">threshold seed와</text>
+  <text x="1190" y="650" text-anchor="middle" class="t s">겹치는 proposal 선택</text>
+  <path d="M1295 615 H1360" class="a"/>
+  <rect x="1375" y="540" width="140" height="150" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="1445" y="590" text-anchor="middle" class="t m">출력</text>
+  <text x="1445" y="628" text-anchor="middle" class="t s">pixel-level</text>
+  <text x="1445" y="656" text-anchor="middle" class="t s">변화 mask</text>
+  <text x="800" y="858" text-anchor="middle" class="t xs">논문 Figure 5와 Sections 4.1–4.4를 바탕으로 재구성 · 원본 그림 미포함</text>
+</svg>
