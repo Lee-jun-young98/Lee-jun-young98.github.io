@@ -327,6 +327,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/meituan-robotics-0-desktop-manipulation/mr0-overview-figure1.png)
 
+### [MEO-WM: Efficient Multi-View World Model for Zero-Shot Robotic Planning](/papers/vla/meo-wm-efficient-multiview-zero-shot-planning)
+
+![](/papers/assets/vla/meo-wm-efficient-multiview-zero-shot-planning/architecture.svg)
+
 ### [MetaWAM: From Video Frames to Robot Meta-Frames](/papers/vla/metawam-unified-robot-meta-frame)
 
 ![](/papers/assets/vla/metawam-unified-robot-meta-frame/overview.svg)
@@ -512,6 +516,10 @@ paper_sync: true
 ### [Spatial-UMI-Dream: Scaling World Action Models with Metric Geometry for UMI Manipulation](/papers/vla/spatial-umi-dream-metric-geometry-wam)
 
 ![](/papers/assets/vla/spatial-umi-dream-metric-geometry-wam/overview.svg)
+
+### [Spec-WAM: Feedback-Grounded Speculative Inference for World-Action Models](/papers/vla/spec-wam-feedback-grounded-speculative-inference)
+
+![](/papers/assets/vla/spec-wam-feedback-grounded-speculative-inference/architecture.svg)
 
 ### [SpikeFlowVLA: Logic-Gated Spiking Flow Matching](/papers/vla/spikeflowvla-logic-gated-spiking-flow-matching)
 

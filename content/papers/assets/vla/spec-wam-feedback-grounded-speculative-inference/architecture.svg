@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Spec-WAM 피드백 접지 speculative inference 구조</title>
+  <desc id="desc">현재 행동 실행 중 다음 비디오와 행동을 미리 생성하고 실제 관측으로 비디오와 행동 prefix를 검사해 승인 또는 복구하는 흐름</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>.h{font:700 26px system-ui;fill:#0f172a}.t{font:600 17px system-ui;fill:#0f172a}.s{font:13px system-ui;fill:#334155}.box{stroke:#475569;stroke-width:2;rx:16}.a{fill:#dbeafe}.b{fill:#ede9fe}.c{fill:#dcfce7}.d{fill:#fee2e2}.line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#64748b;stroke-width:3;stroke-dasharray:9 7;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="48" y="48" class="h">Spec-WAM — compute ahead, commit after feedback</text>
+  <text x="48" y="82" class="s">논문 Figure 2와 §4를 바탕으로 재구성 · 같은 pretrained WAM을 Main/Drafter로 사용, 추가 학습 없음</text>
+  <rect x="50" y="125" width="205" height="105" class="box a"/><text x="73" y="162" class="t">현재 decision t</text><text x="73" y="194" class="s">관측 history Hₜ</text><text x="73" y="217" class="s">action chunk uₜ 게시</text>
+  <rect x="335" y="120" width="275" height="120" class="box b"/><text x="365" y="158" class="t">Robot executes uₜ</text><text x="365" y="190" class="s">실행 시간은 latency 밖</text><text x="365" y="215" class="s">실제 feedback Oₜ₊₁ 수집</text>
+  <rect x="690" y="110" width="445" height="140" class="box a"/><text x="720" y="148" class="t">Drafter WAM (execution-axis)</text><text x="720" y="180" class="s">predicted feedback으로 다음 video-action trajectory 생성</text><text x="720" y="207" class="s">denoising states · velocities · drafted action 저장</text><text x="720" y="232" class="s">clean-estimate 외삽으로 내부 후보 state 생성</text>
+  <path d="M255 177 L335 177" class="line"/><path d="M610 177 L690 177" class="dash"/>
+  <rect x="60" y="330" width="230" height="110" class="box b"/><text x="89" y="368" class="t">실제 feedback 도착</text><text x="89" y="401" class="s">Hₜ₊₁ = Ground(Hₜ,uₜ,Oₜ₊₁)</text><text x="89" y="426" class="s">predicted history를 대체</text>
+  <rect x="365" y="300" width="310" height="165" class="box a"/><text x="395" y="338" class="t">Main WAM batched check</text><text x="395" y="373" class="s">① video residual-ratio gate gᵥ ≤ τᵥ</text><text x="395" y="403" class="s">② action-prefix defect budget ≤ τₐ</text><text x="395" y="433" class="s">여러 denoising state를 한 query로 검사</text>
+  <path d="M290 385 L365 385" class="line"/><path d="M912 250 L912 278 L675 350" class="dash"/>
+  <polygon points="805,325 910,385 805,445 700,385" fill="#fef3c7" stroke="#475569" stroke-width="2"/><text x="764" y="380" class="t">검증 통과?</text><text x="770" y="408" class="s">video / action</text>
+  <path d="M675 385 L700 385" class="line"/>
+  <rect x="970" y="300" width="180" height="130" class="box c"/><text x="1004" y="338" class="t">ACCEPT</text><text x="994" y="371" class="s">prefix continuation</text><text x="994" y="397" class="s">또는 direct reuse</text><text x="994" y="420" class="s">→ uₜ₊₁ 즉시 출력</text>
+  <path d="M910 365 L970 365" class="line"/><text x="925" y="347" class="s">yes</text>
+  <rect x="690" y="540" width="310" height="115" class="box d"/><text x="720" y="578" class="t">RECOVERY</text><text x="720" y="610" class="s">실제 관측 조건으로 video/action 재생성</text><text x="720" y="635" class="s">거절 시 recovery output을 commit</text>
+  <path d="M805 445 L805 540" class="line"/><text x="819" y="497" class="s">no</text>
+  <rect x="70" y="540" width="510" height="115" fill="#e2e8f0" stroke="#64748b" stroke-width="2" rx="16"/><text x="98" y="578" class="t">Denoising-axis speculation</text><text x="98" y="608" class="s">clean estimate 외삽 → K개 후보 → 1 batched query</text><text x="98" y="633" class="s">longest prefix 채택 · sequential query 51 → 평균 4.02</text>
+</svg>

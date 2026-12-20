@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">MEO-WM 효율적 multi-view latent planning 구조</title>
+  <desc id="desc">세 카메라 latent를 query token으로 압축하고 원 visual token은 깊은 processor를 우회한 뒤 미래 latent와 view-weighted planning energy를 계산하는 구조</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>.h{font:700 26px system-ui;fill:#0f172a}.t{font:600 17px system-ui;fill:#0f172a}.s{font:13px system-ui;fill:#334155}.box{stroke:#475569;stroke-width:2;rx:16}.a{fill:#dbeafe}.b{fill:#ede9fe}.c{fill:#dcfce7}.d{fill:#fef3c7}.line{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.skip{stroke:#0284c7;stroke-width:4;stroke-dasharray:10 7;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="45" y="48" class="h">MEO-WM — multi-view information, query-sized dynamics compute</text>
+  <text x="45" y="81" class="s">논문 Figure 2, §3, Algorithm 1을 바탕으로 재구성</text>
+  <rect x="45" y="120" width="185" height="180" class="box a"/><text x="73" y="157" class="t">3 camera views</text><text x="75" y="197" class="s">Left RGB</text><text x="75" y="227" class="s">Right RGB</text><text x="75" y="257" class="s">Wrist RGB</text><text x="75" y="285" class="s">+ state sₜ, action aₜ</text>
+  <rect x="285" y="125" width="190" height="165" class="box b"/><text x="315" y="163" class="t">Frozen V-JEPA</text><text x="315" y="198" class="s">256 token / view</text><text x="315" y="226" class="s">총 768 visual token</text><text x="315" y="260" class="s">16×16 spatial grid</text>
+  <path d="M230 210 L285 210" class="line"/>
+  <rect x="535" y="120" width="220" height="180" class="box d"/><text x="568" y="158" class="t">Compressor · 1 layer</text><text x="568" y="194" class="s">64 trainable queries</text><text x="568" y="222" class="s">visual + state + action</text><text x="568" y="250" class="s">block-causal attention</text><text x="568" y="278" class="s">정보를 query에 집약</text>
+  <path d="M475 210 L535 210" class="line"/>
+  <rect x="825" y="120" width="280" height="180" class="box a"/><text x="850" y="158" class="t">Processor · 22 layers</text><text x="850" y="194" class="s">query + state + action만 처리</text><text x="850" y="222" class="s">visual token은 middle layers 우회</text><text x="850" y="255" class="s">MEO-WM: 87.8 GFLOPs</text><text x="850" y="282" class="s">1-view baseline: 163 GFLOPs</text>
+  <path d="M755 210 L825 210" class="line"/>
+  <rect x="770" y="380" width="335" height="135" class="box c"/><text x="800" y="418" class="t">Decompressor · 1 layer</text><text x="800" y="453" class="s">processed query가 bypass token 갱신</text><text x="800" y="482" class="s">3-view future latent ẑₜ₊H 출력</text>
+  <path d="M965 300 L965 380" class="line"/>
+  <path d="M645 300 C645 355 705 447 770 447" class="skip"/><text x="532" y="347" class="s" fill="#0284c7">visual-token skip path</text>
+  <rect x="350" y="375" width="330" height="145" class="box b"/><text x="378" y="414" class="t">CEM zero-shot planning</text><text x="378" y="450" class="s">candidate actions → predictor rollout</text><text x="378" y="480" class="s">view-weighted goal error 최소화</text><text x="378" y="507" class="s">action 실행 후 observe-plan-act 반복</text>
+  <path d="M770 447 L680 447" class="line"/>
+  <rect x="55" y="375" width="235" height="145" class="box d"/><text x="86" y="414" class="t">Dynamic View Weighting</text><text x="86" y="450" class="s">grasp phase: (1,1,5)</text><text x="86" y="480" class="s">goal phase: (1,1,1)</text><text x="86" y="507" class="s">새 weight를 5 step 유지</text>
+  <path d="M290 447 L350 447" class="line"/>
+  <rect x="165" y="590" width="870" height="82" fill="#e2e8f0" stroke="#64748b" stroke-width="2" rx="16"/><text x="205" y="625" class="t">학습: next latent smooth-L1 · 추론: final goal view만 사용, subgoal 없음</text><text x="205" y="654" class="s">핵심 차이: visual detail은 skip으로 보존하고 깊은 dynamics compute만 64 query에 집중</text>
+</svg>
