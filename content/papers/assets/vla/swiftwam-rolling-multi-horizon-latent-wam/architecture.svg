@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">SwiftWAM rolling multi-horizon architecture</title>
+  <desc id="desc">Frozen visual and language features condition a rolling world model with dense near and sparse far slots. A language-blind inverse dynamics model converts the near visual plan to actions, while asynchronous execution uses the previous cached plan.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>.h{font:700 28px Arial,sans-serif;fill:#0f172a}.t{font:700 18px Arial,sans-serif;fill:#0f172a}.s{font:15px Arial,sans-serif;fill:#334155}.box{stroke:#475569;stroke-width:2;rx:18}.a{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#64748b;stroke-width:2.5;fill:none;stroke-dasharray:8 7;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/><text x="45" y="52" class="h">SwiftWAM: 작은 latent plan을 실시간 action으로</text>
+  <rect x="45" y="105" width="235" height="195" class="box" fill="#dbeafe"/><text x="70" y="143" class="t">입력 · frozen encoder</text><text x="70" y="180" class="s">main / wrist camera</text><text x="70" y="210" class="s">DINO-S → 16×16 feature</text><text x="70" y="240" class="s">instruction → Flan-T5</text><text x="70" y="270" class="s">proprioception</text>
+  <rect x="365" y="95" width="330" height="220" class="box" fill="#e0e7ff"/><text x="400" y="135" class="t">Rolling world model (DiT)</text><text x="400" y="175" class="s">최근 4 frame / pooled full history</text><text x="400" y="210" class="s">dense near: +1 … +8</text><text x="400" y="245" class="s">sparse far: +16 … +64</text><text x="400" y="280" class="s">cached latent · 1-NFE Euler update</text>
+  <rect x="785" y="105" width="350" height="195" class="box" fill="#cffafe"/><text x="820" y="143" class="t">Near visual plan</text><text x="820" y="180" class="s">가까운 미래 feature 8개</text><text x="820" y="215" class="s">far slot은 목표·instruction 유지</text><text x="820" y="250" class="s">언어는 plan을 통해서만 action에 전달</text>
+  <rect x="365" y="400" width="330" height="155" class="box" fill="#dcfce7"/><text x="400" y="440" class="t">Language-blind wrist Flow-IDM</text><text x="400" y="478" class="s">near plan + 최신 wrist + state</text><text x="400" y="513" class="s">16-step action flow → 짧은 chunk</text>
+  <rect x="785" y="400" width="350" height="155" class="box" fill="#fee2e2"/><text x="820" y="440" class="t">실시간 closed loop</text><text x="820" y="478" class="s">Sync: WM → IDM → action</text><text x="820" y="513" class="s">Async: 이전 plan으로 action 먼저 발행</text>
+  <path d="M280 202 H365" class="a"/><path d="M695 202 H785" class="a"/><path d="M960 300 V350 H530 V400" class="a"/><path d="M695 478 H785" class="a"/><path d="M280 260 C320 260 320 455 365 455" class="dash"/>
+  <path d="M960 555 V610 H530 V555" class="dash"/><text x="800" y="640" class="s">current WM update는 action 발행 뒤 비동기 수행</text>
+  <text x="45" y="625" class="t">학습 흐름</text><text x="45" y="660" class="s">WM: horizon-weighted latent velocity loss · IDM: ground-truth future feature에서 action flow loss · 두 모듈은 분리 학습</text><text x="45" y="690" class="s">핵심 차이: 큰 pretrained video generator 없이 sparse far anchor와 cached rolling plan으로 15–30 Hz를 달성</text>
+</svg>

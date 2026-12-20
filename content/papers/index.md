@@ -177,6 +177,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/universal-adversarial-attacks-on-vla-models/overview.svg)
 
+### [ExTra: Sensorless Contact Residual Adaptation for VLAs](/papers/vla/extra-sensorless-contact-residual-adaptation)
+
+![](/papers/assets/vla/extra-sensorless-contact-residual-adaptation/architecture.svg)
+
 ### [Failing Forward: Adaptive Failure-Informed Learning for Vision-Language-Action Models](/papers/vla/failing-forward-adaptive-failure-informed-learning-for-vlas)
 
 ![](/papers/assets/vla/failing-forward-adaptive-failure-informed-learning-for-vlas/overview.svg)
@@ -536,6 +540,10 @@ paper_sync: true
 ### [SWAP: Stepwise Action Policy Routing for Vision-Language-Action Models](/papers/vla/swap-stepwise-action-policy-routing)
 
 ![](/papers/assets/vla/swap-stepwise-action-policy-routing/overview.svg)
+
+### [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch](/papers/vla/swiftwam-rolling-multi-horizon-latent-wam)
+
+![](/papers/assets/vla/swiftwam-rolling-multi-horizon-latent-wam/architecture.svg)
 
 ### [T3R: Training-Free Two-Stage Token Refinement Towards Efficient and Robust VLA Models](/papers/vla/t3r-training-free-token-refinement-for-vlas)
 

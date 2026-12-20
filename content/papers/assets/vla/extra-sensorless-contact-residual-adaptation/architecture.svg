@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">ExTra motion and contact decoupling architecture</title>
+  <desc id="desc">A frozen VLA trained on reached positions predicts motion. A sensorless momentum observer estimates external torque from joint motion and motor effort, and a residual network turns torque history into a contact offset that is added to the motion plan.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>.h{font:700 28px Arial,sans-serif;fill:#0f172a}.t{font:700 18px Arial,sans-serif;fill:#0f172a}.s{font:15px Arial,sans-serif;fill:#334155}.box{stroke:#475569;stroke-width:2;rx:18}.a{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.dash{stroke:#64748b;stroke-width:2.5;fill:none;stroke-dasharray:8 7;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/><text x="45" y="52" class="h">ExTra: motion과 contact offset을 분리해 다시 합치기</text>
+  <rect x="45" y="105" width="250" height="185" class="box" fill="#dbeafe"/><text x="75" y="145" class="t">시각·언어 경로</text><text x="75" y="185" class="s">scene / wrist image</text><text x="75" y="220" class="s">instruction · robot state</text><text x="75" y="255" class="s">reached-position supervision</text>
+  <rect x="390" y="105" width="300" height="185" class="box" fill="#e0e7ff"/><text x="425" y="145" class="t">Frozen base VLA</text><text x="425" y="185" class="s">어디로 움직일지 예측</text><text x="425" y="220" class="s">50-step reached joint plan</text><text x="425" y="255" class="s">contact offset은 label에서 분리</text>
+  <rect x="45" y="385" width="250" height="170" class="box" fill="#fef3c7"/><text x="75" y="425" class="t">robot 내부 신호</text><text x="75" y="465" class="s">joint motion · motor effort</text><text x="75" y="500" class="s">별도 force sensor 없음</text><text x="75" y="530" class="s">100 Hz 입력</text>
+  <rect x="390" y="375" width="300" height="190" class="box" fill="#dcfce7"/><text x="425" y="415" class="t">Torque observer + residual</text><text x="425" y="455" class="s">external torque history 31 frames</text><text x="425" y="490" class="s">state + relative motion plan</text><text x="425" y="525" class="s">MLP → 20-step contact offset</text>
+  <circle cx="805" cy="320" r="38" fill="#fff" stroke="#475569" stroke-width="3"/><text x="793" y="330" class="h">+</text>
+  <rect x="900" y="225" width="250" height="190" class="box" fill="#fee2e2"/><text x="930" y="265" class="t">Compliant controller</text><text x="930" y="305" class="s">command = motion + offset</text><text x="930" y="340" class="s">앞 10 step 실행</text><text x="930" y="375" class="s">15 Hz 재계획</text>
+  <path d="M295 195 H390" class="a"/><path d="M690 195 H805 V282" class="a"/><path d="M295 470 H390" class="a"/><path d="M690 470 H805 V358" class="a"/><path d="M843 320 H900" class="a"/><path d="M1025 415 V610 H165 V555" class="dash"/>
+  <text x="45" y="625" class="t">학습 target</text><text x="45" y="660" class="s">base: reached position · residual: demonstration command − frozen base prediction = command–reach disparity + motion error</text><text x="45" y="690" class="s">핵심 차이: force를 VLA 입력에 더하는 대신, 작은 force-producing offset을 torque에 연결해 별도 supervision한다.</text>
+</svg>
