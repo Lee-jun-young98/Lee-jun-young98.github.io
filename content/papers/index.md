@@ -725,6 +725,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/geopid-decomposing-and-steering-visual-information/geopid-pipeline.svg)
 
+### [HierGeo: Place-Aware Image-Text Retrieval for Earth Observation](/papers/vlm/hiergeo-place-aware-image-text-retrieval)
+
+![](/papers/assets/vlm/hiergeo-place-aware-image-text-retrieval/hiergeo-pipeline.svg)
+
 ### [How Far Are We from Removing the Visual Encoder? Scaling Laws for Encoder-Free Multimodal Pretraining](/papers/vlm/how-far-are-we-from-removing-the-visual-encoder)
 
 ![](/papers/assets/vlm/how-far-are-we-from-removing-the-visual-encoder/encoder-free-scaling-overview.svg)
