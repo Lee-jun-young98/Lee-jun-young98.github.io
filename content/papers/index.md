@@ -219,6 +219,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/foveawam-role-aware-4d-dynamic-manipulation/architecture.png)
 
+### [Flow-GRO: A Conditioned-Source Action Head for Flow-Matching Vision-Language-Action Models](/papers/vla/flow-gro-conditioned-source-action-head)
+
+![](/papers/assets/vla/flow-gro-conditioned-source-action-head/architecture.svg)
+
 ### [FRAM: Trajectory-Guided Visual Feature Selection for Compact Language-Conditioned Robot Manipulation](/papers/vla/fram-trajectory-guided-visual-feature-selection-for-compact-robot-manipulation)
 
 ### [FRED: Self-Distilling Future Video Representations for World Action Models](/papers/vla/fred-self-distilling-future-video-representations)
@@ -404,6 +408,10 @@ paper_sync: true
 ### [ProactiveVLA: Augmenting Embodied Memory through Proactive Environment Exploration](/papers/vla/proactivevla-proactive-environment-exploration)
 
 ![](/papers/assets/vla/proactivevla-proactive-environment-exploration/overview.svg)
+
+### [Progressive Sparse Forcing for Action DiTs](/papers/vla/progressive-sparse-forcing-action-dits)
+
+![](/papers/assets/vla/progressive-sparse-forcing-action-dits/architecture.svg)
 
 ### [Quantize by Doing: Task-Guided Mixed-Precision Quantization of Vision-Language-Action Models](/papers/vla/quantize-by-doing-task-guided-mixed-precision-vla-quantization)
 
