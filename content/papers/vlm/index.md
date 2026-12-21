@@ -185,6 +185,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/scaling-laws-for-vision-language-fusion/fusion-scaling-law-pipeline.svg)
 
+## [Scale Can’t Overcome Pragmatics: The Impact of Reporting Bias on Vision-Language Reasoning](/papers/vlm/scale-cant-overcome-pragmatics-reporting-bias-vlm-reasoning)
+
+![](/papers/assets/vlm/scale-cant-overcome-pragmatics-reporting-bias-vlm-reasoning/reporting-bias-pipeline.svg)
+
 ## [StereoVLM: Binocular Vision-Language Models for Metric 3D Spatial Reasoning](/papers/vlm/stereovlm-binocular-metric-3d-spatial-reasoning)
 
 ![](/papers/assets/vlm/stereovlm-binocular-metric-3d-spatial-reasoning/stereovlm-architecture.svg)
