@@ -131,6 +131,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/diwali-latent-action-world-model/architecture.png)
 
+### [Do World-Action Models Need Dense World Context? Progressive Sparse Forcing for Action DiTs](/papers/vla/progressive-sparse-forcing-action-dits)
+
+![](/papers/assets/vla/progressive-sparse-forcing-action-dits/architecture.svg)
+
 ### [DOLA: Latent Action Representation Learning from Delta Observations](/papers/vla/dola-delta-observation-latent-actions)
 
 ![](/papers/assets/vla/dola-delta-observation-latent-actions/architecture.svg)
@@ -193,6 +197,10 @@ paper_sync: true
 
 ### [Find Something You Can't Do: Agentic Real-World Reinforcement Learning for Self-Improving VLA Models](/papers/vla/find-agentic-real-world-reinforcement-learning-for-self-improving-vla-models)
 
+### [Flow-GRO: A Conditioned-Source Action Head for Flow-Matching Vision-Language-Action Models](/papers/vla/flow-gro-conditioned-source-action-head)
+
+![](/papers/assets/vla/flow-gro-conditioned-source-action-head/architecture.svg)
+
 ### [FocalRoute: Task-Conditioned Visual Token Routing for VLAs](/papers/vla/focalroute-task-conditioned-visual-token-routing)
 
 ![](/papers/assets/vla/focalroute-task-conditioned-visual-token-routing/architecture.svg)
@@ -218,10 +226,6 @@ paper_sync: true
 ### [FoveaWAM: Role-Aware 4D World-Action Modeling for Dynamic Manipulation](/papers/vla/foveawam-role-aware-4d-dynamic-manipulation)
 
 ![](/papers/assets/vla/foveawam-role-aware-4d-dynamic-manipulation/architecture.png)
-
-### [Flow-GRO: A Conditioned-Source Action Head for Flow-Matching Vision-Language-Action Models](/papers/vla/flow-gro-conditioned-source-action-head)
-
-![](/papers/assets/vla/flow-gro-conditioned-source-action-head/architecture.svg)
 
 ### [FRAM: Trajectory-Guided Visual Feature Selection for Compact Language-Conditioned Robot Manipulation](/papers/vla/fram-trajectory-guided-visual-feature-selection-for-compact-robot-manipulation)
 
@@ -408,10 +412,6 @@ paper_sync: true
 ### [ProactiveVLA: Augmenting Embodied Memory through Proactive Environment Exploration](/papers/vla/proactivevla-proactive-environment-exploration)
 
 ![](/papers/assets/vla/proactivevla-proactive-environment-exploration/overview.svg)
-
-### [Progressive Sparse Forcing for Action DiTs](/papers/vla/progressive-sparse-forcing-action-dits)
-
-![](/papers/assets/vla/progressive-sparse-forcing-action-dits/architecture.svg)
 
 ### [Quantize by Doing: Task-Guided Mixed-Precision Quantization of Vision-Language-Action Models](/papers/vla/quantize-by-doing-task-guided-mixed-precision-vla-quantization)
 
@@ -851,13 +851,13 @@ paper_sync: true
 
 ![](/papers/assets/vlm/s-space-exploring-spatial-workspace-in-multimodal-language-models/s-space-analysis-pipeline.svg)
 
-### [Scaling Laws for Vision-Language Fusion](/papers/vlm/scaling-laws-for-vision-language-fusion)
-
-![](/papers/assets/vlm/scaling-laws-for-vision-language-fusion/fusion-scaling-law-pipeline.svg)
-
 ### [Scale Can’t Overcome Pragmatics: The Impact of Reporting Bias on Vision-Language Reasoning](/papers/vlm/scale-cant-overcome-pragmatics-reporting-bias-vlm-reasoning)
 
 ![](/papers/assets/vlm/scale-cant-overcome-pragmatics-reporting-bias-vlm-reasoning/reporting-bias-pipeline.svg)
+
+### [Scaling Laws for Vision-Language Fusion](/papers/vlm/scaling-laws-for-vision-language-fusion)
+
+![](/papers/assets/vlm/scaling-laws-for-vision-language-fusion/fusion-scaling-law-pipeline.svg)
 
 ### [StereoVLM: Binocular Vision-Language Models for Metric 3D Spatial Reasoning](/papers/vlm/stereovlm-binocular-metric-3d-spatial-reasoning)
 
