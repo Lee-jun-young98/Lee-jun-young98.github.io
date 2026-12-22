@@ -99,6 +99,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/coract-consequence-grounded-reasoning-action-alignment/overview.svg)
 
+### [CPAR: Current-Anchored Future Prediction with Progressive Action Refinement](/papers/vla/cpar-current-anchored-progressive-action-refinement)
+
+![](/papers/assets/vla/cpar-current-anchored-progressive-action-refinement/architecture.svg)
+
 ### [Correcting WHERE, Preserving HOW: Compositional Generalization for Vision-Language-Action Models via Referential Guidance](/papers/vla/correcting-where-preserving-how-referential-guidance-for-vlas)
 
 ### [Cosmos-Latent-Policy: Acting Through a Video World Model's Latent Gateway](/papers/vla/cosmos-latent-policy)
@@ -434,6 +438,10 @@ paper_sync: true
 ### [REACT: Rolling Denoising and Dual Decoupling for Reactive Robot Control with VLA Models](/papers/vla/react-rolling-denoising-for-reactive-vla-control)
 
 ![](/papers/assets/vla/react-rolling-denoising-for-reactive-vla-control/overview.svg)
+
+### [REARVIEW: Memory-Augmented WAM with Key-Moment Lookahead](/papers/vla/rearview-memory-key-moment-wam)
+
+![](/papers/assets/vla/rearview-memory-key-moment-wam/architecture.svg)
 
 ### [ReflexMem: Fast, Verified Memory for Agentic VLA Policies](/papers/vla/reflexmem-fast-verified-memory-for-agentic-vla-policies)
 

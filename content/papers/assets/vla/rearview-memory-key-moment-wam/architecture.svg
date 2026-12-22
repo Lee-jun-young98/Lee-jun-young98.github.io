@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">REARVIEW의 비동기 key-moment world model과 streaming memory</title>
+  <desc id="desc">느린 loop가 여러 미래 latent에서 한 key moment를 buffer에 저장하고, 빠른 loop가 선택적 slot memory를 읽어 action policy를 실행하는 구조</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#334155"/></marker><style>.t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#0f172a}.h{font-size:27px;font-weight:700}.m{font-size:19px;font-weight:700}.s{font-size:16px}.box{rx:18;stroke-width:2}.a{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.slow{stroke:#7c3aed}.fast{stroke:#0284c7}</style></defs>
+  <rect width="1200" height="720" fill="#f8fafc"/><text x="55" y="58" class="t h">REARVIEW — 고정 context 예산의 과거·미래 선택 (Figure 2/§3 재구성)</text>
+  <rect x="50" y="105" width="205" height="135" class="box" fill="#dbeafe" stroke="#2563eb"/><text x="152" y="145" text-anchor="middle" class="t m">공통 입력</text><text x="152" y="180" text-anchor="middle" class="t s">head RGB / state</text><text x="152" y="210" text-anchor="middle" class="t s">language / 최근 chunk</text>
+  <text x="315" y="105" class="t m" fill="#7c3aed">느린 loop: 미래 선택</text>
+  <rect x="305" y="125" width="235" height="115" class="box" fill="#ede9fe" stroke="#7c3aed"/><text x="422" y="165" text-anchor="middle" class="t m">World model</text><text x="422" y="200" text-anchor="middle" class="t s">F개 future latent 예측</text>
+  <rect x="610" y="125" width="235" height="115" class="box" fill="#fae8ff" stroke="#c026d3"/><text x="727" y="165" text-anchor="middle" class="t m">Key-moment scorer</text><text x="727" y="200" text-anchor="middle" class="t s">진행·국소변화·방향전환</text>
+  <rect x="915" y="125" width="220" height="115" class="box" fill="#fef3c7" stroke="#d97706"/><text x="1025" y="165" text-anchor="middle" class="t m">비동기 buffer</text><text x="1025" y="200" text-anchor="middle" class="t s">선택 latent z*ₜ 1개</text>
+  <path d="M255 170 H305" class="a slow"/><path d="M540 182 H610" class="a slow"/><path d="M845 182 H915" class="a slow"/>
+  <text x="315" y="330" class="t m" fill="#0284c7">빠른 loop: 기억 + 제어</text>
+  <rect x="305" y="350" width="235" height="130" class="box" fill="#e0f2fe" stroke="#0284c7"/><text x="422" y="390" text-anchor="middle" class="t m">Chunk 압축·routing</text><text x="422" y="425" text-anchor="middle" class="t s">새 token이 갈 slot 결정</text><text x="422" y="455" text-anchor="middle" class="t s">fixed token count</text>
+  <rect x="610" y="350" width="235" height="130" class="box" fill="#dcfce7" stroke="#16a34a"/><text x="727" y="390" text-anchor="middle" class="t m">Selective slot memory</text><text x="727" y="425" text-anchor="middle" class="t s">gate gₜ: 쓸지 말지 결정</text><text x="727" y="455" text-anchor="middle" class="t s">history tokens Hₜ readout</text>
+  <path d="M255 205 C275 315 300 335 340 350" class="a fast"/><path d="M540 415 H610" class="a fast"/>
+  <rect x="870" y="345" width="265" height="150" class="box" fill="#fee2e2" stroke="#dc2626"/><text x="1002" y="385" text-anchor="middle" class="t m">DiT flow action policy</text><text x="1002" y="420" text-anchor="middle" class="t s">현재 + state + language</text><text x="1002" y="449" text-anchor="middle" class="t s">Hₜ + 최신 z*ₜ</text><text x="1002" y="478" text-anchor="middle" class="t s">→ whole-body action chunk Aₜ</text>
+  <path d="M845 415 H870" class="a fast"/><path d="M1025 240 V345" class="a slow"/>
+  <rect x="380" y="570" width="460" height="90" class="box" fill="#f1f5f9" stroke="#64748b"/><text x="610" y="607" text-anchor="middle" class="t m">Action loss가 두 선택을 end-to-end 학습</text><text x="610" y="638" text-anchor="middle" class="t s">slot write gate + straight-through Gumbel key selection</text>
+  <path d="M955 495 C920 550 820 565 780 570" class="a"/><text x="55" y="695" class="t s">느린 world model이 늦어도 fast policy는 최신 관측과 memory로 계속 실행한다.</text>
+</svg>
