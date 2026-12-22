@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Gradient-guided visual-token allocation pipeline</title>
+  <desc id="desc">원본 이미지와 질문에서 폐기되는 1024-token 보조 시야의 gradient map으로 crop을 선택하고, 전체 시야와 crop에 고정 token 예산을 반씩 배분해 답하는 구조</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.55" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 34px 'Noto Sans KR','Malgun Gothic',sans-serif; fill:#0f172a; }
+      .subtitle { font: 500 18px 'Noto Sans KR','Malgun Gothic',sans-serif; fill:#475569; }
+      .lane { font: 700 22px 'Noto Sans KR','Malgun Gothic',sans-serif; fill:#ffffff; }
+      .head { font: 700 20px 'Noto Sans KR','Malgun Gothic',sans-serif; fill:#0f172a; }
+      .body { font: 500 16px 'Noto Sans KR','Malgun Gothic',sans-serif; fill:#334155; }
+      .small { font: 500 14px 'Noto Sans KR','Malgun Gothic',sans-serif; fill:#475569; }
+      .light { fill:#f8fafc; }
+      .math { font: 600 17px Georgia,serif; fill:#4c1d95; }
+      .box { fill:#ffffff; stroke:#cbd5e1; stroke-width:2; rx:18; }
+      .arrow { fill:none; stroke:#475569; stroke-width:3; marker-end:url(#arrow); }
+      .dash { fill:none; stroke:#7c3aed; stroke-width:3; stroke-dasharray:10 8; marker-end:url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="70" y="62" class="title">Where to Look: gradient로 고정 visual-token 예산 배치하기</text>
+  <text x="70" y="94" class="subtitle">map 계산용 1024-token 시야는 위치만 남기고 폐기 · 실제 답변은 global T/2 + crop T/2</text>
+
+  <rect x="55" y="130" width="1490" height="305" rx="24" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <rect x="55" y="130" width="185" height="305" rx="24" fill="#6d28d9"/>
+  <text x="87" y="190" class="lane">Allocation 경로</text>
+  <text x="86" y="224" class="lane">crop 위치 계산</text>
+  <text x="86" y="272" class="small light">학습 없음</text>
+  <text x="86" y="296" class="small light">inference-time</text>
+  <text x="86" y="320" class="small light">한 번의 backward</text>
+
+  <rect x="275" y="180" width="205" height="190" class="box"/>
+  <rect x="303" y="215" width="149" height="92" rx="10" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <circle cx="350" cy="258" r="20" fill="#fbbf24"/>
+  <rect x="390" y="238" width="38" height="48" rx="5" fill="#34d399"/>
+  <text x="325" y="337" class="head">원본 이미지</text>
+  <text x="309" y="360" class="small">질문 + 선택지</text>
+
+  <path d="M480 275 H535" class="arrow"/>
+  <rect x="535" y="180" width="230" height="190" class="box"/>
+  <text x="575" y="222" class="head">Fine auxiliary view</text>
+  <rect x="575" y="244" width="150" height="72" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <path d="M590 260 H710 M590 278 H710 M590 296 H710 M610 248 V312 M645 248 V312 M680 248 V312" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="580" y="343" class="body">1024 visual tokens</text>
+  <text x="582" y="364" class="small">답변에는 사용하지 않음</text>
+
+  <path d="M765 275 H815" class="arrow"/>
+  <rect x="815" y="180" width="255" height="190" class="box"/>
+  <text x="870" y="220" class="head">Qwen-VL forward</text>
+  <rect x="852" y="242" width="182" height="40" rx="10" fill="#e0f2fe"/>
+  <text x="885" y="268" class="body">vision encoder</text>
+  <path d="M943 282 V300" class="arrow"/>
+  <rect x="852" y="303" width="182" height="40" rx="10" fill="#dbeafe"/>
+  <text x="882" y="329" class="body">merger → LM 입력 e</text>
+  <text x="835" y="363" class="small">encoder 이전으로 gradient 차단</text>
+
+  <path d="M1070 275 H1120" class="arrow"/>
+  <rect x="1120" y="180" width="225" height="190" class="box"/>
+  <text x="1160" y="220" class="head">Top-choice signal</text>
+  <text x="1156" y="260" class="math">J = logit(top)</text>
+  <text x="1157" y="286" class="math">− logsumexp(others)</text>
+  <path d="M1232 300 V326" class="dash"/>
+  <text x="1154" y="352" class="math">|e · ∂J/∂e|</text>
+
+  <path d="M1345 275 H1380" class="arrow"/>
+  <rect x="1380" y="180" width="130" height="190" class="box"/>
+  <rect x="1401" y="214" width="88" height="88" rx="10" fill="url(#heat)"/>
+  <rect x="1436" y="238" width="39" height="39" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <text x="1402" y="330" class="head">최고 질량</text>
+  <text x="1410" y="354" class="body">정사각형</text>
+
+  <rect x="55" y="475" width="1490" height="345" rx="24" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="55" y="475" width="185" height="345" rx="24" fill="#0369a1"/>
+  <text x="88" y="535" class="lane">Answer 경로</text>
+  <text x="86" y="569" class="lane">고정 예산 T</text>
+  <text x="86" y="618" class="small light">일반 forward</text>
+  <text x="86" y="642" class="small light">parameter update 없음</text>
+
+  <rect x="285" y="535" width="250" height="220" class="box"/>
+  <text x="340" y="576" class="head">Global view</text>
+  <rect x="330" y="600" width="160" height="92" rx="10" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <circle cx="380" cy="642" r="18" fill="#fbbf24"/>
+  <rect x="426" y="624" width="34" height="42" rx="5" fill="#34d399"/>
+  <text x="355" y="724" class="body">전체 이미지 · T/2</text>
+
+  <path d="M535 645 H605" class="arrow"/>
+  <text x="555" y="628" class="small">이미지 1</text>
+
+  <rect x="605" y="535" width="250" height="220" class="box"/>
+  <text x="664" y="576" class="head">Selected crop</text>
+  <rect x="667" y="600" width="128" height="92" rx="10" fill="#fce7f3" stroke="#f43f5e" stroke-width="3"/>
+  <circle cx="731" cy="646" r="31" fill="#fbbf24"/>
+  <text x="671" y="724" class="body">원본에서 재인코딩 · T/2</text>
+
+  <path d="M855 645 H925" class="arrow"/>
+  <text x="874" y="628" class="small">이미지 2</text>
+
+  <rect x="925" y="535" width="300" height="220" class="box"/>
+  <text x="1015" y="576" class="head">VLM answer</text>
+  <rect x="969" y="607" width="212" height="52" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1018" y="640" class="body">global → crop → 질문</text>
+  <rect x="969" y="681" width="212" height="44" rx="12" fill="#dcfce7"/>
+  <text x="1039" y="709" class="body">선택지 답변</text>
+
+  <path d="M1225 645 H1285" class="arrow"/>
+  <rect x="1285" y="535" width="225" height="220" class="box"/>
+  <text x="1323" y="576" class="head">예산과 역할 분리</text>
+  <text x="1310" y="619" class="body">answer context = T</text>
+  <text x="1310" y="650" class="body">map view = 폐기</text>
+  <text x="1310" y="681" class="body">feature masking 없음</text>
+  <text x="1310" y="712" class="body">한 개 영역만 확대</text>
+
+  <path d="M1445 370 V455 H730 V530" class="dash"/>
+  <text x="1115" y="449" class="small">gradient map이 전달하는 것은 crop 좌표뿐</text>
+  <text x="70" y="866" class="small">논문 내용을 바탕으로 재구성 · 출처: arXiv:2612.35462v1, Method §3 · CC BY 4.0</text>
+</svg>
