@@ -381,6 +381,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/octopi-1-5/architecture.png)
 
+### [OneFlow: Parallelizing Flows for One-Pass Action Generation](/papers/vla/oneflow-parallel-one-pass-action-generation)
+
+![](/papers/assets/vla/oneflow-parallel-one-pass-action-generation/architecture.svg)
+
 ### [OopsieRecover: Learning Transferable VLA Corrections from Semantic Interventions](/papers/vla/oopsierecover-transferable-vla-corrections)
 
 ![](/papers/assets/vla/oopsierecover-transferable-vla-corrections/overview.svg)
@@ -504,6 +508,10 @@ paper_sync: true
 ### [ScaleVLA: Scaling Vision-Language-Action Models to 552 Billion Parameters](/papers/vla/scalevla-frontier-backbone-scaling)
 
 ![](/papers/assets/vla/scalevla-frontier-backbone-scaling/architecture.png)
+
+### [Scaling RL in World Models for Generalist Embodied Agents](/papers/vla/scaling-rl-world-models-generalist-embodied-agents)
+
+![](/papers/assets/vla/scaling-rl-world-models-generalist-embodied-agents/architecture.svg)
 
 ### [Self-Adaptive VLA for Robust Robot Deployment](/papers/vla/self-adaptive-vla-for-robust-robot-deployment)
 

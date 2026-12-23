@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">OneFlow rolling action chunk pipeline</title>
+  <desc id="desc">이전 재계획의 서로 다른 noise level action chunk를 shift와 extend로 정렬하고 한 번의 batched velocity prediction과 병렬 reconstruction으로 실행 action을 만드는 흐름</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#334155"/></marker>
+    <style>.t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#0f172a}.h{font-size:28px;font-weight:700}.m{font-size:19px;font-weight:700}.s{font-size:15px}.box{rx:16;stroke-width:2}.a{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}.d{stroke-dasharray:8 7}</style>
+  </defs>
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="55" y="55" class="t h">OneFlow — Figure 2/§3 기반 재구성</text>
+  <rect x="50" y="105" width="240" height="420" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="170" y="145" text-anchor="middle" class="t m">이전 rolling state</text>
+  <text x="78" y="190" class="t s">noise t₀</text><rect x="150" y="170" width="105" height="38" rx="8" fill="#bfdbfe" stroke="#2563eb"/><text x="202" y="195" text-anchor="middle" class="t s">X₀ᵏ⁻¹</text>
+  <text x="78" y="255" class="t s">noise t₁</text><rect x="150" y="235" width="105" height="38" rx="8" fill="#c4b5fd" stroke="#7c3aed"/><text x="202" y="260" text-anchor="middle" class="t s">X₁ᵏ⁻¹</text>
+  <text x="78" y="320" class="t s">noise t₂</text><rect x="150" y="300" width="105" height="38" rx="8" fill="#ddd6fe" stroke="#7c3aed"/><text x="202" y="325" text-anchor="middle" class="t s">X₂ᵏ⁻¹</text>
+  <text x="78" y="385" class="t s">⋮</text><text x="195" y="385" class="t s">중간 chunk 보존</text>
+  <text x="78" y="455" class="t s">action tᴺ</text><rect x="150" y="435" width="105" height="38" rx="8" fill="#bbf7d0" stroke="#16a34a"/><text x="202" y="460" text-anchor="middle" class="t s">Xᴺᵏ⁻¹</text>
+  <text x="170" y="500" text-anchor="middle" class="t s">앞 E action은 이미 실행</text>
+  <rect x="350" y="105" width="245" height="420" class="box" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="473" y="145" text-anchor="middle" class="t m">Streaming alignment</text>
+  <text x="473" y="190" text-anchor="middle" class="t s">1) 앞 E step shift</text><path d="M400 220 H545" class="a"/>
+  <text x="473" y="270" text-anchor="middle" class="t s">2) tail E step extend</text><rect x="392" y="295" width="95" height="45" rx="8" fill="#c4b5fd"/><rect x="487" y="295" width="65" height="45" rx="8" fill="#fef3c7"/><text x="520" y="324" text-anchor="middle" class="t s">새 noise</text>
+  <text x="473" y="385" text-anchor="middle" class="t s">같은 source noise 공유</text><text x="473" y="420" text-anchor="middle" class="t s">level별 residual 유지</text><text x="473" y="470" text-anchor="middle" class="t s">aligned candidates Cᵢᵏ</text>
+  <path d="M290 315 H350" class="a"/>
+  <rect x="655" y="105" width="220" height="420" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="765" y="145" text-anchor="middle" class="t m">1 batched forward</text><text x="765" y="195" text-anchor="middle" class="t s">최신 관측 oₖ</text><text x="765" y="230" text-anchor="middle" class="t s">+ C₀…Cᴺ⁻¹</text>
+  <rect x="700" y="270" width="130" height="90" class="box" fill="#fff" stroke="#16a34a"/><text x="765" y="305" text-anchor="middle" class="t m">vθ</text><text x="765" y="335" text-anchor="middle" class="t s">frozen policy</text>
+  <text x="765" y="410" text-anchor="middle" class="t s">Vᵢ = vθ(Cᵢ,tᵢ,oₖ)</text><text x="765" y="455" text-anchor="middle" class="t s">N개 level을 batch로</text><text x="765" y="485" text-anchor="middle" class="t s">동시에 예측</text>
+  <path d="M595 315 H655" class="a"/>
+  <rect x="940" y="105" width="210" height="420" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="1045" y="145" text-anchor="middle" class="t m">Parallel reconstruction</text><text x="1045" y="200" text-anchor="middle" class="t s">Dᵢ = Cᵢ + rᵢVᵢ</text><text x="1045" y="245" text-anchor="middle" class="t s">precomputed lower-</text><text x="1045" y="270" text-anchor="middle" class="t s">triangular weights</text><text x="1045" y="320" text-anchor="middle" class="t s">matrix product 1회</text>
+  <rect x="975" y="375" width="140" height="70" class="box" fill="#fee2e2" stroke="#dc2626"/><text x="1045" y="405" text-anchor="middle" class="t m">Xᴺᵏ</text><text x="1045" y="430" text-anchor="middle" class="t s">앞 E action 실행</text><text x="1045" y="485" text-anchor="middle" class="t s">중간 Xᵢᵏ는 다음</text><text x="1045" y="510" text-anchor="middle" class="t s">replanning에 보존</text>
+  <path d="M875 315 H940" class="a"/>
+  <path d="M1045 525 C1045 615 170 615 170 525" class="a d"/>
+  <rect x="215" y="630" width="770" height="55" class="box" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="600" y="663" text-anchor="middle" class="t m">한 pass 안에서는 병렬 · 재계획 시점에 걸쳐서는 순차 denoising</text>
+</svg>
