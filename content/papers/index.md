@@ -685,6 +685,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/apm-bench-cross-session-persistent-memory-for-egocentric-streaming-video-assistants/persistent-memory-tradeoff.svg)
 
+### [Bandera: A Cascaded Multimodal Full-Duplex System with Audio-Visual Turn-Taking](/papers/vlm/bandera-cascaded-multimodal-full-duplex-turn-taking)
+
+![](/papers/assets/vlm/bandera-cascaded-multimodal-full-duplex-turn-taking/bandera-architecture.svg)
+
 ### [Before It Fades: Reinforcing Temporal Representations at Inference Time in VideoLLMs](/papers/vlm/before-it-fades-reinforcing-temporal-representations-in-videollms)
 
 ![](/papers/assets/vlm/before-it-fades-reinforcing-temporal-representations-in-videollms/tai-temporal-signal.svg)

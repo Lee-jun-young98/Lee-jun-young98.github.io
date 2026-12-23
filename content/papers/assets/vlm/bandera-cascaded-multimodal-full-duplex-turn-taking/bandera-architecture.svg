@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Bandera 멀티모달 full-duplex 시스템 구조</title>
+  <desc id="desc">사용자의 streaming audio와 video가 ASR, 중앙 VLM, 공유 가중치의 audio와 visual turn-taking 분기를 거쳐 controller의 speak, wait, stop 결정과 TTS 출력으로 이어진다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.box{fill:#fff;stroke:#334155;stroke-width:3;rx:24}.input{fill:#e0f2fe;stroke:#0284c7}.reason{fill:#ede9fe;stroke:#7c3aed}.monitor{fill:#dcfce7;stroke:#16a34a}.control{fill:#fef3c7;stroke:#d97706}.output{fill:#ffe4e6;stroke:#e11d48}.title{font:700 34px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}.label{font:700 25px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#0f172a}.body{font:21px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#334155}.small{font:18px 'Noto Sans KR','Malgun Gothic',sans-serif;fill:#475569}.arrow{stroke:#334155;stroke-width:4;fill:none;marker-end:url(#arrow)}.dash{stroke:#7c3aed;stroke-width:4;fill:none;stroke-dasharray:10 9;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="900"/>
+  <text class="title" x="800" y="58" text-anchor="middle">Bandera: 의미 추론과 실시간 턴테이킹의 분리</text>
+
+  <rect class="box input" x="55" y="145" width="270" height="180"/>
+  <text class="label" x="190" y="195" text-anchor="middle">Streaming 입력</text>
+  <text class="body" x="90" y="242">• 사용자 audio aₜ</text>
+  <text class="body" x="90" y="280">• video frames Fₜ</text>
+
+  <rect class="box input" x="385" y="105" width="250" height="130"/>
+  <text class="label" x="510" y="155" text-anchor="middle">Streaming ASR φₐ</text>
+  <text class="small" x="510" y="195" text-anchor="middle">발화 → transcript xᵘₜ</text>
+
+  <rect class="box reason" x="700" y="95" width="390" height="230"/>
+  <text class="label" x="895" y="145" text-anchor="middle">중앙 VLM φ</text>
+  <text class="body" x="745" y="190">대화 Dₜ + 최근 장면 해석</text>
+  <text class="body" x="745" y="235">① 답변 text xʳₜ</text>
+  <text class="body" x="745" y="275">② 감시 guidance xᵍₜ</text>
+  <text class="small" x="895" y="308" text-anchor="middle">full-duplex용 재학습 없음</text>
+
+  <rect class="box monitor" x="385" y="400" width="340" height="185"/>
+  <text class="label" x="555" y="450" text-anchor="middle">Audio 분기 θₐ</text>
+  <text class="body" x="425" y="495">• turn 종료 / pause</text>
+  <text class="body" x="425" y="535">• 사용자 interruption</text>
+
+  <rect class="box monitor" x="820" y="400" width="390" height="185"/>
+  <text class="label" x="1015" y="450" text-anchor="middle">Visual 분기 θᵥ</text>
+  <text class="body" x="860" y="495">최근 4 frames + guidance</text>
+  <text class="body" x="860" y="535">event yes/no ≥ τ</text>
+
+  <path d="M325 195 H385" class="arrow"/>
+  <path d="M635 165 H700" class="arrow"/>
+  <path d="M190 325 V492 H385" class="arrow"/>
+  <path d="M325 260 H355 V360 H1015 V400" class="arrow"/>
+  <path d="M895 325 V365 H1015 V400" class="dash"/>
+  <text class="small" x="930" y="355" text-anchor="middle">자연어 guidance</text>
+
+  <rect class="box control" x="590" y="670" width="410" height="145"/>
+  <text class="label" x="795" y="720" text-anchor="middle">Controller + playback state</text>
+  <text class="body" x="795" y="765" text-anchor="middle">SPEAK · WAIT · STOP / CANCEL</text>
+  <path d="M555 585 V630 H700 V670" class="arrow"/>
+  <path d="M1015 585 V630 H890 V670" class="arrow"/>
+
+  <rect class="box output" x="1265" y="385" width="275" height="200"/>
+  <text class="label" x="1402" y="435" text-anchor="middle">응답 출력</text>
+  <text class="body" x="1300" y="480">TTS φₜ(xʳₜ)</text>
+  <text class="body" x="1300" y="520">실제 재생 prefix만</text>
+  <text class="body" x="1300" y="555">history에 기록</text>
+  <path d="M1090 210 H1402 V385" class="arrow"/>
+  <path d="M1000 742 H1402 V585" class="arrow"/>
+
+  <text class="small" x="800" y="860" text-anchor="middle">원 논문 Figure 3 및 Method §3.1–3.3을 바탕으로 재구성 · audio/visual 분기는 동일 checkpoint를 공유하지만 비동기로 실행</text>
+</svg>
