@@ -99,10 +99,6 @@ paper_sync: true
 
 ![](/papers/assets/vla/coract-consequence-grounded-reasoning-action-alignment/overview.svg)
 
-### [CPAR: Current-Anchored Future Prediction with Progressive Action Refinement](/papers/vla/cpar-current-anchored-progressive-action-refinement)
-
-![](/papers/assets/vla/cpar-current-anchored-progressive-action-refinement/architecture.svg)
-
 ### [Correcting WHERE, Preserving HOW: Compositional Generalization for Vision-Language-Action Models via Referential Guidance](/papers/vla/correcting-where-preserving-how-referential-guidance-for-vlas)
 
 ### [Cosmos-Latent-Policy: Acting Through a Video World Model's Latent Gateway](/papers/vla/cosmos-latent-policy)
@@ -112,6 +108,10 @@ paper_sync: true
 ### [Coupling Execution Horizon and Sampling Depth in Flow-Matching VLA Policies](/papers/vla/horizon-depth-coupling-in-flow-matching-vla-policies)
 
 ![](/papers/assets/vla/horizon-depth-coupling-in-flow-matching-vla-policies/overview.svg)
+
+### [CPAR: Current-Anchored Future Prediction with Progressive Action Refinement](/papers/vla/cpar-current-anchored-progressive-action-refinement)
+
+![](/papers/assets/vla/cpar-current-anchored-progressive-action-refinement/architecture.svg)
 
 ### [Cue the Flow: Steering Flow-Matching Policies for Open-World Delivery Manipulation](/papers/vla/cue-the-flow-steering-flow-matching-policies)
 
