@@ -35,6 +35,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/airoa-0-handheld-cross-embodiment-manipulation/overview.svg)
 
+## [Anchor-Align: Generalizable VLA Finetuning via Representation Anchoring and Language-Action Alignment](/papers/vla/anchor-align-representation-anchoring)
+
+![](/papers/assets/vla/anchor-align-representation-anchoring/figure2.png)
+
 ## [AutoPruner: Agentic Depth Pruning for Vision-Language-Action Models](/papers/vla/autopruner-agentic-depth-pruning-for-vlas)
 
 ![](/papers/assets/vla/autopruner-agentic-depth-pruning-for-vlas/overview.svg)
@@ -174,6 +178,10 @@ paper_sync: true
 ## [Embodiment-Classifier Guidance: Transferring Frozen VLAs Across Robot Dynamics without Demonstrations](/papers/vla/embodiment-classifier-guidance-for-frozen-vlas)
 
 ![](/papers/assets/vla/embodiment-classifier-guidance-for-frozen-vlas/overview.svg)
+
+## [EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation](/papers/vla/equikey-one-shot-vla-adaptation)
+
+![](/papers/assets/vla/equikey-one-shot-vla-adaptation/overview.svg)
 
 ## [ESI: An Embodied Self-Improvement Flywheel for LLM–VLA Agents](/papers/vla/esi-embodied-self-improvement-llm-vla-agents)
 

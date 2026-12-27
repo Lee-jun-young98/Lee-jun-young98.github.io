@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-labelledby="title description">
+  <title id="title">EquiKey의 학습과 실행 구조</title>
+  <desc id="description">시연에서 학습 신호를 만들고, 실행에서는 초기 RGB-D로 목표 자세열을 추정해 고정 VLA로 연속 동작을 만든다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#41617a"/></marker>
+    <style>
+      text { font-family: "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #193348; }
+      .heading { font-size: 33px; font-weight: 700; }
+      .row { font-size: 25px; font-weight: 700; }
+      .label { font-size: 24px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 20px; text-anchor: middle; }
+      .arrow { fill: none; stroke: #41617a; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="22" fill="#f6f9fb"/>
+  <text x="38" y="61" class="heading">EquiKey · 기하 목표 예측과 연속 행동 제어</text>
+  <text x="38" y="122" class="row">학습</text>
+  <rect x="38" y="142" width="318" height="98" rx="12" fill="#e4eef8" stroke="#879dad" stroke-width="2"/>
+  <text x="197" y="182" class="label">새 태스크 시연 1편</text>
+  <text x="197" y="212" class="detail">영상 · 지시 · 말단장치 궤적</text>
+  <rect x="439" y="142" width="322" height="98" rx="12" fill="#e8f1fa" stroke="#879dad" stroke-width="2"/>
+  <text x="600" y="182" class="label">감독 신호 생성</text>
+  <text x="600" y="212" class="detail">VLM 시점 · SAM3 마스크</text>
+  <rect x="844" y="142" width="318" height="98" rx="12" fill="#deefe9" stroke="#879dad" stroke-width="2"/>
+  <text x="1003" y="182" class="label">EquiKey 적응</text>
+  <text x="1003" y="212" class="detail">물체 점수장과 국소 자세 예측</text>
+  <path d="M356 191H426" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M761 191H831" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M38 272H1162" stroke="#c8d5df" stroke-width="2"/>
+  <text x="38" y="317" class="row">실행</text>
+  <rect x="38" y="340" width="238" height="98" rx="12" fill="#e4eef8" stroke="#879dad" stroke-width="2"/>
+  <text x="157" y="380" class="label">초기 RGB-D</text>
+  <text x="157" y="410" class="detail">색상 점군으로 변환</text>
+  <rect x="326" y="340" width="238" height="98" rx="12" fill="#deefe9" stroke="#879dad" stroke-width="2"/>
+  <text x="445" y="380" class="label">EquiKey</text>
+  <text x="445" y="410" class="detail">물체 중심 · 국소 자세</text>
+  <rect x="614" y="340" width="238" height="98" rx="12" fill="#deefe9" stroke="#879dad" stroke-width="2"/>
+  <text x="733" y="380" class="label">목표 자세열</text>
+  <text x="733" y="410" class="detail">단계별 3D 말단 자세</text>
+  <rect x="902" y="340" width="260" height="98" rx="12" fill="#f8edd8" stroke="#879dad" stroke-width="2"/>
+  <text x="1032" y="380" class="label">시간 스케줄러</text>
+  <text x="1032" y="410" class="detail">활성 목표 자세 선택</text>
+  <path d="M276 389H313" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M564 389H601" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M852 389H889" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="38" y="512" width="318" height="98" rx="12" fill="#e4eef8" stroke="#879dad" stroke-width="2"/>
+  <text x="197" y="552" class="label">현재 관측과 언어 지시</text>
+  <text x="197" y="582" class="detail">영상 · 로봇 상태 · 태스크</text>
+  <rect x="439" y="512" width="322" height="98" rx="12" fill="#eee9f8" stroke="#879dad" stroke-width="2"/>
+  <text x="600" y="552" class="label">고정 EquiKey-VLA</text>
+  <text x="600" y="582" class="detail">이해 모듈 → 행동 모듈</text>
+  <rect x="844" y="512" width="318" height="98" rx="12" fill="#e8f1fa" stroke="#879dad" stroke-width="2"/>
+  <text x="1003" y="552" class="label">로봇에 전달</text>
+  <text x="1003" y="582" class="detail">연속 행동 청크</text>
+  <path d="M1032 438V469H600V499" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M356 561H426" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M761 561H831" class="arrow" marker-end="url(#arrow)"/>
+</svg>
