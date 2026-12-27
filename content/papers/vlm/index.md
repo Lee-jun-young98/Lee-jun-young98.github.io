@@ -241,6 +241,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/triad-benchmarking-omni-modal-ambiguity-in-multimodal-large-language-models/triad-evaluation-pipeline.svg)
 
+## [TRPQuant: Token Rearrangement and Channel Pruning for Quantizing Large Vision-Language Models](/papers/vlm/trpquant-token-rearrangement-channel-pruning)
+
+![](/papers/assets/vlm/trpquant-token-rearrangement-channel-pruning/trpquant-routing.svg)
+
 ## [V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations](/papers/vlm/v-jepa-lm-video-language-models-read-dynamics)
 
 ![](/papers/assets/vlm/v-jepa-lm-video-language-models-read-dynamics/v-jepa-lm-overview.png)

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="650" viewBox="0 0 1040 650" role="img" aria-labelledby="title description">
+  <title id="title">TRPQuant 선형층의 토큰 라우팅</title>
+  <desc id="description">캘리브레이션에서 활성 채널을 결정한다. 추론에서는 이미지와 텍스트 토큰의 에너지 집중도를 계산해 밀집, 중간, 희소 그룹으로 나눈다. 밀집 그룹은 전체 채널, 중간 그룹은 두 분기, 희소 그룹은 활성 채널만 사용한다. 마지막에 출력을 토큰의 원래 순서에 맞춰 정렬한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L8 4.5 L0 9 Z" fill="#526279"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="650" fill="#f8fafc" rx="18"/>
+  <g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif" fill="#14253b">
+    <text x="34" y="49" font-size="30" font-weight="700">TRPQuant 선형층의 토큰 라우팅</text>
+    <rect x="34" y="76" width="972" height="94" rx="12" fill="#e8edf5"/>
+    <text x="54" y="111" font-size="20" font-weight="700">오프라인 캘리브레이션</text>
+    <text x="54" y="144" font-size="18">층별 활성 채널 집합 A를 고정하고 전체 공간 P₁과 활성 부분공간 P₂의 변환을 보정</text>
+    <text x="34" y="218" font-size="20" font-weight="700">추론 단계</text>
+    <g fill="none" stroke="#526279" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M320 171 V385"/>
+      <path d="M210 403 H239"/>
+      <path d="M392 443 H420 V296 H458"/>
+      <path d="M392 443 H458"/>
+      <path d="M392 443 H420 V552 H458"/>
+      <path d="M803 296 H828 V406 H855"/>
+      <path d="M803 443 H855"/>
+      <path d="M803 552 H828 V480 H855"/>
+    </g>
+    <rect x="34" y="359" width="176" height="88" rx="11" fill="#e4ecff" stroke="#8aa8df"/>
+    <rect x="248" y="395" width="144" height="96" rx="11" fill="#eef2f8" stroke="#a3b2c7"/>
+    <text x="122" y="392" text-anchor="middle" font-size="18" font-weight="700">시각·텍스트 토큰</text>
+    <text x="122" y="423" text-anchor="middle" font-size="16">선형층 입력 활성</text>
+    <text x="320" y="430" text-anchor="middle" font-size="19" font-weight="700">토큰 분류</text>
+    <text x="320" y="461" text-anchor="middle" font-size="16">A의 에너지 비율</text>
+    <rect x="467" y="247" width="336" height="98" rx="11" fill="#e4ecff" stroke="#8aa8df"/>
+    <text x="486" y="282" font-size="20" font-weight="700">밀집 · 0.75 미만</text>
+    <text x="486" y="315" font-size="18">전체 채널 → P₁로 양자화</text>
+    <rect x="467" y="382" width="336" height="103" rx="11" fill="#fff3da" stroke="#ceab6a"/>
+    <text x="486" y="412" font-size="20" font-weight="700">중간 · 0.75 이상, 0.98 미만</text>
+    <text x="486" y="442" font-size="17">나머지 채널 → P₁ · 활성 채널 → P₂</text>
+    <text x="486" y="468" font-size="17">두 분기의 양자화 출력 합산</text>
+    <rect x="467" y="503" width="336" height="98" rx="11" fill="#dff4eb" stroke="#6da88f"/>
+    <text x="486" y="538" font-size="20" font-weight="700">희소 · 0.98 이상</text>
+    <text x="486" y="571" font-size="18">비활성 채널 제거 → P₂로 양자화</text>
+    <rect x="864" y="369" width="142" height="147" rx="11" fill="#e8edf5" stroke="#a3b2c7"/>
+    <text x="935" y="422" text-anchor="middle" font-size="19" font-weight="700">선형층 출력</text>
+    <text x="935" y="457" text-anchor="middle" font-size="16">토큰을 원래</text>
+    <text x="935" y="482" text-anchor="middle" font-size="16">순서로 복원</text>
+  </g>
+</svg>
