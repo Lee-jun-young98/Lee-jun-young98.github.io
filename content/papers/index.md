@@ -831,6 +831,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/omnicapbench-deep-structured-audio-visual-captioning-evaluation/omnicapbench-evaluation-pipeline.svg)
 
+### [One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction](/papers/vlm/uspace-native-mllm-streaming-spatial-reasoning)
+
+![](/papers/assets/vlm/uspace-native-mllm-streaming-spatial-reasoning/uspace-architecture.svg)
+
 ### [PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing](/papers/vlm/paddleocr-vl-1-8-document-parsing)
 
 ![](/papers/assets/vlm/paddleocr-vl-1-8-document-parsing/architecture.png)

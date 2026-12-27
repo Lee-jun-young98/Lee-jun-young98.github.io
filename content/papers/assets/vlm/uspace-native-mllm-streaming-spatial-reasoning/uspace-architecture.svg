@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">Uspace의 스트리밍 공간 인식 아키텍처</title>
+  <desc id="desc">현재 프레임은 ViT, StreamLink, 패치 병합을 거쳐 LLM에 입력된다. StreamLink는 첫 프레임과 최근 프레임의 패치, 카메라 토큰 캐시를 참조한다. LLM은 깊이, 포즈, 스케일과 응답 상태를 출력한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#4b6581"/>
+    </marker>
+    <style>
+      text { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; fill: #14283d; }
+      .title { font-size: 38px; font-weight: 750; }
+      .heading { font-size: 27px; font-weight: 700; }
+      .detail { font-size: 23px; fill: #294962; }
+      .flow { fill: none; stroke: #4b6581; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#f3f7fa"/>
+  <text x="42" y="59" class="title">Uspace · 프레임 하나의 처리 흐름</text>
+
+  <rect x="42" y="93" width="548" height="63" rx="14" fill="#e0ebf9" stroke="#a0badd"/>
+  <text x="316" y="133" text-anchor="middle" class="heading">현재 영상 프레임 → ViT 패치</text>
+  <path class="flow" d="M316 156V184"/>
+
+  <rect x="42" y="185" width="548" height="93" rx="14" fill="#d9f0e9" stroke="#8ab6a9"/>
+  <text x="316" y="222" text-anchor="middle" class="heading">StreamLink</text>
+  <text x="316" y="252" text-anchor="middle" class="detail">16×16 픽셀 패치에서 프레임 간 대응</text>
+
+  <rect x="649" y="161" width="269" height="140" rx="14" fill="#edf5e7" stroke="#a6b997"/>
+  <text x="783" y="194" text-anchor="middle" class="heading">기하 KV 캐시</text>
+  <text x="783" y="224" text-anchor="middle" class="detail">첫 프레임 패치</text>
+  <text x="783" y="253" text-anchor="middle" class="detail">최근 8개 프레임 패치</text>
+  <text x="783" y="282" text-anchor="middle" class="detail">누적 카메라 토큰</text>
+  <path class="flow" stroke-dasharray="7 5" d="M649 232H592"/>
+
+  <path fill="none" stroke="#4b6581" stroke-width="3" d="M316 278V299"/>
+  <rect x="42" y="320" width="259" height="80" rx="14" fill="#e0ebf9" stroke="#a0badd"/>
+  <rect x="316" y="320" width="274" height="80" rx="14" fill="#e0ebf9" stroke="#a0badd"/>
+  <path class="flow" d="M316 299H172V318"/>
+  <path class="flow" d="M316 299H453V318"/>
+  <text x="172" y="354" text-anchor="middle" class="heading">패치 병합</text>
+  <text x="172" y="383" text-anchor="middle" class="detail">시각 토큰</text>
+  <text x="453" y="354" text-anchor="middle" class="heading">&lt;camera&gt; 토큰</text>
+  <text x="453" y="383" text-anchor="middle" class="detail">카메라 정보 주입</text>
+  <rect x="649" y="320" width="269" height="80" rx="14" fill="#f5ead8" stroke="#c6b292"/>
+  <text x="783" y="354" text-anchor="middle" class="heading">대화 토큰</text>
+  <text x="783" y="383" text-anchor="middle" class="detail">질문이 들어온 경우</text>
+
+  <path class="flow" d="M172 400V445"/>
+  <path class="flow" d="M453 400V445"/>
+  <path class="flow" d="M783 400V445"/>
+  <rect x="42" y="446" width="876" height="83" rx="14" fill="#dce7f4" stroke="#8fa9cb"/>
+  <text x="480" y="482" text-anchor="middle" class="heading">인과적 Qwen3.5 LLM</text>
+  <text x="480" y="511" text-anchor="middle" class="detail">현재와 이전 문맥을 공유하는 은닉 상태</text>
+
+  <path class="flow" d="M248 529V578"/>
+  <path class="flow" d="M712 529V578"/>
+  <rect x="42" y="579" width="412" height="100" rx="14" fill="#d9f0e9" stroke="#8ab6a9"/>
+  <rect x="506" y="579" width="412" height="100" rx="14" fill="#f5ead8" stroke="#c6b292"/>
+  <text x="248" y="620" text-anchor="middle" class="heading">기하 헤드</text>
+  <text x="248" y="652" text-anchor="middle" class="detail">조밀한 깊이 · 포즈 · 스케일</text>
+  <text x="712" y="620" text-anchor="middle" class="heading">언어 헤드</text>
+  <text x="712" y="652" text-anchor="middle" class="detail">무응답 · 대기 · 답변 생성</text>
+</svg>
