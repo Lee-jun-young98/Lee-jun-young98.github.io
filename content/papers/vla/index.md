@@ -687,11 +687,11 @@ paper_sync: true
 
 ![](/papers/assets/vla/wormhole-instruction-black-hole/architecture.png)
 
-## [XPACE: Joint World and Action Modeling from Heterogeneous Experience](/papers/vla/xpace-joint-world-and-action-modeling-from-heterogeneous-experience)
-
 ## [WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models](/papers/vla/wsp4vla-cross-task-weight-space-programming)
 
 ![](/papers/assets/vla/wsp4vla-cross-task-weight-space-programming/figure2.png)
+
+## [XPACE: Joint World and Action Modeling from Heterogeneous Experience](/papers/vla/xpace-joint-world-and-action-modeling-from-heterogeneous-experience)
 
 ## [Z-sight: Unifying Vision-Language-Action and Latent World Modeling](/papers/vla/z-sight-native-latent-world-action-model)
 
