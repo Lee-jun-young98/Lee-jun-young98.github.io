@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 574" role="img" aria-labelledby="title desc">
+  <title id="title">SuTaR 촉각 잔차 학습과 배포</title>
+  <desc id="desc">학습에서는 기본 정책을 실행해 얻은 특징으로 서러게이트가 후보를 찾고, 정책을 다시 실행해 속도 변화를 검증한다. 검증된 잔차는 어댑터가 학습한다. 배포에서는 촉각 어댑터를 포함한 행동 전문 모듈이 행동 청크를 출력한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1L11 6L1 11Z" fill="#31596e"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="574" rx="20" fill="#f2f6f8"/>
+  <g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif" fill="#12334a">
+    <text x="38" y="52" font-size="33" font-weight="700">SuTaR · 촉각 잔차 학습</text>
+    <text x="38" y="95" font-size="22" font-weight="700">학습</text>
+    <g fill="#fff" stroke="#a2bac7" stroke-width="2">
+      <rect x="38" y="111" width="324" height="112" rx="12"/>
+      <rect x="418" y="111" width="324" height="112" rx="12"/>
+      <rect x="798" y="111" width="324" height="112" rx="12"/>
+      <rect x="38" y="443" width="324" height="88" rx="12"/>
+      <rect x="418" y="443" width="324" height="88" rx="12"/>
+      <rect x="798" y="443" width="324" height="88" rx="12"/>
+    </g>
+    <g fill="#deecee" stroke="#78a7aa" stroke-width="2">
+      <rect x="418" y="273" width="324" height="84" rx="12"/>
+      <rect x="798" y="273" width="324" height="84" rx="12"/>
+    </g>
+    <g fill="none" stroke="#31596e" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M370 167H408"/><path d="M750 167H788"/>
+      <path d="M960 228V262"/><path d="M843 230V251H580V262"/>
+      <path d="M370 487H408"/><path d="M750 487H788"/>
+    </g>
+    <g text-anchor="middle" font-size="22" font-weight="700">
+      <text x="200" y="147">기본 정책 실행</text>
+      <text x="580" y="147">잔차 후보 탐색</text>
+      <text x="960" y="147">수정한 정책 실행</text>
+      <text x="580" y="306">서러게이트 학습</text>
+      <text x="960" y="306">촉각 어댑터 학습</text>
+      <text x="200" y="477">센서 및 지시 입력</text>
+      <text x="580" y="477">행동 전문 모듈</text>
+      <text x="960" y="477">행동 청크</text>
+    </g>
+    <g text-anchor="middle" font-size="18">
+      <text x="200" y="178">은닉 상태와 기존 촉각 잔차</text>
+      <text x="200" y="203">기본 예측 속도 V(0)</text>
+      <text x="580" y="178">서러게이트가 속도 변화 추정</text>
+      <text x="580" y="203">오차를 줄일 후보 q 선택</text>
+      <text x="960" y="178">후보를 네 블록에 적용</text>
+      <text x="960" y="203">V(q)를 시연 속도와 비교</text>
+      <text x="580" y="334">실제 속도 차이 V(q) − V(0)</text>
+      <text x="960" y="334">검증을 통과한 전체 잔차</text>
+      <text x="200" y="505">영상 · 지시 · 고유감각 · 촉각</text>
+      <text x="580" y="505">네 블록에 학습된 촉각 잔차 추가</text>
+      <text x="960" y="505">연속 제어 명령 생성</text>
+    </g>
+    <path d="M38 385H1122" stroke="#bfccd2"/>
+    <text x="38" y="423" font-size="22" font-weight="700">배포</text>
+    <text x="38" y="556" font-size="15">출처 · SuTaR Figure 2·3 및 Algorithm 1을 바탕으로 재구성</text>
+  </g>
+</svg>
