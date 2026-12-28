@@ -203,7 +203,7 @@ paper_sync: true
 
 ### [FAST: Efficient Action Tokenization for Vision-Language-Action Models](/papers/vla/fast-efficient-action-tokenization)
 
-![](/papers/assets/vla/fast-efficient-action-tokenization/overview.svg)
+![](/papers/assets/vla/fast-efficient-action-tokenization/04.png)
 
 ### [Fast Plans, Faithful Actions: Closing the Planning-Execution Gap in Hierarchical Vision-Language-Action Models](/papers/vla/fast-plans-faithful-actions-closing-the-planning-execution-gap-in-hierarchical-vlas)
 
