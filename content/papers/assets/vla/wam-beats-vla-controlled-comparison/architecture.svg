@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 505" role="img" aria-labelledby="title desc">
+  <title id="title">Q-VLA와 W-WAM의 행동 생성 구조</title>
+  <desc id="desc">두 모델은 같은 설계의 액션 모듈을 따로 학습한다. W-WAM의 미래 영상 예측은 학습에만 사용된다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#435671"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="505" rx="20" fill="#f6f8fc"/>
+  <g font-family="'Malgun Gothic','Noto Sans KR',sans-serif" fill="#162744">
+    <text x="30" y="47" font-size="25" font-weight="700">동일한 액션 모듈 설계 · 백본과 학습 신호 비교</text>
+    <text x="30" y="93" font-size="20" font-weight="700">Q-VLA</text>
+    <text x="30" y="246" font-size="20" font-weight="700">W-WAM</text>
+    <rect x="30" y="105" width="225" height="73" rx="12" fill="#e2eafe" stroke="#536f96"/>
+    <text x="142.5" y="138.5" font-size="19" text-anchor="middle" font-weight="700">카메라 · 지시 · 상태</text>
+    <text x="142.5" y="163.5" font-size="15" text-anchor="middle">현재 관측</text>
+    <rect x="310" y="105" width="230" height="73" rx="12" fill="#e2eafe" stroke="#536f96"/>
+    <text x="425" y="138.5" font-size="19" text-anchor="middle" font-weight="700">Qwen3-VL-8B</text>
+    <text x="425" y="163.5" font-size="15" text-anchor="middle">멀티모달 토큰</text>
+    <rect x="595" y="105" width="235" height="73" rx="12" fill="#e2eafe" stroke="#536f96"/>
+    <text x="712.5" y="138.5" font-size="19" text-anchor="middle" font-weight="700">플로 매칭 액션 모듈</text>
+    <text x="712.5" y="163.5" font-size="15" text-anchor="middle">Qwen 4–33층 참조</text>
+    <rect x="885" y="105" width="205" height="73" rx="12" fill="#e2eafe" stroke="#536f96"/>
+    <text x="987.5" y="138.5" font-size="19" text-anchor="middle" font-weight="700">행동 청크</text>
+    <text x="987.5" y="163.5" font-size="15" text-anchor="middle">연속 제어 출력</text>
+    <rect x="30" y="258" width="225" height="90" rx="12" fill="#def5ee" stroke="#536f96"/>
+    <text x="142.5" y="300" font-size="19" text-anchor="middle" font-weight="700">카메라 · 지시 · 상태</text>
+    <text x="142.5" y="325" font-size="15" text-anchor="middle">VAE · 동결 UMT5 · 상태 토큰</text>
+    <rect x="310" y="258" width="230" height="90" rx="12" fill="#def5ee" stroke="#536f96"/>
+    <text x="425" y="300" font-size="19" text-anchor="middle" font-weight="700">Wan2.2-TI2V-5B</text>
+    <text x="425" y="325" font-size="15" text-anchor="middle">현재 프레임 잠재 토큰</text>
+    <rect x="595" y="258" width="235" height="90" rx="12" fill="#def5ee" stroke="#536f96"/>
+    <text x="712.5" y="300" font-size="19" text-anchor="middle" font-weight="700">플로 매칭 액션 모듈</text>
+    <text x="712.5" y="325" font-size="15" text-anchor="middle">현재 프레임만 참조</text>
+    <rect x="885" y="258" width="205" height="90" rx="12" fill="#def5ee" stroke="#536f96"/>
+    <text x="987.5" y="300" font-size="19" text-anchor="middle" font-weight="700">행동 청크</text>
+    <text x="987.5" y="325" font-size="15" text-anchor="middle">연속 제어 출력</text>
+    <rect x="310" y="404" width="360" height="65" rx="12" fill="#fff2d8" stroke="#98691a"/>
+    <text x="490" y="433.5" font-size="19" text-anchor="middle" font-weight="700">미래 영상 잠재 표현 예측</text>
+    <text x="490" y="458.5" font-size="15" text-anchor="middle">W-WAM 학습 전용 손실</text>
+  </g>
+  <g fill="none" stroke="#435671" stroke-width="2.3" marker-end="url(#arrow)">
+    <path d="M260 141H303"/><path d="M545 141H588"/><path d="M835 141H878"/>
+    <path d="M260 303H303"/><path d="M545 303H588"/><path d="M835 303H878"/>
+    <path d="M425 353V397" stroke-dasharray="6 5"/>
+  </g>
+</svg>

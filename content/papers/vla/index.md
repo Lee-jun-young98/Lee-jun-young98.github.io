@@ -361,6 +361,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/miku-retrieval-augmented-flow-steering/architecture.svg)
 
+## [MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs](/papers/vla/mf-opd-multi-task-flow-vlas)
+
+![](/papers/assets/vla/mf-opd-multi-task-flow-vlas/pipeline.png)
+
 ## [MiniWAM: Learning Compact Future Targets for Efficient World-Action Modeling](/papers/vla/miniwam-compact-future-targets-for-world-action-modeling)
 
 ![](/papers/assets/vla/miniwam-compact-future-targets-for-world-action-modeling/overview.svg)
@@ -662,6 +666,10 @@ paper_sync: true
 ![](/papers/assets/vla/vla-zo-fast-zeroth-order-adaptation/overview.svg)
 
 ## [VLaRL: Augmenting Vision-Language-Action Models with Simulation-Trained Latent-Conditioned Residual RL](/papers/vla/vlarl-simulation-trained-latent-conditioned-residual-rl-for-vlas)
+
+## [WAM Beats VLA on Most Tasks in a Controlled Comparison](/papers/vla/wam-beats-vla-controlled-comparison)
+
+![](/papers/assets/vla/wam-beats-vla-controlled-comparison/architecture.svg)
 
 ## [WAMology: What Matters in World Action Modeling](/papers/vla/wamology-what-matters-in-world-action-modeling)
 
