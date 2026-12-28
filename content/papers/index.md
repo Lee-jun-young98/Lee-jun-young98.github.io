@@ -201,6 +201,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/failing-forward-adaptive-failure-informed-learning-for-vlas/overview.svg)
 
+### [FAST: Efficient Action Tokenization for Vision-Language-Action Models](/papers/vla/fast-efficient-action-tokenization)
+
+![](/papers/assets/vla/fast-efficient-action-tokenization/overview.svg)
+
 ### [Fast Plans, Faithful Actions: Closing the Planning-Execution Gap in Hierarchical Vision-Language-Action Models](/papers/vla/fast-plans-faithful-actions-closing-the-planning-execution-gap-in-hierarchical-vlas)
 
 ### [FAVOR: Future Anchored Verification and Online Recovery for World Action Models](/papers/vla/favor-future-anchored-verification-and-online-recovery)
