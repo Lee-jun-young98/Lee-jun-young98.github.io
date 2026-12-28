@@ -107,6 +107,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/learning-where-to-look-observation-policy-optimization-for-thinking-with-images/opo-training-pipeline.svg)
 
+## [LensVLM: Selective Context Expansion for Compressed Visual Representation of Text](/papers/vlm/lensvlm-selective-context-expansion)
+
+![](/papers/assets/vlm/lensvlm-selective-context-expansion/lensvlm-pipeline.svg)
+
 ## [Look Where It Counts: A Free, Label-Free Visual Evidence Signal for Fine-Grained Vision-Language Reasoning](/papers/vlm/look-where-it-counts-label-free-visual-evidence-for-fine-grained-vision-language-reasoning)
 
 ## [Looking Without Seeing: Visual Grounding Is Frozen at the Prompt in Vision-Language Models](/papers/vlm/looking-without-seeing-visual-grounding-frozen-at-prompt)

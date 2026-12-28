@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" role="img" lang="ko" xml:lang="ko" aria-labelledby="title desc">
+  <title id="title">LensVLM의 선택적 문서 복원</title>
+  <desc id="desc">추론에서는 문서 전체를 압축 이미지로 훑고 선택한 페이지의 원본을 문맥에 돌려준다. 후학습에서는 합성 호출 예시로 지도 미세조정한 뒤 강화학습한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 5L0 10Z" fill="#355964"/>
+    </marker>
+  </defs>
+  <rect width="960" height="570" rx="24" fill="#f0f6f5"/>
+  <g font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif" fill="#20383d">
+    <text x="40" y="55" font-size="33" font-weight="700">LensVLM의 선택적 문서 복원</text>
+    <text x="40" y="97" font-size="22" font-weight="700">추론</text>
+    <g fill="#fff" stroke="#a6bcb9" stroke-width="2">
+      <rect x="40" y="115" width="244" height="102" rx="12"/>
+      <rect x="339" y="115" width="282" height="102" rx="12"/>
+      <rect x="676" y="115" width="244" height="102" rx="12"/>
+      <rect x="650" y="263" width="270" height="98" rx="12" fill="#e0f3eb" stroke="#83b5a6"/>
+      <rect x="40" y="439" width="244" height="88" rx="12"/>
+      <rect x="339" y="439" width="282" height="88" rx="12"/>
+      <rect x="676" y="439" width="244" height="88" rx="12"/>
+    </g>
+    <g fill="none" stroke="#355964" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M285 166H332"/>
+      <path d="M622 166H669"/>
+      <path d="M798 218V256"/>
+      <path d="M650 309H480V224"/>
+      <path d="M285 483H332"/>
+      <path d="M622 483H669"/>
+    </g>
+    <g text-anchor="middle" font-size="20">
+      <text x="162" y="153" font-size="23" font-weight="700">문서 렌더링</text>
+      <text x="162" y="186">저해상도 페이지 생성</text>
+      <text x="480" y="153" font-size="23" font-weight="700">Qwen3.5-9B VLM</text>
+      <text x="480" y="186">질문과 압축 페이지 읽기</text>
+      <text x="798" y="153" font-size="23" font-weight="700">선택 또는 답변</text>
+      <text x="798" y="186">페이지 번호 또는 답</text>
+      <text x="785" y="299" font-size="23" font-weight="700">Expand(k)</text>
+      <text x="785" y="332">원문 · OCR · 고해상도</text>
+      <text x="563" y="293">근거 추가</text>
+      <text x="162" y="474" font-size="23" font-weight="700">합성 호출 예시</text>
+      <text x="162" y="504">교사에 정답과 근거 제공</text>
+      <text x="480" y="474" font-size="23" font-weight="700">지도 미세조정</text>
+      <text x="480" y="504">선택과 답변 형식 학습</text>
+      <text x="798" y="474" font-size="23" font-weight="700">강화학습</text>
+      <text x="798" y="504">정답과 도구 호출 보상</text>
+    </g>
+    <path d="M40 390H920" stroke="#a6bcb9" stroke-width="2"/>
+    <text x="40" y="421" font-size="22" font-weight="700">후학습</text>
+  </g>
+</svg>
