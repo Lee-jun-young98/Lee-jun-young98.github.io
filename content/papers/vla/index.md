@@ -427,6 +427,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/plaw-vla-predictive-latent-world-modeling/overview.svg)
 
+## [PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps](/papers/vla/pointmapvla-robot-centric-pointmaps)
+
+![](/papers/assets/vla/pointmapvla-robot-centric-pointmaps/architecture.svg)
+
 ## [PREM: Prediction-Regulated Memory for Robot Manipulation](/papers/vla/prem-prediction-regulated-memory-for-robot-manipulation)
 
 ![](/papers/assets/vla/prem-prediction-regulated-memory-for-robot-manipulation/overview.svg)

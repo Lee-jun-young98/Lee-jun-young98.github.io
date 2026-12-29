@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+<title id="title">카메라 외부 보정 오차와 실기 성공률</title><desc id="desc">Figure 6(b)와 Table 20에 따른 두 선 그래프. 익숙한 조건은 77, 75, 68, 52, 28%, 처음 보는 조건은 48, 47, 38, 27, 17%다.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#42556e"/></marker></defs>
+<rect width="1100" height="600" fill="#f8fafc"/>
+<g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<text x="40" y="52" text-anchor="start" font-size="33" fill="#192739" font-weight="700">카메라 외부 보정 오차와 실기 성공률</text>
+<text x="40" y="110" text-anchor="start" font-size="23" fill="#192739" font-weight="400">평균 성공률 (%)</text>
+<path d="M520 102 H554" stroke="#1e5293" stroke-width="4"/>
+<text x="566" y="110" text-anchor="start" font-size="22" fill="#192739" font-weight="400">익숙한 조건</text>
+<path d="M754 102 H788" stroke="#086950" stroke-width="4" stroke-dasharray="9 5"/>
+<text x="800" y="110" text-anchor="start" font-size="22" fill="#192739" font-weight="400">처음 보는 조건</text>
+<path d="M95 483.0 H990" stroke="#cdd8e5"/>
+<text x="78" y="490.0" text-anchor="end" font-size="20" fill="#192739" font-weight="400">0</text>
+<path d="M95 415.0 H990" stroke="#cdd8e5"/>
+<text x="78" y="422.0" text-anchor="end" font-size="20" fill="#192739" font-weight="400">20</text>
+<path d="M95 347.0 H990" stroke="#cdd8e5"/>
+<text x="78" y="354.0" text-anchor="end" font-size="20" fill="#192739" font-weight="400">40</text>
+<path d="M95 279.0 H990" stroke="#cdd8e5"/>
+<text x="78" y="286.0" text-anchor="end" font-size="20" fill="#192739" font-weight="400">60</text>
+<path d="M95 211.0 H990" stroke="#cdd8e5"/>
+<text x="78" y="218.0" text-anchor="end" font-size="20" fill="#192739" font-weight="400">80</text>
+<path d="M95 143.0 H990" stroke="#cdd8e5"/>
+<text x="78" y="150.0" text-anchor="end" font-size="20" fill="#192739" font-weight="400">100</text>
+<path d="M95 143 V483 H990" fill="none" stroke="#42556e" stroke-width="2"/>
+<polyline points="139,221.2 324,228.0 509,251.8 694,306.2 879,387.8" fill="none" stroke="#1e5293" stroke-width="4" />
+<circle cx="139" cy="221.2" r="6" fill="#1e5293"/>
+<text x="139" y="209.2" text-anchor="middle" font-size="22" fill="#1e5293" font-weight="700">77</text>
+<circle cx="324" cy="228.0" r="6" fill="#1e5293"/>
+<text x="324" y="216.0" text-anchor="middle" font-size="22" fill="#1e5293" font-weight="700">75</text>
+<circle cx="509" cy="251.8" r="6" fill="#1e5293"/>
+<text x="509" y="239.8" text-anchor="middle" font-size="22" fill="#1e5293" font-weight="700">68</text>
+<circle cx="694" cy="306.2" r="6" fill="#1e5293"/>
+<text x="694" y="294.2" text-anchor="middle" font-size="22" fill="#1e5293" font-weight="700">52</text>
+<circle cx="879" cy="387.8" r="6" fill="#1e5293"/>
+<text x="879" y="375.8" text-anchor="middle" font-size="22" fill="#1e5293" font-weight="700">28</text>
+<polyline points="139,319.8 324,323.2 509,353.8 694,391.2 879,425.2" fill="none" stroke="#086950" stroke-width="4" stroke-dasharray="9 5"/>
+<circle cx="139" cy="319.8" r="6" fill="#086950"/>
+<text x="139" y="307.8" text-anchor="middle" font-size="22" fill="#086950" font-weight="700">48</text>
+<circle cx="324" cy="323.2" r="6" fill="#086950"/>
+<text x="324" y="311.2" text-anchor="middle" font-size="22" fill="#086950" font-weight="700">47</text>
+<circle cx="509" cy="353.8" r="6" fill="#086950"/>
+<text x="509" y="341.8" text-anchor="middle" font-size="22" fill="#086950" font-weight="700">38</text>
+<circle cx="694" cy="391.2" r="6" fill="#086950"/>
+<text x="694" y="379.2" text-anchor="middle" font-size="22" fill="#086950" font-weight="700">27</text>
+<circle cx="879" cy="425.2" r="6" fill="#086950"/>
+<text x="879" y="413.2" text-anchor="middle" font-size="22" fill="#086950" font-weight="700">17</text>
+<text x="139" y="519" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">0° · 0 cm</text>
+<text x="324" y="519" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">1° · 1 cm</text>
+<text x="509" y="519" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">3° · 3 cm</text>
+<text x="694" y="519" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">5° · 5 cm</text>
+<text x="879" y="519" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">7° · 7 cm</text>
+<text x="542" y="569" text-anchor="middle" font-size="24" fill="#192739" font-weight="700">카메라 3대에 적용한 회전 · 이동 오차</text>
+</g></svg>

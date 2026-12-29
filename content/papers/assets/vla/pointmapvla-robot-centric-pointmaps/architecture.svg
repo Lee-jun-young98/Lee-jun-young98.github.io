@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="644" viewBox="0 0 1100 644" role="img" aria-labelledby="title desc">
+<title id="title">PointmapVLA의 입력과 행동 예측</title><desc id="desc">Figure 2를 바탕으로 재구성했다. RGB와 로봇 좌표를 각각 인코딩하고 패치별로 더한다. 언어 모델은 답변과 FAST 토큰을 예측하며 DiT는 층별 특징과 로봇 상태를 받아 연속 행동을 출력한다.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#42556e"/></marker></defs>
+<rect width="1100" height="644" fill="#f8fafc"/>
+<g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<text x="40" y="54" text-anchor="start" font-size="33" fill="#192739" font-weight="700">PointmapVLA의 입력과 행동 예측</text>
+<rect x="40" y="117" width="258" height="95" rx="13" fill="#e8eff9" stroke="#1e5293" stroke-width="2"/><text x="169.0" y="154" text-anchor="middle" font-size="26" fill="#192739" font-weight="700">다중 시점 RGB</text><text x="169.0" y="188" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">RGB 인코더</text>
+<rect x="40" y="254" width="258" height="95" rx="13" fill="#e8eff9" stroke="#1e5293" stroke-width="2"/><text x="169.0" y="291" text-anchor="middle" font-size="26" fill="#192739" font-weight="700">베이스 포인트맵</text><text x="169.0" y="325" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">XYZ 전용 인코더</text>
+<rect x="355" y="183" width="218" height="95" rx="13" fill="#e8eff9" stroke="#1e5293" stroke-width="2"/><text x="464.0" y="220" text-anchor="middle" font-size="26" fill="#192739" font-weight="700">패치별 덧셈</text><text x="464.0" y="254" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">시점별 토큰</text>
+<rect x="646" y="183" width="412" height="95" rx="13" fill="#e8eff9" stroke="#1e5293" stroke-width="2"/><text x="852.0" y="220" text-anchor="middle" font-size="26" fill="#192739" font-weight="700">Qwen3.5-4B</text><text x="852.0" y="254" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">시점별 특징과 언어 토큰</text>
+<rect x="646" y="47" width="412" height="95" rx="13" fill="#e8eff9" stroke="#1e5293" stroke-width="2"/><text x="852.0" y="84" text-anchor="middle" font-size="26" fill="#192739" font-weight="700">언어 지시</text><text x="852.0" y="118" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">질문 또는 로봇 과제</text>
+<rect x="646" y="319" width="412" height="95" rx="13" fill="#e8eff9" stroke="#1e5293" stroke-width="2"/><text x="852.0" y="356" text-anchor="middle" font-size="26" fill="#192739" font-weight="700">공간 답변 · FAST 토큰</text><text x="852.0" y="390" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">단계 1과 2의 토큰 학습</text>
+<rect x="646" y="454" width="412" height="95" rx="13" fill="#e1f3e9" stroke="#086950" stroke-width="2"/><text x="852.0" y="491" text-anchor="middle" font-size="26" fill="#192739" font-weight="700">32층 DiT 행동 모듈</text><text x="852.0" y="525" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">단계 2부터 flow matching</text>
+<rect x="40" y="454" width="410" height="95" rx="13" fill="#e1f3e9" stroke="#086950" stroke-width="2"/><text x="245.0" y="491" text-anchor="middle" font-size="26" fill="#192739" font-weight="700">현재 로봇 상태 · 행동 토큰</text><text x="245.0" y="525" text-anchor="middle" font-size="22" fill="#192739" font-weight="400">행동 토큰은 추론 시 잡음에서 시작</text>
+<path d="M298 164 H323 V215 H355" fill="none" stroke="#42556e" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M298 302 H323 V246 H355" fill="none" stroke="#42556e" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M573 232 H646" fill="none" stroke="#42556e" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M852 142 V183" fill="none" stroke="#42556e" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M852 278 V319" fill="none" stroke="#42556e" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M722 278 V291 H601 V477 H646" fill="none" stroke="#42556e" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="581" y="384" text-anchor="end" font-size="22" fill="#192739" font-weight="400">층별 특징</text>
+<path d="M450 516 H646" fill="none" stroke="#42556e" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M852 549 V584" fill="none" stroke="#42556e" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="852" y="618" text-anchor="middle" font-size="28" fill="#086950" font-weight="700">연속 행동 청크</text>
+</g></svg>
