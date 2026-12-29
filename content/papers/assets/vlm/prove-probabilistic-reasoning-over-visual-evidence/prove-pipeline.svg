@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title description">
+  <title id="title">PROVE의 적응형 시각 근거 수집과 확률 추론</title>
+  <desc id="description">질문과 이미지로 시작해 LLM이 검출, 검증, 관찰을 선택한다. 관찰 결과는 LLM으로 되돌아간다. 검출과 검증의 점수를 보정하고 LLM이 만든 질문 규칙과 합쳐 ProbLog로 답의 확률을 계산한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#355470"/>
+    </marker>
+  </defs>
+  <rect width="960" height="640" rx="24" fill="#f1f5fa"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#182e48">
+    <text x="36" y="56" font-size="32" font-weight="700">PROVE의 시각 근거 수집과 확률 추론</text>
+    <rect x="36" y="94" width="888" height="271" rx="16" fill="#e3edf8"/>
+    <rect x="36" y="390" width="888" height="214" rx="16" fill="#e4f2ec"/>
+    <g font-size="23" font-weight="700">
+      <text x="62" y="132">1. 질문에 맞춰 근거 수집</text>
+      <text x="62" y="426">2. 근거와 질문 규칙으로 후보별 확률 계산</text>
+    </g>
+    <g fill="white" stroke="#7b97b1" stroke-width="2">
+      <rect x="62" y="212" width="164" height="80" rx="12"/>
+      <rect x="278" y="212" width="190" height="80" rx="12"/>
+      <rect x="532" y="146" width="176" height="55" rx="10"/>
+      <rect x="532" y="223" width="176" height="55" rx="10"/>
+      <rect x="532" y="300" width="176" height="55" rx="10"/>
+      <rect x="752" y="185" width="147" height="74" rx="10"/>
+      <rect x="62" y="469" width="206" height="93" rx="12"/>
+      <rect x="328" y="469" width="200" height="93" rx="12"/>
+      <rect x="592" y="469" width="307" height="93" rx="12"/>
+    </g>
+    <g fill="none" stroke="#355470" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M226 251H275"/>
+      <path d="M468 233H493V173H529"/>
+      <path d="M468 249H529"/>
+      <path d="M468 266H493V327H529"/>
+      <path d="M532 344H373V295" stroke-dasharray="6 5"/>
+      <path d="M708 173H730V206H749"/>
+      <path d="M708 250H749"/>
+      <path d="M824 259V448H428V466"/>
+      <path d="M268 515H325"/>
+      <path d="M528 515H589"/>
+    </g>
+    <g text-anchor="middle" font-size="22" font-weight="700">
+      <text x="144" y="247">이미지 + 질문</text>
+      <text x="373" y="244">조정 LLM</text>
+      <text x="620" y="181">검출 · 객체</text>
+      <text x="620" y="258">검증 · 속성·관계</text>
+      <text x="620" y="335">관찰 · 장면 설명</text>
+      <text x="825" y="215">점수 보정</text>
+      <text x="165" y="506">규칙 생성 LLM</text>
+      <text x="428" y="506">ProbLog</text>
+      <text x="746" y="506">출력 · 가장 유력한 답</text>
+    </g>
+    <g text-anchor="middle" font-size="18" fill="#2e506b">
+      <text x="144" y="273">한 장 이상</text>
+      <text x="373" y="272">다음 호출 선택</text>
+      <text x="825" y="242">p, α, ρ</text>
+      <text x="165" y="535">질문 → 논리 규칙</text>
+      <text x="428" y="535">확률 사실 + 규칙</text>
+      <text x="746" y="535">후보별 규칙 성립 확률 계산</text>
+    </g>
+  </g>
+</svg>

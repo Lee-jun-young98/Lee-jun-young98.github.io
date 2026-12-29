@@ -879,6 +879,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/pivot-unified-agentic-framework-streaming-long-video-understanding/pivot-architecture.svg)
 
+### [Probabilistic Reasoning Over Visual Evidence for Compositional VQA](/papers/vlm/prove-probabilistic-reasoning-over-visual-evidence)
+
+![](/papers/assets/vlm/prove-probabilistic-reasoning-over-visual-evidence/prove-pipeline.svg)
+
 ### [QAPT: Question-Aware Path Tracing for Vision-Language Models](/papers/vlm/qapt-question-aware-path-tracing)
 
 ![](/papers/assets/vlm/qapt-question-aware-path-tracing/qapt-pipeline.png)
