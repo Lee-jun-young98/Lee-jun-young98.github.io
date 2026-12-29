@@ -199,7 +199,7 @@ paper_sync: true
 
 ![](/papers/assets/vla/failing-forward-adaptive-failure-informed-learning-for-vlas/overview.svg)
 
-## [FAST: Efficient Action Tokenization for Vision-Language-Action Models](/papers/vla/fast-efficient-action-tokenization)
+## [FAST 논문 리뷰 | 양팔 로봇의 1초를 평균 53개 토큰으로 표현하는 법](/papers/vla/fast-efficient-action-tokenization)
 
 ![](/papers/assets/vla/fast-efficient-action-tokenization/04.png)
 
@@ -357,6 +357,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/metawam-unified-robot-meta-frame/overview.svg)
 
+## [MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs](/papers/vla/mf-opd-multi-task-flow-vlas)
+
+![](/papers/assets/vla/mf-opd-multi-task-flow-vlas/pipeline.png)
+
 ## [MiDiVLA: Multi-Scale Decoupled Latent Actions from Internet Videos](/papers/vla/midivla-multiscale-decoupled-latent-actions)
 
 ![](/papers/assets/vla/midivla-multiscale-decoupled-latent-actions/architecture.svg)
@@ -364,10 +368,6 @@ paper_sync: true
 ## [MIKU: Training-Free Adaptation via Retrieval-Augmented Flow Steering](/papers/vla/miku-retrieval-augmented-flow-steering)
 
 ![](/papers/assets/vla/miku-retrieval-augmented-flow-steering/architecture.svg)
-
-## [MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs](/papers/vla/mf-opd-multi-task-flow-vlas)
-
-![](/papers/assets/vla/mf-opd-multi-task-flow-vlas/pipeline.png)
 
 ## [MiniWAM: Learning Compact Future Targets for Efficient World-Action Modeling](/papers/vla/miniwam-compact-future-targets-for-world-action-modeling)
 
