@@ -427,7 +427,7 @@ paper_sync: true
 
 ![](/papers/assets/vla/plaw-vla-predictive-latent-world-modeling/overview.svg)
 
-## [PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps](/papers/vla/pointmapvla-robot-centric-pointmaps)
+## [PointmapVLA 논문 리뷰 | 왼쪽 카메라를 옮겨도 당근을 집는 법](/papers/vla/pointmapvla-robot-centric-pointmaps)
 
 ![](/papers/assets/vla/pointmapvla-robot-centric-pointmaps/architecture.svg)
 
