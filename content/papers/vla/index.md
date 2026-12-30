@@ -293,6 +293,10 @@ paper_sync: true
 
 ## [IMLE-VLA: Fast Single-Step Action Generation for Vision-Language-Action Policies](/papers/vla/imle-vla-fast-single-step-action-generation-for-vision-language-action-policies)
 
+## [InstantWAM: Instant World Action Model via Asymmetric One-Step Decoding](/papers/vla/instantwam-asymmetric-one-step-decoding)
+
+![](/papers/assets/vla/instantwam-asymmetric-one-step-decoding/overview.png)
+
 ## [InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning](/papers/vla/insync-system1-system2-agentic-robotics-rl)
 
 ![](/papers/assets/vla/insync-system1-system2-agentic-robotics-rl/architecture.svg)
