@@ -75,6 +75,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/geopid-decomposing-and-steering-visual-information/geopid-pipeline.svg)
 
+## [Grounding Video Understanding in 4D Motion Evidence](/papers/vlm/grounding-video-understanding-in-4d-motion-evidence)
+
+![](/papers/assets/vlm/grounding-video-understanding-in-4d-motion-evidence/figure-2.png)
+
 ## [HierGeo: Place-Aware Image-Text Retrieval for Earth Observation](/papers/vlm/hiergeo-place-aware-image-text-retrieval)
 
 ![](/papers/assets/vlm/hiergeo-place-aware-image-text-retrieval/hiergeo-pipeline.svg)
