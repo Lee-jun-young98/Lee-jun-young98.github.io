@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-labelledby="title desc">
+  <title id="title">Momentum Visual Margin의 추론 단계</title>
+  <desc id="desc">동일한 부분 응답 아래 원본과 회색 영상의 같은 후보 쌍을 비교한다. 마진을 평활화해 위치 점수를 만들고 점수 상위 위치를 확정한다. 남은 마스크는 다음 단계로 돌아간다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#24675e"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="640" rx="24" fill="#f5f8f6"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" fill="#172d2c" text-anchor="middle">
+    <text x="560" y="65" font-size="32" font-weight="700">시각적 근거로 토큰 확정 순서 정하기</text>
+    <text x="560" y="104" font-size="20" fill="#3a5755">같은 질문과 부분 응답을 고정된 모델에 두 번 입력</text>
+    <g stroke="#b5cbc4" fill="#fff">
+      <rect x="50" y="163" width="225" height="72" rx="12"/>
+      <rect x="50" y="255" width="225" height="72" rx="12"/>
+      <rect x="338" y="182" width="324" height="126" rx="12"/>
+      <rect x="741" y="182" width="329" height="126" rx="12"/>
+      <rect x="741" y="374" width="329" height="115" rx="12"/>
+      <rect x="338" y="374" width="324" height="115" rx="12"/>
+      <rect x="50" y="374" width="225" height="115" rx="12" fill="#e6f1ea"/>
+    </g>
+    <g font-size="23" font-weight="700">
+      <text x="162" y="194">원본 이미지</text>
+      <text x="162" y="287">회색 기준 영상</text>
+      <text x="500" y="215">시각 마진 Δ</text>
+      <text x="905" y="215">후보 일치 모멘텀</text>
+      <text x="905" y="410">위치 점수 계산</text>
+      <text x="500" y="410">상위 k개 위치 확정</text>
+      <text x="162" y="425">완성된 응답</text>
+    </g>
+    <g font-size="19" fill="#3a5755">
+      <text x="162" y="221">1·2위 후보 a, b 선택</text>
+      <text x="162" y="313">같은 a, b의 로짓 조회</text>
+      <text x="500" y="251">원본에서의 후보 간 격차</text>
+      <text x="500" y="278">− 기준 영상에서의 격차</text>
+      <text x="905" y="251">후보 쌍이 같으면 평활화</text>
+      <text x="905" y="278">바뀌면 현재 마진 사용</text>
+      <text x="905" y="444">후보 신뢰도 × 시각 가중치</text>
+      <text x="905" y="470">마스크가 줄면 가중치 완화</text>
+      <text x="500" y="453">선택한 위치에 원본의 1위 기록</text>
+      <text x="162" y="455">모든 위치 확정 시</text>
+      <text x="565" y="590">남은 마스크는 갱신된 부분 응답으로 다시 평가</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#24675e" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M275 199H335"/>
+    <path d="M275 291H335"/>
+    <path d="M662 245H738"/>
+    <path d="M905 308V371"/>
+    <path d="M741 431H665"/>
+    <path d="M338 431H278"/>
+    <path d="M500 489V553H26V133H450V116"/>
+  </g>
+</svg>

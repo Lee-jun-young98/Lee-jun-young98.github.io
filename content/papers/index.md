@@ -855,6 +855,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/mmsearch-opd-long-horizon-multimodal-search-agents/mmsearch-opd-pipeline.svg)
 
+### [Momentum Visual Margin for Mitigating Hallucinations in Diffusion Multimodal Large Language Models](/papers/vlm/momentum-visual-margin-diffusion-mllm-hallucinations)
+
+![](/papers/assets/vlm/momentum-visual-margin-diffusion-mllm-hallucinations/decoding-flow.svg)
+
 ### [Natural Emergence of Cross-Modal Features in VLM Residual Streams](/papers/vlm/natural-emergence-cross-modal-features-vlm-residual-streams)
 
 ![](/papers/assets/vlm/natural-emergence-cross-modal-features-vlm-residual-streams/cross-modal-sae-pipeline.svg)
