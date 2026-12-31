@@ -295,7 +295,7 @@ paper_sync: true
 
 ### [IMLE-VLA: Fast Single-Step Action Generation for Vision-Language-Action Policies](/papers/vla/imle-vla-fast-single-step-action-generation-for-vision-language-action-policies)
 
-### [InstantWAM: Instant World Action Model via Asymmetric One-Step Decoding](/papers/vla/instantwam-asymmetric-one-step-decoding)
+### [InstantWAM 논문 리뷰 | 이미 계산한 행동으로 다음 계획을 고치기](/papers/vla/instantwam-asymmetric-one-step-decoding)
 
 ![](/papers/assets/vla/instantwam-asymmetric-one-step-decoding/overview.png)
 
