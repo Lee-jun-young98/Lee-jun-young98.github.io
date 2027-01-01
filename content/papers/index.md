@@ -987,6 +987,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/trpquant-token-rearrangement-channel-pruning/trpquant-routing.svg)
 
+### [Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning](/papers/vlm/understanding-state-tracking-multimodal-llms)
+
+![](/papers/assets/vlm/understanding-state-tracking-multimodal-llms/matched-history.svg)
+
 ### [V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations](/papers/vlm/v-jepa-lm-video-language-models-read-dynamics)
 
 ![](/papers/assets/vlm/v-jepa-lm-video-language-models-read-dynamics/v-jepa-lm-overview.png)
