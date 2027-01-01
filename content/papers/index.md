@@ -507,10 +507,6 @@ paper_sync: true
 
 ![](/papers/assets/vla/rollback-experience-backtracking-in-world-models/overview.svg)
 
-### [VLA 시각 강건성 논문 리뷰 | 같은 크기의 영상 변화가 다른 행동을 만드는 이유](/papers/vla/robustness-margins-flow-matching)
-
-![](/papers/assets/vla/robustness-margins-flow-matching/overview.png)
-
 ### [RS-JEPA: Recursive Self-Models for Efficient Long-Horizon Planning](/papers/vla/rs-jepa-recursive-self-models-for-long-horizon-planning)
 
 ![](/papers/assets/vla/rs-jepa-recursive-self-models-for-long-horizon-planning/architecture.svg)
@@ -670,6 +666,10 @@ paper_sync: true
 ### [VeriVLA: Adaptive Test-Time Verification for Flow-Based VLAs with Latent World Models](/papers/vla/verivla-adaptive-test-time-verification)
 
 ![](/papers/assets/vla/verivla-adaptive-test-time-verification/overview.svg)
+
+### [VLA 시각 강건성 논문 리뷰 | 같은 크기의 영상 변화가 다른 행동을 만드는 이유](/papers/vla/robustness-margins-flow-matching)
+
+![](/papers/assets/vla/robustness-margins-flow-matching/overview.png)
 
 ### [VLA-Stem: A Lightweight Safety Mechanism for Vision-Language-Action Models via Reinforcement Learning](/papers/vla/vla-stem-lightweight-safety-mechanism)
 
