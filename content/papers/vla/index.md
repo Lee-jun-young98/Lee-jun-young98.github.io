@@ -39,6 +39,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/anchor-align-representation-anchoring/figure2.png)
 
+## [ARPG 논문 리뷰 | 사람의 손동작으로 양팔 로봇의 행동 공간을 배우기](/papers/vla/arpg-dexterous-action-pretraining)
+
+![](/papers/assets/vla/arpg-dexterous-action-pretraining/architecture.svg)
+
 ## [AutoPruner: Agentic Depth Pruning for Vision-Language-Action Models](/papers/vla/autopruner-agentic-depth-pruning-for-vlas)
 
 ![](/papers/assets/vla/autopruner-agentic-depth-pruning-for-vlas/overview.svg)

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 504" role="img" aria-labelledby="real-title real-desc">
+<title id="real-title">실제 로봇의 세 과제 성공률</title>
+<desc id="real-desc">과제마다 정책별로 30회 시행. 망치 전달은 pi 0.5 10.0%, ARPG 23.3%. 원두 붓기는 20.0%, 53.3%. 캐비닛 물건 꺼내기는 16.7%, 40.0%.</desc>
+<style>text{font-family:'Malgun Gothic','Noto Sans CJK KR',sans-serif;fill:#163048;font-size:20px}.title{font-size:32px;font-weight:700}.label{font-weight:700}.small{font-size:17px}.axis{font-size:16px}.value{font-size:17px;font-weight:700}</style>
+<rect width="1040" height="504" rx="18" fill="#f8fafc"/>
+<text x="42" y="57" class="title">실제 로봇의 세 과제 성공률</text>
+<text x="43" y="91" class="small">전체 과정을 끝낸 시행 (%)</text>
+<line x1="96" x2="986" y1="404" y2="404" stroke="#7990a2"/>
+<text x="68" y="410" text-anchor="middle" class="axis">0</text>
+<line x1="96" x2="986" y1="358.6" y2="358.6" stroke="#dce6ee"/>
+<text x="68" y="364.6" text-anchor="middle" class="axis">10</text>
+<line x1="96" x2="986" y1="313.2" y2="313.2" stroke="#dce6ee"/>
+<text x="68" y="319.2" text-anchor="middle" class="axis">20</text>
+<line x1="96" x2="986" y1="267.8" y2="267.8" stroke="#dce6ee"/>
+<text x="68" y="273.8" text-anchor="middle" class="axis">30</text>
+<line x1="96" x2="986" y1="222.4" y2="222.4" stroke="#dce6ee"/>
+<text x="68" y="228.4" text-anchor="middle" class="axis">40</text>
+<line x1="96" x2="986" y1="177" y2="177" stroke="#dce6ee"/>
+<text x="68" y="183" text-anchor="middle" class="axis">50</text>
+<line x1="96" x2="986" y1="131.60000000000002" y2="131.60000000000002" stroke="#dce6ee"/>
+<text x="68" y="137.60000000000002" text-anchor="middle" class="axis">60</text>
+<rect x="704" y="77" width="22" height="16" rx="3" fill="#355b9b"/>
+<rect x="842" y="77" width="22" height="16" rx="3" fill="#187653"/>
+<text x="737" y="91" class="small">π₀.₅</text>
+<text x="875" y="91" class="small">ARPG</text>
+<text x="244" y="438" text-anchor="middle" class="label">망치 전달</text>
+<rect x="168" y="358.6" width="68" height="45.39999999999998" rx="5" fill="#355b9b"/>
+<text x="202" y="349.6" text-anchor="middle" class="value">10.0%</text>
+<rect x="252" y="298.21799999999996" width="68" height="105.78200000000004" rx="5" fill="#187653"/>
+<text x="286" y="289.21799999999996" text-anchor="middle" class="value">23.3%</text>
+<text x="542" y="438" text-anchor="middle" class="label">원두 붓기</text>
+<rect x="466" y="313.2" width="68" height="90.80000000000001" rx="5" fill="#355b9b"/>
+<text x="500" y="304.2" text-anchor="middle" class="value">20.0%</text>
+<rect x="550" y="162.018" width="68" height="241.982" rx="5" fill="#187653"/>
+<text x="584" y="153.018" text-anchor="middle" class="value">53.3%</text>
+<text x="840" y="438" text-anchor="middle" class="label">캐비닛 물건 꺼내기</text>
+<rect x="764" y="328.182" width="68" height="75.81799999999998" rx="5" fill="#355b9b"/>
+<text x="798" y="319.182" text-anchor="middle" class="value">16.7%</text>
+<rect x="848" y="222.4" width="68" height="181.6" rx="5" fill="#187653"/>
+<text x="882" y="213.4" text-anchor="middle" class="value">40.0%</text>
+<text x="43" y="480" class="small">각 과제에서 정책별 30회 시행</text>
+</svg>

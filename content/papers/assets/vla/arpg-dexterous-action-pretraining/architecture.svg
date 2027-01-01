@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 654" role="img" aria-labelledby="arpg-title arpg-desc">
+<title id="arpg-title">ARPG 행동 표현 사전학습과 실행</title>
+<desc id="arpg-desc">사람 영상과 손 궤적으로 행동 인코더를 학습한다. 로봇 시연에서 디코더와 잠재 정책을 훈련하고, 실행할 때는 카메라와 로봇 상태로 잠재를 생성해 제어 명령을 복원한다.</desc>
+<style>text{font-family:'Malgun Gothic','Noto Sans CJK KR',sans-serif;fill:#163048;font-size:20px}.title{font-size:32px;font-weight:700}.label{font-weight:700}.small{font-size:17px}.axis{font-size:16px}.value{font-size:17px;font-weight:700}</style>
+<rect width="1160" height="654" rx="18" fill="#f8fafc"/>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#526c83"/>
+</marker>
+</defs>
+<text x="36" y="50" class="title">ARPG의 학습과 실행</text>
+<rect x="30" y="78" width="1100" height="174" rx="14" fill="#edf3fa"/>
+<text x="54" y="110" class="label">1a  사람 영상과 손동작 정렬</text>
+<rect x="30" y="264" width="1100" height="114" rx="14" fill="#edf3fa"/>
+<text x="54" y="296" class="label">1b  로봇 행동 디코더 학습</text>
+<rect x="30" y="390" width="1100" height="114" rx="14" fill="#edf3fa"/>
+<text x="54" y="422" class="label">2  로봇 시연으로 잠재 정책 학습</text>
+<rect x="30" y="516" width="1100" height="116" rx="14" fill="#e8f6f1"/>
+<text x="54" y="548" class="label">실행  새 관측에서 다음 30스텝 예측</text>
+<rect x="54" y="120" width="226" height="50" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="167" y="140.5" text-anchor="middle" class="label">일인칭 영상</text>
+<text x="167" y="163.5" text-anchor="middle" class="small">4 프레임</text>
+<rect x="54" y="183" width="226" height="50" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="167" y="203.5" text-anchor="middle" class="label">사람의 양손 궤적</text>
+<text x="167" y="226.5" text-anchor="middle" class="small">30 × 324</text>
+<rect x="312" y="120" width="226" height="50" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="425" y="140.5" text-anchor="middle" class="label">V-JEPA 2.1</text>
+<text x="425" y="163.5" text-anchor="middle" class="small">고정</text>
+<rect x="312" y="183" width="226" height="50" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="425" y="203.5" text-anchor="middle" class="label">행동 인코더</text>
+<text x="425" y="226.5" text-anchor="middle" class="small">학습</text>
+<rect x="570" y="120" width="226" height="50" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="683" y="152" text-anchor="middle" class="label">영상 풀링 · 투영</text>
+<rect x="570" y="183" width="226" height="50" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="683" y="215" text-anchor="middle" class="label">행동 풀링 · 투영</text>
+<rect x="828" y="145" width="226" height="63" rx="10" fill="#e0f1ee" stroke="#a7b9c9"/>
+<text x="941" y="172" text-anchor="middle" class="label">Sigmoid 대조 손실</text>
+<text x="941" y="195" text-anchor="middle" class="small">동기화 클립을 양성으로</text>
+<path d="M282 145 L306 145" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 145 L564 145" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M798 145 L822 160" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M282 208 L306 208" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 208 L564 208" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M798 208 L822 193" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="54" y="308" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="167" y="341.5" text-anchor="middle" class="label">로봇의 정답 청크</text>
+<rect x="312" y="308" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="425" y="341.5" text-anchor="middle" class="label">고정 행동 인코더</text>
+<rect x="570" y="308" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="683" y="330" text-anchor="middle" class="label">디코더</text>
+<text x="683" y="353" text-anchor="middle" class="small">잠재에 잡음 추가</text>
+<rect x="828" y="308" width="226" height="53" rx="10" fill="#e0f1ee" stroke="#a7b9c9"/>
+<text x="941" y="341.5" text-anchor="middle" class="label">실행값 복원 손실</text>
+<path d="M282 334 L306 334" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 334 L564 334" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M798 334 L822 334" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="54" y="434" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="167" y="467.5" text-anchor="middle" class="label">카메라 · 로봇 상태</text>
+<rect x="312" y="434" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="425" y="456" text-anchor="middle" class="label">조건부 DiT</text>
+<text x="425" y="479" text-anchor="middle" class="small">flow matching</text>
+<rect x="570" y="434" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="683" y="456" text-anchor="middle" class="label">잠재 비교</text>
+<text x="683" y="479" text-anchor="middle" class="small">정답 청크는 고정 인코더로</text>
+<rect x="828" y="434" width="226" height="53" rx="10" fill="#e0f1ee" stroke="#a7b9c9"/>
+<text x="941" y="456" text-anchor="middle" class="label">행동 공간 보조 손실</text>
+<text x="941" y="479" text-anchor="middle" class="small">고정 디코더 사용</text>
+<path d="M282 460 L306 460" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 451 L564 451" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 472 H548 V494 H812 V472 H822" fill="none" stroke="#526c83" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+<rect x="54" y="561" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="167" y="583" text-anchor="middle" class="label">카메라 · 로봇 상태</text>
+<text x="167" y="606" text-anchor="middle" class="small">시각 인코더와 상태 조건</text>
+<rect x="312" y="561" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="425" y="583" text-anchor="middle" class="label">조건부 DiT</text>
+<text x="425" y="606" text-anchor="middle" class="small">잡음에서 잠재 생성</text>
+<rect x="570" y="561" width="226" height="53" rx="10" fill="#fff" stroke="#a7b9c9"/>
+<text x="683" y="583" text-anchor="middle" class="label">고정 행동 디코더</text>
+<text x="683" y="606" text-anchor="middle" class="small">역표준화 후 복원</text>
+<rect x="828" y="561" width="226" height="53" rx="10" fill="#e0f1ee" stroke="#a7b9c9"/>
+<text x="941" y="583" text-anchor="middle" class="label">로봇 제어 버퍼</text>
+<text x="941" y="606" text-anchor="middle" class="small">30 × 198</text>
+<path d="M282 587 L306 587" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 587 L564 587" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M798 587 L822 587" fill="none" stroke="#526c83" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
