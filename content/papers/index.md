@@ -389,6 +389,10 @@ paper_sync: true
 
 ![](/papers/assets/vla/multi-dimensional-featurizers-for-robot-foundation-models/overview.svg)
 
+### [NAC: Neural Action Codec for Vision-Language-Action Models](/papers/vla/nac-neural-action-codec)
+
+![](/papers/assets/vla/nac-neural-action-codec/figure-2.png)
+
 ### [NetVLA: Networked VLA for Coordinated Multi-Robot Manipulation](/papers/vla/netvla-networked-multi-robot-manipulation)
 
 ![](/papers/assets/vla/netvla-networked-multi-robot-manipulation/architecture.svg)
