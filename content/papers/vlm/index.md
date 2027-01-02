@@ -261,6 +261,10 @@ paper_sync: true
 
 ![](/papers/assets/vlm/trpquant-token-rearrangement-channel-pruning/trpquant-routing.svg)
 
+## [Blind Drift: Visual Token Compression Pushes Video-LLMs Toward Answering Without Seeing](/papers/vlm/blind-drift-v-sense-video-token-compression)
+
+![](/papers/assets/vlm/blind-drift-v-sense-video-token-compression/v-sense.svg)
+
 ## [Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning](/papers/vlm/understanding-state-tracking-multimodal-llms)
 
 ![](/papers/assets/vlm/understanding-state-tracking-multimodal-llms/matched-history.svg)

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 506" role="img" aria-labelledby="title desc">
+  <title id="title">V-Sense 학습 및 추론</title>
+  <desc id="desc">학습에서는 토큰 민감도 순위를 선택기에 증류한다. 추론에서는 질문에 맞는 구간별 상위 토큰을 골라 고정 Video-LLM에 전달한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#405977"/>
+    </marker>
+  </defs>
+  <rect width="760" height="506" rx="18" fill="#f4f8ff"/>
+  <g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif" fill="#122743">
+    <text x="34" y="42" font-size="27" font-weight="700">V-Sense의 시각 토큰 선택</text>
+    <text x="35" y="78" font-size="20" font-weight="700">학습 · 전체 모델에서 민감도 증류</text>
+    <text x="35" y="255" font-size="20" font-weight="700">추론 · 질문에 맞춰 토큰 압축</text>
+    <g fill="#fff" stroke="#7895b8" stroke-width="2">
+      <rect x="34" y="104" width="212" height="94" rx="12"/>
+      <rect x="274" y="104" width="212" height="94" rx="12"/>
+      <rect x="514" y="104" width="212" height="94" rx="12"/>
+      <rect x="34" y="284" width="212" height="94" rx="12"/>
+      <rect x="274" y="284" width="212" height="94" rx="12"/>
+      <rect x="514" y="284" width="212" height="94" rx="12"/>
+      <rect x="514" y="408" width="212" height="65" rx="12" fill="#dbeafa"/>
+    </g>
+    <g text-anchor="middle" font-size="18" font-weight="700">
+      <text x="140" y="140">전체 영상 + 질문</text>
+      <text x="380" y="140">토큰별 민감도</text>
+      <text x="620" y="140">선택기 학습</text>
+      <text x="140" y="320">영상 토큰 + 질문</text>
+      <text x="380" y="320">V-Sense 점수 계산</text>
+      <text x="620" y="320">구간별 상위 토큰</text>
+      <text x="620" y="447">고정 Video-LLM → 응답</text>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="140" y="168">고정 모델의 자체 응답</text>
+      <text x="380" y="168">attention 편향의 기울기</text>
+      <text x="620" y="168">순위 증류 → 가지치기</text>
+      <text x="140" y="348">전체 영상의 시각 임베딩</text>
+      <text x="380" y="348">양방향 attention + MLP</text>
+      <text x="620" y="348">선택 토큰과 질문 전달</text>
+    </g>
+  </g>
+  <g stroke="#405977" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M250 151H269"/>
+    <path d="M490 151H509"/>
+    <path d="M250 331H269"/>
+    <path d="M490 331H509"/>
+    <path d="M620 382V403"/>
+  </g>
+</svg>
